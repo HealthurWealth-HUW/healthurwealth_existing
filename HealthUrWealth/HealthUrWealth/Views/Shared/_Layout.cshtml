@@ -1,0 +1,1449 @@
+﻿@{string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];}
+<!doctype html>
+<!--[if IE 9]> <html class="ie9 no-js" lang="en"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    @*<meta name="theme-color" content="#7796a8">*@
+    <meta name="description" content="@ViewBag.MetaDescription">
+    <meta name="keywords" content="@ViewBag.MetaKeywords">
+    <link rel="canonical" href="@ViewBag.Canonical">
+    <link rel="shortcut icon" href="@ApiUrl/assets/images/favicon.png" type="image/x-icon" />
+    <title>@ViewBag.title</title>
+    <!-- Script -->
+    <link rel="stylesheet" href="@ApiUrl/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="@ApiUrl/assets/css/simple-line-icons.css">
+
+    <script src="@ApiUrl/assets/js/jquery.min.js" type="text/javascript"></script>
+    <!--<script src="https://zippyleads.in/snippet/assets/js/script.js"  data-parameter="3"></script>
+       <!-- FOR ALL-->
+
+    @if (ViewBag.Title == "checkout")
+    {
+        <link href="@ApiUrl/assets/css/style-theme.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-sections.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-config.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-respon.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/animate.css" rel="stylesheet" type="text/css" media="all" />
+        <script src="@ApiUrl/assets/js/api.jquery.js" type="text/javascript"></script>
+        <script src="@ApiUrl/assets/js/theme.js" defer="defer"></script><!--<![endif]-->
+        <link href="@ApiUrl/assets/css/owl.carousel.min.css" rel="stylesheet" type="text/css" media="all" />
+    }
+    else
+    {
+        <link href="@ApiUrl/assets/css/theme.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-theme.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-sections.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-config.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/style-respon.scss.css" rel="stylesheet" type="text/css" media="all" />
+        <link href="@ApiUrl/assets/css/animate.css" rel="stylesheet" type="text/css" media="all" />
+        <script src="@ApiUrl/assets/js/api.jquery.js" type="text/javascript"></script>
+        <link href="@ApiUrl/assets/css/owl.carousel.min.css" rel="stylesheet" type="text/css" media="all" />
+    }
+
+    <script src="@ApiUrl/assets/js/scripts9c9b.js" defer="defer" id="sections-script" data-sections="ss-tools,ss-facebook-message,ss-category-cowdown"></script>
+    <link rel="stylesheet" media="screen" href="@ApiUrl/assets/css/styles9c9b.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-112607272-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-112607272-1');
+    </script>
+    <script type="text/javascript">
+        (function (f, l, a, b, t, i, c) {
+            f[a] = f[a] || function () {
+                (f[a].q = f[a].q || []).push(arguments)
+            };
+            i = l.createElement(b);
+            i.async = 1;
+            i.src = "https://ljs.flable.ai/api/config/" + t;
+            c = l.getElementsByTagName(b)[0];
+            c.parentNode.insertBefore(i, c);
+        })(window, document, "flable", "script", "A01002");
+    </script>
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "jj0d59l8pe");
+    </script>
+
+    <style>
+        .branding {
+            display: none;
+        }
+    </style>
+</head>
+<body class="template-customers/register template-index template-collection template-product">
+    <div class="loading" style="display: none;"></div>
+    <!-- whatsapp icon starts -->
+    <div id="myDiv"></div>
+    <!-- whatsapp icon ends -->
+    <div id="announcement-main" class="announcement ng-scope" style="display: block;">@*<p id="announcement" style="font-weight:bold;text-align:center;color:#fff;font-size:13px;margin:0;padding:7px;background:#ffa500;">Dear Client, our services are likely to be impacted due to the COVID-19 precautionary measures undertaken. There may be delays in pickups and deliveries. Regret the inconvenience</p>*@</div>
+    @*<div class="loading"></div>*@
+    <div id="wrapper" class="page-wrapper wrapper-full effect_12">
+        <!--   Loading Site -->
+        @*<div id="loadingSite">
+                <span class="cssload-loader"><span class="cssload-loader-inner"></span></span>
+            </div>
+            <div id="shopify-section-header" class="shopify-section"></div>*@
+
+        <!-- header for homepage-->
+        <header id="header" class="header header-style1">
+            <div class="header-top compad_hidden">
+                <div class="container">
+                    <div class="row">
+                        <div class="row">
+                            <div class="header-top-left form-inline col-md-4 hidden-sm hidden-xs">
+                                <div class="socials-wraps">
+                                    <ul>
+                                        <li class="facebook"><a class="_blank" href="https://www.facebook.com/healthurwealthonline" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                                        <li class="twitter"><a class="_blank" href="https://twitter.com/healthurwealthc" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                                        <li class="instagram"><a class="_blank" href="https://instagram.com/huwsocial?igshid=x4oorqk08rzp" target="_blank"><i class="fa  fa-instagram"></i></a></li>
+                                        @*<li class="google_plus"><a class="_blank" href="javascritp:;" target="_blank"><i class="fa  fa-google-plus"></i></a></li>*@
+                                        <li class="youtube"><a class="_blank" href="https://www.youtube.com/channel/UCZcV5rZLKC7f8Vso0Ga-uiw" target="_blank"><i class="fa  fa-youtube"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="header-top-left form-inline col-md-4 hidden-sm hidden-xs font-weight-bold text-dark h5 pt-2" style="
+    color: #ff525b;
+">* One-day delivery within the Hyderabad</div>
+                            <div class="header-top-right form-inline col-md-4 col-sm-12 col-xs-12">
+
+                                @{
+                                    Utility.User userData = (Utility.User)BAL.BalUtility.GetSession(Utility.Shared.Sessions.CustomerLogin);
+                                    if (userData != null)
+                                    {
+                                        <div class="visible-xs visible-sm hidden-md hidden-lg">
+                                            <span class=""><strong>Call Us:</strong><a class="text-pink" href="tel:+91-9440689551"> +91 9440689551</a></span>
+                                        </div>
+                                        <div class="telephone  hidden-md toplink-item account" id="my_account">
+                                            <a href="javascript:;" class="dropdown-toggle">
+                                                <span class="text-top">Welcome @userData.FirstName!</span><span class="fa fa-caret-down"></span>
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="@Url.Action("MyOrders","Home")"><i class="fa fa-cart-arrow-down text-pink"></i> &nbsp;My Orders</a></li>
+                                                @* <li><a href="@Url.Action("ChangePassword","Home")"><i class="fa fa-lock text-pink"></i> &nbsp;Change Password</a></li>*@
+                                                <li><a href="@Url.Action("userinfo","Home")"><i class="fa fa-user text-pink"></i> &nbsp;User Info</a></li>
+                                                <!--<li><a href="@Url.Action("UserWallet","Home")"><div style="overflow: hidden;"><p style="float: left;"><i class="fa fa-credit-card text-pink"></i>&nbsp; Wallet</p><p id="userwalletamountinlayout" style="color:green;float: left;margin-top: 0px;padding-left: 10px;">&#8377;-->@*@((int)userData.MyAccountBalance)*@<!--</p></div></a></li>-->
+                                                <li class="hidden-lg hidden-md hidden-sm"><a onclick="loginbuttonfunction()" id="customer_login_link"><i class="fa fa-sign-in text-pink"></i> Logout</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="toplink-item account text-right-xs hidden-xs" id="">
+                                            <a onclick="loginbuttonfunction()" id="customer_login_link"><i class="fa fa-sign-in"></i> Logout</a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="visible-xs visible-sm hidden-md hidden-lg">
+                                            <span class=""><strong>Call Us:</strong><a class="text-pink" href="tel:+91-9440689551"> +91 9440689551</a></span>
+                                        </div>
+                                        <div class="telephone hidden-xs hidden-sm hidden-md">
+                                            <span class="text-top">Welcome Guest!</span>
+                                        </div>
+                                        <div class="toplink-item account" id="">
+                                            <a onclick="loginbuttonfunction()" id="customer_login_link"><i class="fa fa-sign-in"></i> Login</a>
+                                        </div>
+                                        <div class="currency-wrapper">
+                                            @*<a onclick="loginbuttonfunction()" id=""><i class="fa fa-edit"></i> Register</a>*@
+                                            <a onclick="loginbuttonfunction()" id=""><i class="fa fa-edit"></i> Register</a>
+                                        </div>
+                                    }
+                                }
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="navbar-logo col-lg-3 col-md-3 col-sm-6 col-xs-12 pl-0">
+                            <!-- Toggle mobile menu-->
+                            <div class="btn-mobile hidden-destop hidden-lg hidden-md">
+                                <div id="canvas-menu-mobile" class="button-mobile">
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <p class="menu-text hidden">menu</p>
+                                </div>
+                            </div>
+                            <!-- Toggle mobile menu ends -->
+                            <div class="site-header-logo title-heading">
+                                <a href="/" itemprop="url" class="site-header-logo-image">
+                                    @if (Request.Url.Host != "mukeshmedicalhall.com")
+                                    {
+                                        <img src="@ApiUrl/assets/images/logo.png"
+                                             srcset="@ApiUrl/assets/images/logo.png"
+                                             alt="healthurwealth logo"
+                                             itemprop="logo">
+                                    }
+                                    else
+                                    {
+                                        <img src="@ApiUrl/assets/images/mm-logo.png"
+                                             srcset="@ApiUrl/assets/images/mm-logo.png"
+                                             alt="Mukesh Medical Hall logo"
+                                             itemprop="logo">
+                                    }
+                                </a>
+                            </div>
+                            <!-- Mobile Cart -->
+                            <div class="mobile-toggle hidden-lg hidden-md">
+                                <div class="minicart-header">
+                                    <a href="@ApiUrl/Home/cart" class="site-header__carts shopcart">
+                                        @*dropdown-toggle*@
+                                        @{
+                                            List<Utility.UserProductTransaction> cartitems = BAL.BalUtility.GetCart();
+                                        }
+                                        <span class="cart-ico"><i class="icon-handbag"></i><span class="title-cart">My Cart</span></span>
+                                        @{
+                                            List<Utility.UserProductTransaction> cartitemss = BAL.BalUtility.GetCart();
+                                        }
+                                        @if (cartitemss.Count == 0)
+                                        {
+                                            <span id="CartCount" class="cout_cart font-ct">0</span>
+                                            <span class="cart-total hidden-sm hidden-xs">
+                                                <span id="CartTotal" class="total_cart"><span class='money'>Rs. 0.00</span></span>
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span id="CartCount" class="cout_cart font-ct">@cartitems.Count</span>
+                                            <span class="cart-total hidden-sm hidden-xs">
+                                                <span id="CartTotal" class="total_cart"><span class='money'>Rs. @cartitems.Sum(x => x.ProductCost)</span></span>
+                                            </span>
+                                        }
+
+                                    </a>
+                                    @*<a href="@ApiUrl/Home/cart" class="site-header__carts shopcart dropdown-toggle">
+                                            <span class="cart-ico"><i class="icon-handbag"></i><span class="title-cart">My Cart</span></span>
+                                            <span id="CartCount" class="cout_cart font-ct">0</span>
+                                            <span class="cart-total hidden-sm hidden-xs">
+                                                <span id="CartTotal" class="total_cart"><span class='money'>Rs. 0.00</span></span>
+                                            </span>
+                                        </a>*@
+                                    <div class="block-content dropdown-content" style="display: none;">
+                                        <div class="no-items">
+                                            <p>Your cart is currently empty.</p>
+                                            <p class="text-continue btn"><a href="/">Continue Shopping</a></p>
+                                        </div>
+                                        <div class="block-inner has-items">
+                                            <div class="head-minicart">
+                                                <span class="label-products">Your Products</span>
+                                                <span class="label-price hidden">Price</span>
+                                            </div>
+                                            <ol id="minicart-sidebar" class="mini-products-list"></ol>
+                                            <div class="bottom-action actions">
+                                                <div class="price-total-w">
+                                                    <span class="label-price-total">Subtotal:</span>
+                                                    <span class="price-total"><span class="price"><span class='money'>$0.00</span></span></span>
+                                                    <div style="clear:both;"></div>
+                                                </div>
+                                                <div class="button-wrapper">
+                                                    <a href="@ApiUrl/Home//cart" class="link-button btn-gotocart" title="View your cart">View cart</a>
+                                                    <a href="@ApiUrl/Home//checkout" class="link-button btn-checkout" title="Checkout">Checkout</a>
+                                                    <div style="clear:both;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Mobile cart ends -->
+                        </div>
+                        <div class="middle2 col-lg-1 col-md-1"></div>
+                        <div class="middle-right col-lg-8 col-md-8 col-xs-6 hidden-sm pr-0">
+                            <div class="minicart-header">
+                                <a href="@ApiUrl/Home/cart" class="site-header__carts shopcart">
+                                    @*dropdown-toggle*@
+                                    <span class="cart-ico"><i class="icon-handbag"></i><span class="title-cart">My Cart</span></span>
+
+                                    @if (cartitems.Count == 0)
+                                    {
+                                        <span id="CartCount" class="cout_cart font-ct">0</span>
+                                        <span class="cart-total hidden-sm hidden-xs">
+                                            <span id="CartTotal" class="total_cart"><span class='money'>Rs. 0.00</span></span>
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span id="CartCount" class="cout_cart font-ct">@cartitems.Count</span>
+                                        <span class="cart-total hidden-sm hidden-xs">
+                                            <span id="CartTotal" class="total_cart"><span class='money'>Rs. @cartitems.Sum(x => x.ProductCost)</span></span>
+                                        </span>
+                                    }
+
+                                </a>
+                                <div class="block-content dropdown-content" style="display: none;">
+                                    <div class="no-items">
+                                        <p>Your cart is currently empty.</p>
+                                        <p class="text-continue btn"><a href="/">Continue Shopping</a></p>
+                                    </div>
+                                    <div class="block-inner has-items">
+                                        <div class="head-minicart">
+                                            <span class="label-products">Your Products</span>
+                                            <span class="label-price hidden">Price</span>
+                                        </div>
+                                        <ol id="minicart-sidebar" class="mini-products-list"></ol>
+                                        <div class="bottom-action actions">
+                                            <div class="price-total-w">
+                                                <span class="label-price-total">Subtotal:</span>
+                                                <span class="price-total"><span class="price"><span class='money'>$0.00</span></span></span>
+                                                <div style="clear:both;"></div>
+                                            </div>
+                                            <div class="button-wrapper">
+                                                <a href="@ApiUrl/Home//cart" class="link-button btn-gotocart" title="View your cart">View cart</a>
+                                                <a href="@ApiUrl/Home//checkout" class="link-button btn-checkout" title="Checkout">Checkout</a>
+                                                <div style="clear:both;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hot-line pull-right pr-5">
+                                <i class="icons icon-call-in"></i>
+                                <p style="line-height:19px;">Call Us <small style="font-weight:bold;color:gray;font-size:78%">(Mon-Sat)</small><br /><a class="text-pink" href="tel:+91-9440689551"> +91 9440689551</a><br /><small style="font-weight:bold;color:gray;font-size:78%;text-transform: none;">(10:00AM to 07:00PM)</small></p>
+                            </div>
+                            <div class="col-lg-7 search-header-w pull-right">
+                                <div class="icon-search hidden-lg hidden-md"><i class="icon-magnifier"></i></div>
+                                <div class="form_search">
+                                    @* <form class="formSearch" action="/search" method="get">*@
+                                    <input type="hidden" name="type" value="product">
+                                    <input class="form-control txtRelatedProducts" type="text" name="q" value="" id="" placeholder="Search products here... " autocomplete="off" />
+                                    <button class="btn btn-search" type="button" onclick="search()">
+                                        <span class="btnSearchText hidden">Search</span>
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                    @*</form>*@
+                                </div>
+                                <div class="search-drop">
+                                    <div class="autocomplete">
+                                        <p class="liAutocomplete"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="bg-info text-center visible-xs"><p class="mb-0 p-1" style="font-size: 12px;">Customer Care: <span class="font-weight-bold">Mon-Sat: 10:00am To 07:00pm</span></p></div>
+
+
+            <div class="header-bottom compad_hidden">
+                <div class="main-menu">
+                    <div class="container">
+                        <div class="row">
+
+                            <div class="horizontal_menu">
+                                <div id="shopify-section-ss-mainmenu" class="shopify-section">
+                                    <div class="main-megamenu">
+                                        <nav class="main-wrap">
+                                            <ul class="main-navigation nav hidden-tablet hidden-sm hidden-xs">
+                                                <li class="ss_megamenu_lv1 home ss_megamenu_drop width-custom arrow active">
+                                                    <a href="@ApiUrl">
+                                                        <span class="ss_megamenu_title">Home</span>
+                                                    </a>
+                                                </li>
+                                                <li class="ss_megamenu_lv1 new-arrivals ega-item-2">
+                                                    <a href="@ApiUrl/Home/NewArrivals">
+                                                        <span class="ss_megamenu_title">New Arrivals</span>
+                                                    </a>
+                                                </li>
+                                                <li class="ss_megamenu_lv1 promotions ega-item-3 ">
+                                                    <a href="@ApiUrl/Home/Comingsoon">
+                                                        <span class="ss_megamenu_title">Promotions</span>
+                                                    </a>
+                                                </li>
+                                                <li class="ss_megamenu_lv1 black-friday ega-item-6 ">
+                                                    <a href="@ApiUrl/Home/Search?key=promepro">
+                                                        <span class="ss_megamenu_title">Our Products</span>
+                                                    </a>
+                                                </li>
+                                                <li class="ss_megamenu_lv1 ega-item-7">
+                                                    <a href="@ApiUrl/Home/SpecialOffers">
+                                                        <span class="ss_megamenu_icon mega-hot">hot</span>
+                                                        <span class="ss_megamenu_title">Special Offer</span>
+                                                    </a>
+                                                </li>
+                                                @if (ViewBag.Title == "Cart")
+                                                {
+                                                    <li class="ss_megamenu_lv1 special-offer ega-item-8" style="display:none">
+                                                        @*<button class="btn btn-pink" onclick="window.location.href='@ApiUrl/Home/prescriptionpage'">*@
+
+                                                        <button class="btn btn-pink" onclick="window.location.href='@ApiUrl/Home/Medicines'">
+                                                            <i class="fa fa-upload"></i> Upload Prescription
+                                                        </button>
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    <li class="ss_megamenu_lv1 special-offer ega-item-8">
+                                                        <button class="btn btn-pink" onclick="window.location.href='@ApiUrl/Home/Medicines'">
+                                                            <i class="fa fa-upload"></i> Upload Prescription
+                                                        </button>
+                                                    </li>
+                                                }
+                                            </ul>
+
+                                        </nav>
+                                    </div>
+                                    <div class="navigation-mobile mobile-menu hidden-lg hidden-md">
+                                        <div class="logo-nav">
+                                            <a href="/" itemprop="url" class="site-header-logo-image">
+                                                <img src="@ApiUrl/assets/images/logo.png" srcset="@ApiUrl/assets/images/logo.png" alt="image" itemprop="logo" width="150">
+                                            </a>
+                                        </div>
+                                        <div class="menu-remove">
+                                            <div class="close-megamenu"><i class="icon-close"></i></div>
+                                        </div>
+                                        <ul class="nav site_nav_mobile active_mobile">
+                                            <li class="ss_megamenu_lv1 ss_megamenu_drop mobile_dropdown  active ">
+                                                <a href="@ApiUrl" title="Home">
+                                                    <span class="ss_megamenu_title">Home</span>
+                                                </a>
+                                            </li>
+                                            <li class="ss_megamenu_lv1">
+                                                <a href="@ApiUrl/Home/NewArrivals" title="New Arrivals">
+                                                    <span class="ss_megamenu_title">New Arrivals</span>
+                                                </a>
+                                            </li>
+                                            <li class="ss_megamenu_lv1">
+                                                <a href="@ApiUrl/Home/Comingsoon" title="Promotions">
+                                                    <span class="ss_megamenu_title">Promotions</span>
+                                                </a>
+                                            </li>
+                                            <li class="ss_megamenu_lv1">
+                                                <a href="@ApiUrl/Home/Search?key=promepro" title="Our Products">
+                                                    <span class="ss_megamenu_title">Our Products</span>
+                                                </a>
+                                            </li>
+                                            <li class="ss_megamenu_lv1">
+                                                <a href="@ApiUrl/Home/SpecialOffers" title="Special Offer">
+                                                    <span class="ss_megamenu_title">Special Offer</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mobile-toggle hidden-lg hidden-md">
+                                <div class="search-header-w">
+                                    @*<div class="icon-search hidden-lg hidden-md" id="searchiconhide" onclick="return window.location.href = '../../Home/Search?key=' + $('#mblRelatedProducts').val()"><i class="icon-magnifier"></i></div>
+                                        <div class="icon-search hidden-lg hidden-md col-xs-1" id="searchicontoshow" onclick="return window.location.href = '../../Home/Search?key=' + $('#mblRelatedProducts').val()" style="display:none"><i class="icon-magnifier"></i></div>*@
+
+                                    <div class="form_search col-xs-12">
+                                        <div class="formSearch">
+                                            <input type="hidden" name="type" value="product">
+                                            <input class="form-control mblRelatedProducts" type="text" name="q" value="" onkeyup="showsearchicon();" id="mblRelatedProducts" placeholder="Enter search product name here... " autocomplete="off" />
+                                            <button class="btn btn-search" type="submit" onclick="return window.location.href = '../../Home/Search?key=' + $('#mblRelatedProducts').val()">
+                                                <span class="btnSearchText hidden">Search</span>
+                                                <i class="fa fa-search"></i>
+                                            </button>
+                                        </div>
+                                        <div class="search-drop search-mbl" id="searchmblremove">
+                                            <div>
+                                                <p id="mblAutocomplete"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- cart div -->
+                                <!-- cart div ends-->
+                            </div>
+                            <div class="sidebar-megamenu vertical-menu no-padding ">
+                                <div id="shopify-section-ss-vertical-menu" class="shopify-section">
+                                    <div class="widget-verticalmenu">
+                                        <div class="vertical-content">
+                                            <div class="navbar-vertical">
+                                                <div id="show-verticalmenu" class="navbar-toggles">
+                                                    <i class="icon-menus"></i>
+                                                    <span class="title-nav">Categories</span>
+                                                </div>
+                                            </div>
+                                            <div class="vertical-wrapper">
+                                                <ul class="vertical-group">
+                                                    @*<li class="vertical-item level1 ">
+                                                            <a class="menu-link" href="@ApiUrl">
+                                                                <span class="menu-title">Home</span>
+                                                            </a>
+                                                        </li>*@
+                                                    @foreach (var item in ViewBag.superCatInfo)
+                                                    {
+                                                        if (item.GetType().GetProperty("SuperCategoryId").GetValue(item, null) != 10)
+                                                        {
+                                                            <li class="vertical-item level1 vertical_drop mega_parent">
+                                                                <a class="menu-link" href="@ApiUrl/@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null).Replace(" ", "-")/@item.GetType().GetProperty("SuperCategoryId").GetValue(item, null)">
+                                                                    <span class="menu-title">@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null)</span>
+                                                                    <span class="btn-dropdown-toggle"><i class="fa fa-angle-down"></i></span>
+                                                                </a>
+                                                                <div class="vertical-drop drop-mega drop-lv1 " style="width: 900px;">
+                                                                    <div class="row">
+                                                                        <div class="ss_megamenu_col col-md-12 col-sm-12">
+                                                                            <div class="row">
+                                                                                @foreach (var data in item.GetType().GetProperty("Categories").GetValue(item, null))
+                                                                                {
+                                                                                    <div class="ss_megamenu_col col-md-3">
+                                                                                        <ul class="content-links">
+                                                                                            <li class="ss_megamenu_lv2 menuTitle">
+                                                                                                <a href="@ApiUrl/@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null).Replace(" ", "-")/@data.GetType().GetProperty("CategoryName").GetValue(data, null).Replace(" ", "-")/@item.GetType().GetProperty("SuperCategoryId").GetValue(item, null)/@data.GetType().GetProperty("CategoryId").GetValue(data, null)" title="">@data.GetType().GetProperty("CategoryName").GetValue(data, null)</a>
+                                                                                            </li>
+
+                                                                                            @foreach (var info in data.GetType().GetProperty("SubCategories").GetValue(data, null))
+                                                                                            {
+                                                                                                <li class="ss_megamenu_lv3 ">
+                                                                                                    <a href="@ApiUrl/@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null).Replace(" ", "-")/@data.GetType().GetProperty("CategoryName").GetValue(data, null).Replace(" ", "-")/@info.GetType().GetProperty("SubCategoryName").GetValue(info, null).Replace(" ", "-")/@item.GetType().GetProperty("SuperCategoryId").GetValue(item, null)/@data.GetType().GetProperty("CategoryId").GetValue(data, null)/@info.GetType().GetProperty("SubCategoryId").GetValue(info, null)" title="">@info.GetType().GetProperty("SubCategoryName").GetValue(info, null)</a>
+                                                                                                </li>
+                                                                                            }
+                                                                                        </ul>
+                                                                                    </div>
+                                                                                }
+                                                                            </div>
+                                                                        </div>
+
+                                                                        @*<div class="ss_megamenu_col banner_first col-md-6 col-sm-6 space_vetical">
+                                                                                <div class="first vertical-banner">
+                                                                                    <a href="#">
+                                                                                        <img class="img-responsive" alt="EtroStore - HiTech eCommerce Multipurpose Shopify Theme" src="https://cdn.shopify.com/s/files/1/2435/7365/files/mega-bn2_c23772cc-53a1-49e3-9b80-acd4a51088f5.png?v=1508990446" />
+                                                                                    </a>
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                            <div class="ss_megamenu_col banner_second col-md-6 col-sm-6 space_vetical">
+                                                                                <div class="first vertical-banner">
+                                                                                    <a href="#">
+                                                                                        <img class="img-responsive" alt="EtroStore - HiTech eCommerce Multipurpose Shopify Theme" src="https://cdn.shopify.com/s/files/1/2435/7365/files/mega-bn1_b2ae8b80-01e7-4bb6-beb8-1ec7fb3c6488.png?v=1508990437" />
+                                                                                    </a>
+                                                                                </div>
+                                                                            </div>*@
+                                                                    </div>
+                                                                </div>
+
+                                                            </li>
+                                                        }
+                                                    }
+                                                    <li class="vertical-item level1">
+                                                        <a class="menu-link" href="https://www.healthurwealth.com/Beautify-Me/1">
+                                                            <span class="menu-title">Skin Care Essentials</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- header for homepage ends -->
+        <div class="quick-view"></div>
+        <div class="page-container" id="PageContainer">
+            <div class="main-content" id="MainContent">
+                <!-- main content goes here -->
+                @RenderBody()
+
+                <!-- main content ends here -->
+            </div>
+        </div>
+
+        <!-- footer for homepage-->
+        <div id="shopify-section-footer" class="shopify-section">
+            <footer data-section-id="footer" data-section-type="header-section" class="site-footer clearfix">
+                <div class="footer-1">
+                    <div class="footer-logo">
+                        <div class="container">
+                            <div class="wrap row">
+                                <div class="row">
+                                    <div class="col-sm-3 col-xxs-6 text-center-xs">
+                                        <h2>Need Help?</h2>
+                                        <h3 class="pt15">Call Us Now - <span class="mobi">+91 9440689551</span></h3>
+                                        <p class="hide"> Support Team 24/7 AT  8885044001</p>
+                                    </div>
+                                    <div class="col-sm-1 col-xxs-6 text-center-xs">
+                                        <h5 class="text-white pt20">(OR)</h5>
+                                    </div>
+                                    <div class="col-sm-8 col-xxs-6">
+                                        <div class="footer-newsletter">
+                                            <div class="newsletter">
+                                                <div class="input-group password__input-group">
+                                                    <div class="form-group col-md-4 col-sm-6 col-xs-12">
+                                                        <input type="text" name="Person_Name" id="txtPersonName" required class="input-group__field newsletter__input" value="" placeholder="Name">
+                                                    </div>
+                                                    <div class="form-group col-md-4 col-sm-6 col-xs-12">
+                                                        <input type="number" name="Person_Number" id="txtPersonNumber" required class="input-group__field newsletter__input" value="" placeholder="Mobile Number">
+                                                    </div>
+                                                    <div class="form-group col-md-4 col-sm-6 col-xs-12">
+                                                        <input type="email" name="Person_Email" id="txtPersonEmail" required class="input-group__field newsletter__input" value="" placeholder="Email Address">
+                                                    </div>
+                                                    <span class="input-group__btn">
+                                                        <button type="submit" onclick="submitNeedHelp();" class="btn newsletter__submit" name="" id="btnNeed">
+                                                            Send
+                                                        </button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-top">
+                        <div class="container">
+                            <div class="footer-wrapper row">
+                                <div class="row">
+                                    <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-xxs-6 ft-item">
+                                        <div class="footer-block">
+
+                                            <h3 class="footer-block-title"> Beautify Me</h3>
+                                            <ul class="footer-block-content">
+                                                <li><a href="@ApiUrl/Beautify-Me/Skin-Care/1/1">Skin Care</a></li>
+                                                <li><a href="@ApiUrl/Beautify-Me/Hair-Care/1/2">Hair Care</a></li>
+                                                <li><a href="@ApiUrl/Beautify-Me/Bath-and-Body-Care/1/3">Bath and Body Care</a></li>
+                                                <li><a href="@ApiUrl/Beautify-Me/Men-Care-and-Grooming/1/4">Men Care and Brooming</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-xxs-6 ft-item">
+                                        <div class="footer-block">
+
+                                            <h3 class="footer-block-title"> Daily Care</h3>
+                                            <ul class="footer-block-content">
+                                                <li><a href="@ApiUrl/Daily-Care/General-Health/2/5">General Health</a></li>
+                                                <li><a href="@ApiUrl/Daily-Care/Health--Supplements/2/6">Health Supplements</a></li>
+                                                <li><a href="@ApiUrl/Daily-Care/Wellness-Food/2/7">Wellness Food</a></li>
+                                                <li><a href="@ApiUrl/Daily-Care/Condition-Specific/2/8">Condition Specific</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-xxs-6 ft-item">
+                                        <div class="footer-block">
+
+                                            <h3 class="footer-block-title"> Health Devices</h3>
+                                            <ul class="footer-block-content">
+                                                <li><a href="@ApiUrl/Health-Devices/Diagnostics-and-Monitoring-Equipment/3/9">Diagnostics and Monitoring Equipment</a></li>
+                                                <li><a href="@ApiUrl/Health-Devices/Respiratory-Assistance/3/10">Respiratory Assistance</a></li>
+                                                <li><a href="@ApiUrl/Health-Devices/Pain-Assistance/3/11">Pain Assistance</a></li>
+                                                <li><a href="@ApiUrl/Health-Devices/Patient-Assistance/3/12">Patient Assistance</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-xxs-6 ft-item">
+                                        <div class="footer-block">
+
+                                            <h3 class="footer-block-title"> Personal Wellness</h3>
+                                            <ul class="footer-block-content">
+                                                <li>
+                                                    <a href="@ApiUrl/Personal-Wellness/Self-Care/5/17">Self-Care</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Personal-Wellness/Dental-Care/5/19">Dental Care</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Personal-Wellness/Vision-Care/5/20">Vision Care</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Personal-Wellness/Ostomy-Care/5/31">Ostomy Care</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Personal-Wellness/Protein--Supplements/5/25">Protein Supplements</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-xxs-6 ft-item">
+                                        <div class="footer-block">
+                                            <h3 class="footer-block-title">Mom & Baby</h3>
+                                            <ul class="footer-block-content">
+                                                <li>
+                                                    <a href="@ApiUrl/Mom-and-Baby/To-be-Moms/6/21">To be Moms</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Mom-and-Baby/Diapers/6/22">Diapers</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Mom-and-Baby/Feeding/6/23">Feeding</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Mom-and-Baby/Bath-and-Skin-Care/6/24">Bath & Skin Care</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-xxs-6 ft-item">
+                                        <div class="footer-block">
+                                            <h3 class="footer-block-title"> Fitness</h3>
+                                            <ul class="footer-block-content">
+                                                <li>
+                                                    <a href="@ApiUrl/Fitness/Proteins/4/14">Proteins</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Fitness/Workout-essentials/4/15">Workout Essentials</a>
+                                                </li>
+                                                <li>
+                                                    <a href="@ApiUrl/Fitness/Nutrition/4/16">Nutrition</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-center">
+                        <div class="container">
+                            <ul class="footer-block-content footer-link row">
+                                <li><a href="@ApiUrl/Home/Aboutus">About Us</a></li>
+                                <li><a href="@ApiUrl/Home/PrivacyPolicy">Privacy Policy</a></li>
+                                <li><a href="@ApiUrl/Home/TermsAndConditions">Terms & Conditions</a></li>
+                                <li><a href="@ApiUrl/Home/OrdersAndReturns">Orders & Returns</a></li>
+                                <li><a href="@ApiUrl/Home/Disclaimer">Disclaimer</a></li>
+                                <li><a href="@ApiUrl/Home/Contact">Contact Us</a></li>
+                            </ul>
+                            <div class="wrap row">
+                                @*<a href="#">Samsung Mobile</a> | <a href="#">Canon Camera</a> | <a href="#">Sony Camera</a> | <a href="#">Jacket Men</a> | <a href="#">Point shoot camera</a> | <a href="#">Camera Lens</a> | <a href="#">amera Tripod</a> | <a href="#">Camera Bag</a>
+                                    <a href="#">Apple Laptop</a> | <a href="#">Acer Laptop</a> | <a href="#">Samsung Laptop</a> | <a href="#">Lenovo Tablet</a> | <a href="#">Sony Laptop</a> | <a href="#">Accessories</a> | <a href="#">Asus Laptop</a> | <a href="#">Toshiba Laptop</a> | <a href="#">LG Laptop</a> | <a href="#">HP Laptop</a> | <a href="#">Notebook</a>
+                                    <a href="#">Sony TV</a> | <a href="#">Samsung TV</a> | <a href="#">LG TV</a> | <a href="#">Panasonic TV</a> | <a href="#"> Onida TV</a> | <a href="#">Toshiba TV</a> | <a href="#">Philips TV</a> | <a href="#">Micromax TV</a> | <a href="#">LED TV</a> | <a href="#">LCD TV</a> | <a href="#">Plasma TV</a> | <a href="#">D TV</a> | <a href="#">Smart TV</a>*@
+                                <p class="hide">Health has become a complex facet for many people around the world. The majority of the health care products include Wellness, Diabetes, and Joint Supports Etc. Taking good care of your health helps keep you in good shape both physically and mentally . You are the one who can make the biggest impact on your own health. To maintain or improve your health, you not only need to make good lifestyle choices--you need to get the best healthcare you can.</p>
+                                <p>Healthurwealth  we are ceaselessly attempting to give a 360° answer for your life's needs,Health is Wealth is a typical and popular saying. Great well-being is the sentiment mental, physical and social prosperity by any individual and not exclusively to be free of disease. It is exceptionally vital which everybody should keep up to get free of body issue and feel great record-breaking anyway it relies upon a few things. Beautify me, Daily Care, Fitness, Personal wellness, Mom and Baby, Ayurveda.</p>
+                                <p>Our group tries to convey creative and time-tried items and administrations to our clients. If you don't mind interface with our help groups who are there to help and guide you with any inquiry you may have.</p>
+
+                                <p><strong>Beautify Me:</strong> We not just mean to bring our clients better well-being, wellness and nourishment arrangements yet in addition excellence and health. Peruse through best offering beauty care products, fragrance and individual care brands We seek to give an extensive variety items related to beauty care, Skin care,hair care, bath and body care, men care and grooming.   </p>
+                                <p><strong>Daily Care:</strong> To enjoy good health,to bring true happiness to one's family, to bring peace to all,we take care of your daily health, general health, health supplements, wellness food, condition specific. 'healthy are riches' which are said by the popular identities of the world.</p>
+                                <p><strong>Fitness:</strong> We are India's go-to well being goal, and we are determined to enhance individuals' ways of life. Well being, wellness, and health go as one. Practicing consistently and eating a very much adjusted nutritious eating routine with supplements, for example, vitamins and minerals can help empower you at work and at home. We have an extensive exhibit of items like proteins, workout essentials, nutrition.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="goToTop" class=""><span></span></div>
+                    <div class="footer-bottom ">
+                        <div class="container">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-3 col-sm-3 col-xs-12 inner_payment text-center-xs">
+                                        <img class="img-payment" alt="payment image" src="@ApiUrl/assets/images/payement-images.png" />
+                                    </div>
+
+                                    <div class="col-md-5 col-sm-5 col-xs-12 inner_payment text-center-xs">
+                                        @*<div class="review-widget_net" data-uuid="9dbaccd8-e3af-4c83-87bd-dabf629ff7a1" data-template="10" data-filter="" data-lang="en" data-theme="light"><center><a href="https://www.review-widget.net/" target="_blank" rel="noopener"><img src="https://grwapi.net/assets/spinner/spin.svg" title="Google Review Widget" alt="Google Review Widget"></a></center></div><script async type="text/javascript" src="https://grwapi.net/widget.min.js"></script>*@
+                                    </div>
+                                    <div class="col-md-4 col-sm-4 col-xs-12 inner_payment text-right text-center-xs xsmt20">
+                                        <p class="text-primary"><strong>Shipping Partners:</strong>&nbsp; <img class="img-payment" alt="partner image" src="@ApiUrl/assets/images/partners.png" /></p>
+                                    </div>
+
+                                    <div class="col-xs-12 hidden-lg hidden-md hidden-sm visible-xs text-center-xs xsmt20">
+                                        <div class="socials-wraps">
+                                            <p class="text-primary"><strong>Find us on:</strong></p>
+                                            <ul>
+                                                <li class="facebook"><a class="_blank" href="https://www.facebook.com/healthurwealthonline" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                                                <li class="twitter"><a class="_blank" href="https://twitter.com/healthurwealthc" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                                                <li class="instagram"><a class="_blank" href="https://instagram.com/huwsocial?igshid=x4oorqk08rzp" target="_blank"><i class="fa  fa-instagram"></i></a></li>
+                                                <li class="youtube"><a class="_blank" href="https://www.youtube.com/channel/UCZcV5rZLKC7f8Vso0Ga-uiw" target="_blank"><i class="fa  fa-youtube"></i></a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-xs-12 copyright a-center">
+                                        @*<address>Health ur Wealth © 2017. All Rights Reserved. Developed by <a title="Zon Innovative" target="_blank" href="http://zoninnovative.com/">Zon Innovative</a></address>*@
+                                        <address>© 2020, Healthurwealth.com. All Rights Reserved. Developed by <a title="Zon Innovative" target="_blank" href="http://zoninnovative.com/"><img src="~/assets/images/zon-logo.png" alt="zon logo" style="vertical-align: text-bottom;" /> Zon Innovative</a></address>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- footer for homepage ends-->
+        <!-- contact form start -->
+        <div class="form-parent">
+            <div name="contact-form" class="cc-float-form">
+                <p>Stay home and self-isolate even with minor symptoms such as cough, headache, mild fever, until you recover</p>
+                <p class="font-weight-bold">Get Your Covid Test Done &#64; Home</p>
+                <a href="/Covid">Test Now</a>
+            </div>
+        </div>
+        <!-- contact form end -->
+        <!-- Social Fixed -->
+        @*<div class="socials-wrap hidden-sm hidden-xs">
+                <ul>
+                    <li class="li-social facebook-social">
+                        <a title="Facebook" href="https://www.facebook.com/healthurwealthonline" target="_blank">
+                            <span class="fa fa-facebook icon-social"></span>
+                        </a>
+                    </li>
+
+
+                    <li class="li-social twitter-social">
+                            <a title="Twitter" href="https://twitter.com/healthurwealthc" target="_blank">
+                                <span class="fa fa-twitter icon-social"></span>
+                            </a>
+                        </li>
+
+
+                    <li class="li-social google-social">
+                            <a title="Google+" href="#" target="_blank">
+                                <span class="fa fa-google-plus icon-social"></span>
+                            </a>
+                        </li>
+
+
+                        <li class="li-social pinterest-social">
+                            <a title="Pinterest" href="#" target="_blank">
+                                <span class="fa fa-youtube icon-social"></span>
+                            </a>
+                        </li>
+
+                </ul>
+            </div>*@
+        <div id="shopify-section-ss-tools" class="shopify-section">
+            @*<script src="@ApiUrl/assets/js/jquery.tmpl.min.js" type="text/javascript"></script>*@
+        </div>
+        <div id="shopify-section-ss-facebook-message" class="shopify-section">
+            <div id="fb-root"></div>
+        </div>
+        <div id="shopify-section-ss-category-cowdown" class="shopify-section hidden-sm hidden-xs"></div>
+    </div>
+    <div class="model-popup">
+        <!--   Popup Cart -->
+        @*<div class="popup_cart bg_1 modal-pu pu-cart">
+                <div class="popup_content">
+                    <div class="container a-center">
+                        <div class="popup_inner">
+                            <a class="popup_close close-pu" href="#" title=""><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 37 40"><path d="M21.3 23l11-11c.8-.8.8-2 0-2.8-.8-.8-2-.8-2.8 0l-11 11-11-11c-.8-.8-2-.8-2.8 0-.8.8-.8 2 0 2.8l11 11-11 11c-.8.8-.8 2 0 2.8.4.4.9.6 1.4.6s1-.2 1.4-.6l11-11 11 11c.4.4.9.6 1.4.6s1-.2 1.4-.6c.8-.8.8-2 0-2.8l-11-11z" /></svg></a>
+                            <div class="product-image">
+                                <img alt="" src="@ApiUrl/assets/images/ajax-loader9c9b.gif" style="max-width:100px; height:auto" />
+                            </div>
+                            <div class="product-info">
+                                <p class="product-name"></p>
+                                <div class="actions">
+                                    <button class="btn btn-primary" onclick="window.location='cart.html'">View Cart</button>
+                                    <button class="btn btn-primary" onclick="window.location='login.html'">Check out</button>
+                                </div>
+                            </div>
+                            <div class="mesenger-noty"> <p class="success-message btn-cart">Added To Your Shopping Cart!</p></div>
+                        </div>
+                    </div>
+                    <div class="popup_bg">&nbsp;</div>
+                </div>
+            </div>*@
+        <!--   Newleter -->
+        <!-- Social Fixed -->
+        <div class="socials-wrap hidden-lg hidden-md hidden-sm hidden-xs">
+            <ul>
+                <li class="li-social facebook-social">
+                    <a title="Facebook" href="https://www.facebook.com/healthurwealthonline" target="_blank">
+                        <span class="fa fa-facebook icon-social"></span>
+                    </a>
+                </li>
+                @*<li class="li-social twitter-social">
+                        <a title="Twitter" href="https://twitter.com/healthurwealthc" target="_blank">
+                            <span class="fa fa-twitter icon-social"></span>
+                        </a>
+                    </li>*@
+                @*<li class="li-social google-social">
+                        <a title="Google+" href="#" target="_blank">
+                            <span class="fa fa-google-plus icon-social"></span>
+                        </a>
+                    </li>*@
+                @*<li class="li-social pinterest-social">
+                        <a title="Pinterest" href="#" target="_blank">
+                            <span class="fa fa-youtube icon-social"></span>
+                        </a>
+                    </li>*@
+            </ul>
+        </div>
+        <!--   Loading Icon -->
+        <div class="ss-loading" style="display: none;"></div>
+    </div>
+    @*<div class="clearfix" id="quickview-template" style="display:none">
+            <div class="overlay"></div>
+            <div class="content clearfix">
+                <a href="javascript:void(0)" class="close-quickview"><i class="fa fa-remove"></i></a>
+                <div class="row">
+                    <div class="qv-left product-img-box col-md-5">
+                        <div class="quickview-image"></div>
+                        <div class="more-view-wrapper">
+                            <ul class="product-photo-thumbs owl-carousel"></ul>
+                        </div>
+                    </div>
+                    <div class="qv-right product-shop col-md-7">
+                        <div class="product-item">
+                            <h2 class="product-title"><a>&nbsp;</a></h2>
+                            <div class="box-price">
+                                <span class="price price-new"></span>
+                                <span class="compare-price price-old"></span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-inventory">
+                                    <label>Availability</label>
+                                    <span></span>
+                                </p>
+                                <p class="product-type">
+                                    <label>Product type</label>
+                                    <span></span>
+                                </p>
+                                <p class="product-vendor">
+                                    <label>Vendor</label>
+                                    <span></span>
+                                </p>
+                            </div>
+                            <p class="product-description"></p>
+                            <div class="details clearfix">
+                                <form action="#" method="post" class="variants">
+                                    <select name='id' style="display:none"></select>
+                                    <div class="product-variants clearfix">
+
+                                    </div>
+                                    <div class="add-to-box clearfix">
+                                        <div class="total-price">
+                                            <label>Subtotal</label><span class="money"></span>
+                                        </div>
+                                        <div class="wrap-qty">
+                                            <label>Qty:</label>
+                                            <div class="qty-set">
+                                                <input type="text" name="quantity" value="1" class="quantity">
+                                                <div class="inc button">+</div>
+                                                <div class="dec button">-</div>
+                                            </div>
+                                        </div>
+                                        <div class="actions">
+                                            <button type="button" class="btn add-to-cart-btn" data-variants_id="">Add to cart</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+    <!-- login popup -->
+    <div class="modal mt40 pt-5" id="popup-login">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- Modal body -->
+                <div class="modal-body clearfix padd0">
+                    <div class="col-lg-7">
+                        <div class="carousel-wrap">
+                            <div class="owl-carousel carousel-images">
+                                <div class="item text-center">
+                                    <img src="https://www.1mg.com/images/login-signup/Know-Your-Medicines.png" class="img-responsive center-block mb-4" style="width:auto;" />
+                                    <h4 class="font-weight-bold mt-5 pt-5">Know our medicines</h4>
+                                    <p>View medicine information like usage, side effects and cheaper substitutes before you take them.</p>
+                                </div>
+
+                                <div class="item text-center">
+                                    <img src="https://www.1mg.com/images/login-signup/Home-Delivery-of-Medicines.png" class="img-responsive center-block mb-4" style="width:auto;" />
+                                    <h4 class="font-weight-bold mt-5 pt-5">Medicines, Home delivered</h4>
+                                    <p>Order any medicine or health product and we’ll deliver it for free.<br /> Enjoy discounts on everything.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-secondary col-lg-5 padd0 pt-5 mt-3" id="log">
+                        <!-- Modal Header -->
+                        <div class="modal-header mb-2 mt-2 pt-5">
+                            <h3 class="modal-title pull-left" style="font-weight:900;">Login</h3>
+                            @*<button type="button" class="close" data-dismiss="modal">&times;</button>*@
+                        </div><label class="alert alert-danger" hidden id="loginerror">Invalid Credentials</label>
+                        <div class="form-group field--half field field--required col-xs-12 mt-3">
+                            <div class="field__input-wrapper">
+                                <input placeholder="Email" class="field__input form-control" type="email" name="" id="username_txt" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <div class="field__input-wrapper">
+                                <input placeholder="password" class="field__input form-control" type="password" name="" id="password_txt" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <input type="submit" value="Login" id="login_button" onclick="login_ajax_function()" class="btn btn-pink btn-lg btn-block">
+                        </div>
+                        <div class="form-group col-lg-12 text-center mt-2">
+                            <p class="break-heading text-center"><span>New to Health ur Wealth?</span></p>
+                            <p>Click here to <a href="javascript:;" class="text-blue" id="ca">Create Account</a></p>
+                            <small>
+                                By logging in, you agree to our <a><u>Terms and Conditions</u></a>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="nav-secondary col-lg-5 padd0" style="display:none;" id="reg">
+                        <!-- Modal Header -->
+                        <div class="modal-header mb-4 mt-4">
+                            <h4 class="modal-title pull-left" style="font-weight:900;">Registration</h4>
+                        </div>
+                        @*@using (Html.BeginForm("Registration", "Home", new { FormMethod.Post }))
+                            {*@
+                        <input type="hidden" value="1" name="Redirectvalue" />
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <div class="field__input-wrapper">
+                                <input placeholder="First Name" class="field__input form-control" type="text" value="" name="FirstName" id="FirstName" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <div class="field__input-wrapper">
+                                <input placeholder="Last Name" class="field__input form-control" type="text" value="" name="LastName" id="LastName" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <div class="field__input-wrapper">
+                                <input placeholder="Mobile Number" class="field__input form-control" type="text" value="" name="MobileNo" id="MobileNumber" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <div class="field__input-wrapper">
+                                <input placeholder="Email" class="field__input form-control" type="email" value="" name="EmailId" id="Email" autocorrect="off" autocapitalize="off" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <div class="field__input-wrapper">
+                                <input placeholder="Password" class="field__input form-control" type="password" value="" name="PassCode" id="CreatePassword" required />
+                            </div>
+                        </div>
+                        <div class="form-group field--half field field--required col-xs-12">
+                            <input type="submit" value="Create Account" id="create_account_button" onclick="create_account_function()" class="btn btn-pink btn-lg btn-block">
+                        </div>
+                        <div class="form-group col-lg-12 text-center">
+                            <p class="break-heading text-center"><span>Have account with Healthurwealth!</span></p>
+                            <p>Click here to <a href="javascript:;" class="text-blue" id="lo">Login</a></p>
+                        </div>
+                        @*}*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- login popup ends -->
+    <!-- cookies bar -->
+    <div class="alert alert-dismissible text-center cookiealert" role="alert">
+        <div class="cookiealert-container">
+            <b>Do you like cookies?</b> &#x1F36A; We use cookies to ensure you get the best experience on our website.</a>
+
+            <button type="button" class="btn btn-primary btn-sm acceptcookies" aria-label="Close">
+                I agree
+            </button>
+        </div>
+    </div>
+
+    <!-- cookiealert.css -->
+    <link rel="stylesheet" href="@ApiUrl/assets/css/cookiealert.css">
+    <script src="@ApiUrl/assets/js/cookiealert.js"></script>
+    <!-- cookies bar ends -->
+    <!--Start of Tawk.to Script-->
+    @*<script type="text/javascript">
+            var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+            (function () {
+                var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+                s1.async = true;
+                s1.src = 'https://embed.tawk.to/5bcdd69ab9993f2ada152544/default';
+                s1.charset = 'UTF-8';
+                s1.setAttribute('crossorigin', '*');
+                s0.parentNode.insertBefore(s1, s0);
+            })();
+        </script>*@
+    <!--End of Tawk.to Script-->
+    <script src="@ApiUrl/assets/js/ss_custom.js" type="text/javascript"></script>
+    @*<script src="@ApiUrl/assets/js/jquery-cookie.min.js" type="text/javascript"></script>
+        <script src="@ApiUrl/assets/js/api.jquery.js" type="text/javascript"></script>*@
+    <script src="@ApiUrl/assets/js/jquery.nav.js" type="text/javascript"></script>
+    <link href="@ApiUrl/assets/css/owl.carousel.min.css" rel="stylesheet" type="text/css" media="all" />
+    <script src="@ApiUrl/assets/js/owl.carousel.min.js" type="text/javascript"></script>
+    <script src="@ApiUrl/assets/js/libs.js" type="text/javascript"></script>
+    <script src="@ApiUrl/assets/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="@ApiUrl/assets/js/jquery.elevateZoom.min.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        (function (l, a, c, r, i, t, z) {
+            l[c] = l[c] || function () {
+                (l[c].q = l[c].q || []).push(arguments)
+            };
+            t = a.createElement(r);
+            t.async = 1;
+            t.src = "https://ljs.lacritz.ai/api/config/" + i;
+            z = a.getElementsByTagName(r)[0];
+            z.parentNode.insertBefore(t, z);
+        })(window, document, "lacritz", "script", "A01002");
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#covid-19").modal('show');
+        });
+    </script>
+    <script>
+        function showsearchicon() {
+            $('#searchicontoshow').show();
+            $('#searchiconhide').hide();
+
+        }
+        $(document).ready(function () {
+            $('.txtRelatedProducts').keyup(function (e) {
+                var code = e.keyCode || e.which;
+                var searchText = $('.txtRelatedProducts').val();
+                if (code == 13) {
+                    window.location.href = '@ApiUrl/Home/Search?key=' + searchText;
+                }
+                else {
+                    var previousLength = searchText.length;
+                    if (searchText.length > 2) {
+                        if (searchText.length > previousLength)
+                        {
+
+                        }
+                        $.ajax({
+                            //contentType: "application/json; charset=utf-8",
+                            url: '@ApiUrl/Home/SearchAutoCompletList?searchText=' + searchText,
+                            type: 'get',
+                            //dataType: 'json',
+                            //async: true,
+                            success: function (data) {
+                                $('.autocomplete').show();
+                                $('.liAutocomplete').html(data);
+                                $('#mblAutocomplete').html(data);
+                                $('.search-drop').css({ 'z-index': '100','display':'block' });
+
+                            }
+                        });
+                    }
+                }
+            });
+$(document).mouseup(function (e) {
+            var container = $(".autocomplete");
+            // if the target of the click isn't the container nor a descendant of the container
+            if (!container.is(e.target) && container.has(e.target).length === 0) {
+                container.hide();
+                $('.search-drop').css({ 'display': 'none' });
+                 $('.search-mbl').css({ 'z-index': '0' });
+            }
+        });
+            $('#mblRelatedProducts').keyup(function (e) {
+                var code = e.keyCode || e.which;
+                var searchText = $('#mblRelatedProducts').val();
+                if (code == 13) {
+                    window.location.href = '@ApiUrl/Home/Search?key=' + searchText;
+                }
+                else {
+                    var previousLength = searchText.length;
+                    if (searchText.length > 2) {
+                        if (searchText.length > previousLength)
+                        {
+
+                        }
+
+                        $.ajax({
+                            //contentType: "application/json; charset=utf-8",
+                            url: '../../Home/SearchAutoCompletList?searchText=' + searchText,
+                            type: 'get',
+                            //dataType: 'json',
+                            //async: true,
+                            success: function (data) {
+
+                                $('#mblAutocomplete').html(data);
+
+                                $('#searchmblremove').css({ 'z-index': '1000','display':'block' });
+                            }
+                        });
+                    }
+                }
+            });
+        });
+        function search() {
+            var searchText = $('.txtRelatedProducts').val();
+            if (searchText != "" && searchText != null && searchText != undefined) {
+                    window.location.href = '@ApiUrl/Home/Search?key=' + searchText;
+                }
+        }
+    </script>
+
+    <script type="text/javascript">
+        $('.carousel-images').owlCarousel({
+            loop: true,
+            dots: true,
+            nav: true,
+            autoplay: true,
+            autoplayHoverPause: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 1
+                },
+                1000: {
+                    items: 1
+                }
+            }
+        })
+        $('#my_account').click(function () {
+            $('ul.dropdown-menu').show();
+        });
+        //for mobile dropdown
+        $(window).resize(function () {
+            if ($(window).width() <= 500) {
+                $('.ul.dropdown-menu').hide();
+                $('.account').click(function () {
+                    $('.ul.dropdown-menu').hide()
+                    $('.' + this.value).show().css({ "display":"block" });
+                });
+            }
+        });
+
+        $('#searchiconhide').click(function () {
+            $('.form_search').fadeToggle();
+        });
+
+  function submitNeedHelp() {
+        //if (isEmail($('#txtPersonEmail').val()) == true)
+        //{
+            $('#btnNeed').attr('disabled', true);
+            var name = $('#txtPersonName').val();
+            var number = $('#txtPersonNumber').val();
+      var email = $('#txtPersonEmail').val();
+
+            if (name != '' && number != '') {
+                $.ajax({
+                    url: '@ApiUrl/Home/NeedHelp?PersonName=' + name + '&PersonNumber=' + number + '&PersonEmail=' + email,
+                    type: 'get',
+                    dataType: 'json',
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+
+                    },
+                    error: function (xhr) {
+                        alert();
+                    }
+                });
+                window.setTimeout(function () {
+                    alert('Your information submitted... One of my customer service executive will contact you soon... Thanks');
+                    $('#txtPersonName').val('');
+                    $('#txtPersonNumber').val('');
+                    $('#txtPersonEmail').val('');
+                    $('#btnNeed').attr('disabled', false);
+                }, 5000);
+            }
+            else {
+                alert("Please enter all fields");
+                $('#btnNeed').attr('disabled', false);
+            }
+        //}
+        //else
+        //{
+        //    alert("email not in proper format");
+        //}
+    }
+    </script>
+    <script>
+        function isEmail(email) {
+            var regex = /^([a-zA-Z0-9_.+-])+\u0040(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+            alert(regex.test);
+            return regex.test(email);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#txtPersonName').keyup(function () {
+                this.value = this.value.replace(/[^A-Za-z\.]/g, '');
+            });
+
+        });
+    </script>
+    <script src="https://use.typekit.net/twi7eqn.js"></script>
+    <script>try { Typekit.load({ async: false }); } catch (e) { }</script>
+    <script>
+    function loginbuttonfunction()
+    {
+        //alert('hi');
+        var currentpageurl = window.location.href;
+        $.ajax({
+                url: '@ApiUrl/Home/storepreviousurl?url='+currentpageurl,
+                type: 'get',
+                dataType: 'json',
+                contentType: "application/json; charset=utf-8",
+                success: function (data)
+                {
+
+                }
+        });
+        window.location.href = "@ApiUrl/Home/Logout";
+        }
+        //login and register sections hide and show
+        $('#ca').click(function () {
+            $('#reg').show();
+            $('#log').hide();
+        })
+        $('#lo').click(function () {
+            $('#reg').hide();
+            $('#log').show();
+        })
+    </script>
+    <script>
+        $(document).ready(function () {
+        $.ajax({
+                url: '@ApiUrl/Home/userwalletlayoutupdateajax',
+                type: 'get',
+                dataType: 'json',
+                contentType: "application/json; charset=utf-8",
+                success: function (data)
+                {
+                    $("#userwalletamountinlayout").html('&#8377;'+data);
+                }
+        });
+        });
+
+       //autocomplete hide script
+
+    </script>
+    <!-- WhatsHelp.io widget -->
+    @*<script type="text/javascript">
+            (function () {
+                var options = {
+                    whatsapp: "+91 9440689551", // WhatsApp number
+                    call: "+91 9440689551", // Call phone number
+                    call_to_action: "Message us", // Call to action
+                    button_color: "#A8CE50", // Color of button
+                    position: "left", // Position may be 'right' or 'left'
+                    order: "whatsapp,call", // Order of buttons
+                };
+                var proto = document.location.protocol, host = "whatshelp.io", url = proto + "//static." + host;
+                var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = url + '/widget-send-button/js/init.js';
+                s.onload = function () { WhWidgetSendButton.init(host, proto, options); };
+                var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+            })();
+        </script>*@
+    <!-- /WhatsHelp.io widget -->
+
+
+    <script>
+
+
+
+        function subbtn() {
+        };
+        $(document).ready(function () {
+
+            Notification.requestPermission();
+            $('#myDiv').floatingWhatsApp({
+                phone: '+919440689551',
+                popupMessage: 'Hello, how can we help you?',
+                showPopup: true
+            });
+        });
+    </script>
+    <!--  WhatsApp script  -->
+    <script>
+        !function (v) { v.fn.floatingWhatsApp = function (e) { var t, a, i = v.extend({ phone: "", message: "", size: "72px", backgroundColor: "#25D366", position: "left", popupMessage: "", showPopup: !1, showOnIE: !0, autoOpenTimeout: 0, headerColor: "#128C7E", headerTitle: "WhatsApp Chat", zIndex: 0, buttonImage: '<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="isolation:isolate" viewBox="0 0 800 800" width="800" height="800"><defs><clipPath id="_clipPath_A3g8G5hPEGG2L0B6hFCxamU4cc8rfqzQ"><rect width="800" height="800"/></clipPath></defs><g clip-path="url(#_clipPath_A3g8G5hPEGG2L0B6hFCxamU4cc8rfqzQ)"><g><path d=" M 787.59 800 L 12.41 800 C 5.556 800 0 793.332 0 785.108 L 0 14.892 C 0 6.667 5.556 0 12.41 0 L 787.59 0 C 794.444 0 800 6.667 800 14.892 L 800 785.108 C 800 793.332 794.444 800 787.59 800 Z " fill="rgb(37,211,102)"/></g><g><path d=" M 508.558 450.429 C 502.67 447.483 473.723 433.24 468.325 431.273 C 462.929 429.308 459.003 428.328 455.078 434.22 C 451.153 440.114 439.869 453.377 436.434 457.307 C 433 461.236 429.565 461.729 423.677 458.78 C 417.79 455.834 398.818 449.617 376.328 429.556 C 358.825 413.943 347.008 394.663 343.574 388.768 C 340.139 382.873 343.207 379.687 346.155 376.752 C 348.804 374.113 352.044 369.874 354.987 366.436 C 357.931 362.999 358.912 360.541 360.875 356.614 C 362.837 352.683 361.857 349.246 360.383 346.299 C 358.912 343.352 347.136 314.369 342.231 302.579 C 337.451 291.099 332.597 292.654 328.983 292.472 C 325.552 292.301 321.622 292.265 317.698 292.265 C 313.773 292.265 307.394 293.739 301.996 299.632 C 296.6 305.527 281.389 319.772 281.389 348.752 C 281.389 377.735 302.487 405.731 305.431 409.661 C 308.376 413.592 346.949 473.062 406.015 498.566 C 420.062 504.634 431.03 508.256 439.581 510.969 C 453.685 515.451 466.521 514.818 476.666 513.302 C 487.978 511.613 511.502 499.06 516.409 485.307 C 521.315 471.55 521.315 459.762 519.842 457.307 C 518.371 454.851 514.446 453.377 508.558 450.429 Z  M 401.126 597.117 L 401.047 597.117 C 365.902 597.104 331.431 587.661 301.36 569.817 L 294.208 565.572 L 220.08 585.017 L 239.866 512.743 L 235.21 505.332 C 215.604 474.149 205.248 438.108 205.264 401.1 C 205.307 293.113 293.17 205.257 401.204 205.257 C 453.518 205.275 502.693 225.674 539.673 262.696 C 576.651 299.716 597.004 348.925 596.983 401.258 C 596.939 509.254 509.078 597.117 401.126 597.117 Z  M 567.816 234.565 C 523.327 190.024 464.161 165.484 401.124 165.458 C 271.24 165.458 165.529 271.161 165.477 401.085 C 165.46 442.617 176.311 483.154 196.932 518.892 L 163.502 641 L 288.421 608.232 C 322.839 627.005 361.591 636.901 401.03 636.913 L 401.126 636.913 L 401.127 636.913 C 530.998 636.913 636.717 531.2 636.77 401.274 C 636.794 338.309 612.306 279.105 567.816 234.565" fill-rule="evenodd" fill="rgb(255,255,255)"/></g></g></svg>' }, e), o = (t = !1, a = navigator.userAgent || navigator.vendor || window.opera, (/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i.test(a) || /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0, 4))) && (t = !0), t); this.addClass("floating-wpp"); var n, s = v(document.createElement("div")), p = v(document.createElement("div")), l = v(document.createElement("div")), c = v(document.createElement("div")), d = v(document.createElement("div")), m = v(document.createElement("div")), r = v(document.createElement("div")); if (p.addClass("floating-wpp-button-image"), s.addClass("floating-wpp-button").append(v(i.buttonImage)).css({ width: i.size, height: i.size, "background-color": i.backgroundColor }), (!(0 <= (n = window.navigator.userAgent).indexOf("MSIE") || n.match(/Trident.*rv\:11\./)) || i.showOnIE) && s.append(p).appendTo(this), s.on("click", function () { o && i.showPopup ? u() : C() }), i.showPopup) { var g = v(document.createElement("textarea")), h = v(document.createElement("strong")), w = v('<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="isolation:isolate" viewBox="0 0 20 18" width="20" height="18"><defs><clipPath id="_clipPath_fgX00hLzP9PnAfCkGQoSPsYB7aEGkj1G"><rect width="20" height="18"/></clipPath></defs><g clip-path="url(#_clipPath_fgX00hLzP9PnAfCkGQoSPsYB7aEGkj1G)"><path d=" M 0 0 L 0 7.813 L 16 9 L 0 10.188 L 0 18 L 20 9 L 0 0 Z " fill="rgb(46,46,46)"/></g></svg>'); function u() { l.hasClass("active") || (l.addClass("active"), g.focus()) } l.addClass("floating-wpp-popup"), c.addClass("floating-wpp-head"), d.addClass("floating-wpp-message"), r.addClass("floating-wpp-input-message"), m.addClass("floating-wpp-btn-send"), d.text(i.popupMessage), g.val(i.message), i.popupMessage || d.hide(), c.append("<span>" + i.headerTitle + "</span>", h).css("background-color", i.headerColor), m.append(w), r.append(g, m), h.addClass("close").html("&times;"), l.append(c, d, r).appendTo(this), d.click(function () { }), h.click(function () { }), c.click(function () { l.removeClass("active") }), g.keypress(function (e) { i.message = v(this).val(), 13 != e.keyCode || e.shiftKey || o || (e.preventDefault(), m.click()) }), m.click(function () { i.message = g.val(), C() }), this.mouseenter(function () { u() }), 0 < i.autoOpenTimeout && setTimeout(function () { u() }, i.autoOpenTimeout) } function C() { var e = "http://"; e += o ? "api" : "web", e += ".whatsapp.com/send?phone=" + i.phone + "&text=" + encodeURI(i.message), window.open(e) } i.zIndex && v(this).css("z-index", i.zIndex), "right" === i.position && (this.css({ left: "auto", right: "15px" }), l.css("right", "0")) } }(jQuery);
+    </script>
+    <!--  WhatsApp script ends  -->
+    <style>
+        .carousel-images {
+            padding-top: 100px;
+        }
+
+        #covid-19 .modal-header {
+            padding: 15px;
+            border-bottom: 1px solid #e5e5e5;
+            position: absolute;
+            right: -6px;
+            z-index: 1000;
+            top: -9px;
+        }
+
+        #covid-19 .modal-body {
+            position: relative;
+            padding: 15px 0 35px;
+            background: #fff7b2;
+            min-height: auto;
+        }
+
+        #covid-19 .modal-dialog {
+            margin: 100px auto;
+        }
+
+        .form-parent {
+            width: 323px;
+            height: 175px;
+            background: transparent url("https://www.healthurwealth.com/assets/images/float-contact_2.png") no-repeat right 25px;
+            position: fixed;
+            top: 150px;
+            left: -275px;
+            z-index: 9999999;
+            transition: all ease 0.6s;
+            -moz-transition: all ease 0.6s;
+            -webkit-transition: all ease 0.6s;
+            -o-transition: all ease 0.6s;
+        }
+
+            .form-parent:hover {
+                left: 0;
+            }
+
+        .cc-float-form {
+            min-height: 160px;
+            background: #fff;
+            /*background: -moz-linear-gradient(top, #fff 5%, #f3eeee  100%);
+        background: -webkit-linear-gradient(top, #fff 5%, #f3eeee  100%);
+        background: -o-linear-gradient(top, #fff 5%, #f3eeee  100%);
+        background: -ms-linear-gradient(top, #fff 5%, #f3eeee  100%);
+        background: linear-gradient(to bottom, #fff 5%, #f3eeee  100%);*/
+            color: #fafafa;
+            text-align: center;
+            padding: 20px 0px 19px;
+            width: 273px;
+            border: 1px solid #d4d4d4;
+            /*border-radius: 5px;*/
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            box-shadow: 1px 5px 11px 4px rgba(0,0,0,0.3);
+        }
+
+            .cc-float-form a {
+                display: inline-block;
+                font-size: 15px;
+                font-weight: bold;
+                color: #fff;
+                background: #ff525b;
+                padding: 10px;
+                border-radius: 5px;
+            }
+
+            .cc-float-form p {
+                font-size: 14px;
+                color: #000;
+            }
+    </style>
+
+
+
+
+
+    </div>
+    <!--Zip Chat Code Start-<script src="https://bantu.fyi/scripts/livechatscript.js" id="myScript" data-parameter="14"></script>--Zip Chat Code End-->
+</body>
+</html>

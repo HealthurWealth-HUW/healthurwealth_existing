@@ -1,0 +1,1052 @@
+﻿@model Utility.Homemodel
+@{
+    /**/
+
+    ViewBag.Title = "Best Products related to health care and grooming | healthurwealth";
+    ViewBag.MetaKeywords = "healthcare india, health benefits, health care systems, care product, healthcare products";
+    ViewBag.MetaDescription = "Choose from a wide range of Personal and Health Care products from Grooming Items, daily care, health device, mom&amp;baby care. Visit us for many";
+    ViewBag.Canonical = Request.Url.AbsoluteUri;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success text-center">
+        <strong>Success!</strong> @TempData["Success"].ToString().
+    </div>
+}
+<div>
+    @*<div class="height_10"></div>*@
+    <div id="shopify-section-1509962114164" class="shopify-section home-section col-xs-12 no-padding">
+        <div class="container">
+            <div class="row row-slider">
+                <div class="widget-slideshow widget-slideshow1 pull-left">
+                    <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                        <!-- Indicators -->
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                            <li data-target="#myCarousel" data-slide-to="1"></li>
+                            <li data-target="#myCarousel" data-slide-to="2"></li>
+                        </ol>
+                        <!-- Wrapper for slides -->
+                        <div class="carousel-inner">
+                            <div class="item active">
+                                <img src="~/assets/images/slides/slide4.png" alt="Slider image" onclick="document.location='@ApiUrl/Home/Search?key=promepro';return false;">
+                            </div>
+
+                            <div class="item">
+                                <img src="~/assets/images/slides/slide3.png" alt="Slider image" onclick="document.location='@ApiUrl/Home/Search?key=durex';return false;">
+                            </div>
+
+                            <div class="item">
+                                <img src="~/assets/images/slides/slide1.png" alt="Slider image" onclick="document.location='@ApiUrl/Home/Search?key=adult%20diapers';return false;">
+                            </div>
+                        </div>
+
+                        <!-- Left and right controls -->
+                        <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                            <span class="fa fa-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                            <span class="fa fa-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                    @*<div class="col-slider no-padding">
+                            <div class="tp-banner-container" data-section-id="1509962114164" data-section-type="slideshow-section">
+                                <div class="tp-banner-1509962114164" data-speed="5000">
+                                    <ul>
+                                        <li data-transition="fade" data-slotamount="1" data-masterspeed="1000" data-link="#" data-target="_blank">
+                                            <img src="~/assets/images/slides/slide3.png" alt="Slide Image" data-bgfit="cover" data-bgposition="center center" data-bgrepeat="no-repeat">
+                                        </li>
+                                        <li data-transition="fade" data-slotamount="1" data-masterspeed="1000" data-link="#" data-target="_blank">
+                                            <img src="~/assets/images/slides/slide1.png" alt="Slide Image" data-bgfit="cover" data-bgposition="center center" data-bgrepeat="no-repeat">
+                                        </li>
+                                        <li data-transition="fade" data-slotamount="1" data-masterspeed="1000" data-link="#" data-target="_blank">
+                                            <img src="~/assets/images/slides/slide2.png" alt="Slide Image" data-bgfit="cover" data-bgposition="center center" data-bgrepeat="no-repeat">
+                                        </li>
+                                    </ul>
+                                    <div class="tp-bannertimer"></div>
+                                </div>
+                            </div>
+                        </div>*@
+                </div>
+
+                <div class="pull-right width">
+                    <a href="../../Home/medicines"><img src="~/assets/images/offers.png" /></a>
+                    <div class="height_10"></div>
+                    <a href="../../Home/medicines"> <img src="~/assets/images/offer2.png" /></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- categories -->
+    <div id="shopify-section-1510113846214" class="shopify-section home-section clearfix">
+        <div class="featured product wrap-products-slider products-list widget-product-carousel">
+            <div class="container" id="categories" hidden>
+                <div class="inner-line products-listing grid">
+                    <div class="row product-layout">
+                        <h3 class="text-black mb-2">
+                            <span class="animation">Categories</span>
+                            <a href="@Url.Action("CategoriesList","Home")" class="pull-right text-blue"><small style="font-size:85%;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                        </h3>
+                        <hr class="row-before" />
+                        <div class="owl-cat owl-carousel owl-theme" id="owl-cat">
+                            <div class="img-wrap">
+                                <div class="banner-style-2-img mb-res">
+                                    <div class="banner-style-2-dec">
+                                        <img src="~/assets/images/slides/Beauty.png" alt="image" />
+                                        <a href="@ApiUrl/Beautify-Me/1">Beauty</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="img-wrap">
+                                <div class="banner-style-2-img mb-res">
+                                    <div class="banner-style-2-dec">
+                                        <img src="~/assets/images/slides/HealthDevices.png" alt="image" />
+                                        <a href="@ApiUrl/Health-Devices/3">Health <br />Devices</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="img-wrap">
+                                <div class="banner-style-2-img mb-res">
+                                    <div class="banner-style-2-dec">
+                                        <img src="~/assets/images/slides/MomBaby.png" alt="image" />
+                                        <a href="@ApiUrl/Mom-and-Baby/6">Mom & Baby</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="img-wrap">
+                                <div class="banner-style-2-img mb-res">
+                                    <div class="banner-style-2-dec">
+                                        <img src="~/assets/images/slides/Fitness.png" alt="image" />
+                                        <a href="@ApiUrl/Fitness/4">Fitness</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="img-wrap">
+                                <div class="banner-style-2-img mb-res">
+                                    <div class="banner-style-2-dec">
+                                        <img src="~/assets/images/slides/DailyCare.png" alt="image" />
+                                        <a href="@ApiUrl/Daily-Care/2">Daily Care</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="img-wrap">
+                                <div class="banner-style-2-img mb-res">
+                                    <div class="banner-style-2-dec">
+                                        <img src="~/assets/images/slides/Medicine.png" alt="image" />
+                                        @*<a href="@ApiUrl/Medicines/10">Medicine</a>*@
+                                        <a href="@ApiUrl/Home/Medicines">Medicine</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<div class="img-wrap">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/Medicine.png" alt="image" />
+                                            <a href="#">Ayureveda</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="img-wrap">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/Medicine.png" alt="image" />
+                                            <a href="#">Wellness</a>
+                                        </div>
+                                    </div>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- categories ends -->
+    <!-- Feature section -->
+    <div id="shopify-section-1510113846214" class="shopify-section home-section clearfix">
+        <div class="featured product wrap-products-slider products-list widget-product-carousel">
+            <div class="container">
+                <div class="inner-line products-listing grid row">
+                    <div class="row product-layout">
+                        <div class="col-lg-6 col-xs-6 bg1">
+                            <div class="banner-img mb-res">
+                                <img src="~/assets/images/slides/OrderMedicine.png" alt="image" />
+
+                            </div>
+                            <div class="banner-text">
+                                <h2 style="font-size:25px;line-height:30px;"> <a href="../../Home/medicines" class="">Order <br />Medicines</a></h2>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-xs-6 bg2">
+                            <div class="banner-img mb-res">
+                                <img src="~/assets/images/slides/BookDiagnostic.png" alt="image" />
+
+                            </div>
+                            <div class="banner-text">
+                                <h2 style="font-size:25px;line-height:30px;"> <a href="../../Home/DiagnosticTests" class="">Diagnostic<br /> Tests</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Feature section ends -->
+    <!-- Corona Section -->
+    <div id="shopify-section-1510113846214" class="shopify-section home-section clearfix">
+        <div class="featured product covid-medicines wrap-products-slider products-list widget-product-carousel pb-5 pt-5" style="background:#f8f7f8;">
+            <div class="container">
+                <div class="inner-line products-listing grid">
+                    <div class="row product-layout">
+                        <div>
+                            <div class="text-center">
+                                <h2 style="font-size:18px;line-height: 20px;display:inline-block;" class="text-black mb-4">
+                                    <span class="animation">
+                                        Winter Essentials
+                                    </span>
+                                </h2>
+                                <div class="pull-right">
+                                    <a href="https://www.healthurwealth.com/Beautify-Me/1" class="text-blue h3 position-relative" style="position: relative;top: 20px;"><small style="font-size:92%;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                                </div>
+                                <div class="wrap style1">
+                                    <div class="">
+                                        <div>
+                                            @foreach (var itemss in Model.Caronaproducts)
+                                            {
+                                                <div class="col-lg-2 col-6 no-padding">
+                                                    <div class="item product-item">
+                                                        <div class="product-item">
+                                                            <div class="product-item-container grid-view-item">
+                                                                <div class="left-block">
+                                                                    <div class="product-image-container product-image">
+                                                                        <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@itemss.ProductName.Replace(" ","-")/@itemss.ProductId">
+                                                                            @if (itemss.ProductImgUrl != "")
+                                                                            {
+                                                                                <img class="img-responsive" src="@itemss.ProductImgUrl.Replace("~", ImgUrl)" alt="@itemss.ProductName" />
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <img class="img-responsive" src="/assets/images/medicine-dummy.png" alt="@itemss.ProductName" style="height:auto !important;vertical-align:middle;" />
+                                                                            }
+                                                                        </a>
+                                                                    </div>
+                                                                    @if (itemss.ProductDiscountPercentage != 0)
+                                                                    {
+                                                                        <div class="box-label">
+                                                                            <span class="label-product label-sale">
+                                                                                <span>Save<br /></span>
+                                                                                @itemss.ProductDiscountPercentage %
+                                                                            </span>
+                                                                        </div>
+                                                                    }
+                                                                </div>
+                                                                <div class="right-block">
+                                                                    <div class="caption">
+                                                                        @if (itemss.ProductName.Length > 17)
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@itemss.ProductName" href="@ApiUrl/product/@itemss.ProductName.Replace(" ","-")/@itemss.ProductId">@itemss.ProductName.Substring(0, 17)...</a></h4>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@itemss.ProductName" href="@ApiUrl/product/@itemss.ProductName.Replace(" ","-")/@itemss.ProductId">@itemss.ProductName</a></h4>
+                                                                        }
+                                                                        <div class="price">
+                                                                            <span class="visually-hidden">Regular price</span>
+                                                                            @if (itemss.ProductDiscountPercentage != 0)
+                                                                            {
+                                                                                <span class="price-old"> <span class='money'>Rs. @itemss.ProductOriginalCost</span> </span>
+                                                                            }
+                                                                            <span class="price-new"><span class='money'>Rs. @itemss.ProductCost</span></span>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Corona Section ends -->
+    <div id="shopify-section-1510113846214" class="shopify-section home-section clearfix">
+        <div class="featured product wrap-products-slider products-list widget-product-carousel">
+            <div class="container">
+                <div class="inner-line products-listing grid">
+                    <div class="row product-layout">
+                        <!-- New Arrivals -->
+                        <div id="latestproducts" hidden>
+
+                            <div class="">
+                                <h2 style="font-size:18px;line-height: 20px;" class="text-black mb-2">
+                                    <span class="animation">
+                                        New Arrivals
+                                    </span>
+                                    <a href="@Url.Action("NewArrivals","Home")" class="pull-right text-blue"><small style="font-size:92%;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                                </h2>
+                                <hr class="row-before" />
+                                <div class="wrap style1">
+                                    <div class="home-title">
+                                        <img class="img-responsive" alt="" src="" />
+                                        <h2>New Arrivals</h2>
+                                    </div>
+
+                                    <div class="ss-carousel ss-owl banner-carousel">
+                                        <div class="owl-carousel"
+                                             data-nav="false"
+                                             data-margin="5"
+                                             data-autoplay="true"
+                                             data-autospeed="3333"
+                                             data-speed="3333"
+                                             data-column1="4"
+                                             data-column2="2"
+                                             data-column3="2"
+                                             data-column4="2"
+                                             data-column5="2">
+                                            @foreach (var item in Model.Latestproducts)
+                                            {
+                                                <div>
+                                                    <div class="item product-item">
+                                                        <div class="product-item" data-id="product-211334266908">
+                                                            <div class="product-item-container grid-view-item   ">
+                                                                <div class="left-block">
+                                                                    <div class="product-image-container product-image">
+                                                                        <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">
+                                                                            @if (item.ProductImgUrl != "")
+                                                                            {
+                                                                                <img class="img-responsive" src="@item.ProductImgUrl.Replace("~", ImgUrl)" alt="@item.ProductName" />
+                                                                                @*<span class="second-img">
+                                                                                        <img class="img-responsive s-img" alt="@item.ProductName" src="@item.ProductImgUrl.Replace("~", ImgUrl)">
+                                                                                    </span>*@
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <img class="img-responsive" src="/assets/images/medicine-dummy.png" alt="@item.ProductName" style="height:auto !important;vertical-align:middle;" />
+                                                                                @*<span class="second-img">
+                                                                                        <img class="img-responsive s-img" alt="@item.ProductName" src="/assets/images/medicine-dummy.png" style="height:150px !important;vertical-align:middle;"  />
+                                                                                    </span>*@
+                                                                            }
+                                                                        </a>
+                                                                    </div>
+                                                                    @if (item.ProductDiscountPercentage != 0)
+                                                                    {
+                                                                        <div class="box-label">
+                                                                            <span class="label-product label-sale">
+                                                                                <span>Save<br /></span>
+                                                                                @item.ProductDiscountPercentage %
+                                                                            </span>
+                                                                        </div>
+                                                                    }
+                                                                </div>
+                                                                <div class="right-block">
+                                                                    <div class="caption">
+                                                                        @if (item.ProductName.Length > 30)
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName.Substring(0, 30)...</a></h4>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName</a></h4>
+                                                                        }
+                                                                        <div class="price">
+                                                                            <span class="visually-hidden">Regular price</span>
+                                                                            @if (item.ProductDiscountPercentage != 0)
+                                                                            {
+                                                                                <span class="price-old"> <span class='money'>Rs. @item.ProductOriginalCost</span> </span>
+                                                                            }
+                                                                            <span class="price-new"><span class='money'>Rs. @item.ProductCost</span></span>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="featuredProducts" hidden>
+                            <div class="mt-5">
+                                <h2 class="text-black mb-2">
+                                    <span class="animation">
+                                        Featured
+                                    </span>
+                                    <a href="Daily-Care/General-Health/2/5" class="pull-right text-blue"><small style="font-size:92%;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                                </h2>
+                                <hr class="row-before">
+                                <div class="wrap style2">
+                                    <div class="home-title">
+                                        <h2>featured</h2>
+                                    </div>
+
+                                    <div class="ss-carousel ss-owl banner-carousel">
+                                        <div class="owl-carousel"
+                                             data-nav="false"
+                                             data-margin="5"
+                                             data-autoplay="true"
+                                             data-autospeed="3333"
+                                             data-speed="3333"
+                                             data-column1="4"
+                                             data-column2="1"
+                                             data-column3="1"
+                                             data-column4="2"
+                                             data-column5="2">
+                                            @foreach (var item in Model.Featuredproducts)
+                                            {
+                                                <div>
+                                                    <div class="item product-item">
+
+                                                        <div class="product-item" data-id="product-211334266908">
+                                                            <div class="product-item-container grid-view-item   ">
+                                                                <div class="left-block">
+                                                                    <div class="product-image-container product-image">
+                                                                        <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">
+                                                                            <img class="img-responsive" src="@item.ProductImgUrl.Replace("~", ImgUrl)" alt="@item.ProductName" />
+                                                                            <span class="second-img">
+                                                                                <img class="img-responsive s-img" alt="@item.ProductName" src="@item.ProductImgUrl.Replace("~", ImgUrl)">
+                                                                            </span>
+                                                                        </a>
+                                                                    </div>
+                                                                    @if (item.ProductDiscountPercentage != 0)
+                                                                    {
+                                                                        <div class="box-label">
+                                                                            <span class="label-product label-sale">
+                                                                                <span class="">Save<br /></span>
+                                                                                @item.ProductDiscountPercentage %
+                                                                            </span>
+                                                                        </div>
+                                                                    }
+                                                                </div>
+                                                                <div class="right-block">
+                                                                    <div class="caption">
+                                                                        @if (item.ProductName.Length > 30)
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName.Substring(0, 30)...</a></h4>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName</a></h4>
+                                                                        }
+                                                                        <div class="price">
+                                                                            <span class="visually-hidden">Regular price</span>
+                                                                            @if (item.ProductDiscountPercentage != 0)
+                                                                            {
+                                                                                <span class="price-old"> <span class='money'>Rs. @item.ProductOriginalCost</span></span>
+                                                                            }
+                                                                            <span class="price-new"><span class='money'>&nbsp;&nbsp;Rs. @item.ProductCost</span></span>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Featured ends -->
+                        <div id="bestSellers" hidden>
+                            <div class="mt-5">
+                                <h2 class="text-black mb-2">
+                                    <span class="animation">
+                                        Most Viewed
+                                    </span>
+                                    <a href="Personal-Wellness/Self-Care/5/17" class="pull-right text-blue"><small style="font-size:92%;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                                </h2>
+                                <hr class="row-before">
+                                <div class="wrap style3">
+                                    <div class="home-title">
+                                        <h2>best selling</h2>
+                                    </div>
+                                    <div class="ss-carousel ss-owl banner-carousel">
+                                        <div class="owl-carousel"
+                                             data-nav="true"
+                                             data-margin="5"
+                                             data-autoplay="true"
+                                             data-autospeed="3333"
+                                             data-speed="3333"
+                                             data-column1="4"
+                                             data-column2="1"
+                                             data-column3="1"
+                                             data-column4="2"
+                                             data-column5="2">
+
+                                            @foreach (var item in Model.Bestproducts)
+                                            {
+                                                <div>
+                                                    <div class="item product-item">
+                                                        <div class="product-item" data-id="product-211334266908">
+                                                            <div class="product-item-container grid-view-item">
+                                                                <div class="left-block">
+                                                                    <div class="product-image-container product-image">
+                                                                        <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">
+                                                                            <img class="img-responsive" src="@item.ProductImgUrl.Replace("~", ImgUrl)" alt="@item.ProductName" />
+                                                                            <span class="second-img">
+                                                                                <img class="img-responsive s-img" alt="@item.ProductName" src="@item.ProductImgUrl.Replace("~", ImgUrl)">
+                                                                            </span>
+                                                                        </a>
+                                                                    </div>
+                                                                    @if (item.ProductDiscountPercentage != 0)
+                                                                    {
+                                                                        <div class="box-label">
+                                                                            <span class="label-product label-sale">
+                                                                                <span class="hidden">Save<br /></span>
+                                                                                @item.ProductDiscountPercentage %
+                                                                            </span>
+                                                                        </div>
+                                                                    }
+                                                                </div>
+                                                                <div class="right-block">
+                                                                    <div class="caption">
+                                                                        @if (item.ProductName.Length > 30)
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName.Substring(0, 30)...</a></h4>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName</a></h4>
+                                                                        }
+                                                                        <div class="price">
+                                                                            <span class="visually-hidden">Regular price</span>
+                                                                            <span class="price-new"><span class='money'>Rs. @item.ProductCost</span></span>
+                                                                            @if (item.ProductDiscountPercentage != 0)
+                                                                            {
+                                                                                <span class="price-old"> <span class='money'>Rs. @item.ProductOriginalCost</span> </span>
+                                                                            }
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Best Selling ends -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- comprehensive info -->
+        <div class="info-wrapper pb20 xsmt20 clearfix bg-light-pink">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 pr0">
+                        <div class="col-lg-8 pt40 pb20 pl-0">
+                            <p>Comprehensive Information</p>
+                            <h1 class="text-pink"><strong>Know your medicine</strong></h1>
+                            <p>Exhaustive information about medicines written by verified medical experts.</p>
+                            <p class="mt-5">
+                                <a href="@Url.Action("Prescriptionpage","Home")" class="btn btn-red cart__update cart__continue--large">Know about medicines</a>
+                            </p>
+                        </div>
+                        <div class="pt30">
+                            <img src="/assets/images/slides/Family.png" alt="image" class="center-block" width="265" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- comprehensive info -->
+        <!-- mobile app info -->
+        <div class="info-wrapper pb30 pt30">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 pr0">
+                        <div class="col-lg-7">
+                            <img src="/assets/images/slides/Mobile.png" alt="image" />
+                        </div>
+                        <div class="col-lg-5 pt40 pb20 mt-5 pt-5">
+                            <p class="pt40">&nbsp;</p>
+                            <h3 class="text-pink"><strong>Our Mobile App Coming Soon...</strong></h3>
+                            <h4>Avail healthurwealth services on the go</h4>
+                            @*<span>&nbsp;</span>*@
+                            <p>Always be in a HealthurWealth network! </p>
+                            @*<p>Get timely alerts & updates instantly!</p>*@
+
+                            <div class="row">
+                                @*<div class="col-lg-3 col-md-3 col-sm-6 col-xs-6">
+                                        <img src="~/assets/images/appstore.png" alt="app store image" width="180">
+                                    </div>*@
+                                <div class="col-lg-5 col-md-6 col-sm-12 col-xs-12">
+                                    @*<a href="javascript:;"> <img src="~/assets/images/googleplay.png" alt="googleplay store image" /></a>*@
+                                </div>
+                            </div>
+                            @*<div class="form-section pt30">
+                                    <p>Enter your mobile number to get the link for App download</p>
+                                    <form class="row form">
+                                        <div class="form-group col-lg-8">
+                                            <input type="text" class="form-control btn-lg" placeholder="Mobile Number" disabled />
+                                        </div>
+                                        <div class="form-group col-lg-12">
+                                            <input type="button" class="btn btn-default btn-lg" value="Send App Link" />
+                                        </div>
+                                    </form>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- mobile app info -->
+
+
+        @foreach (var item in ViewBag.productsByCategoryGroup)
+        {
+            <div id="shopify-section-1510044677198" class="shopify-section home-section hide">
+                <div id="box-link3" class="widget-product-carousel  widget-product-carousel2 style1">
+                    <div class="container">
+                        <div class="home-title">
+                            <h2><a href="@ApiUrl/@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null).Replace(" ","-")/@item.GetType().GetProperty("SuperCategoryId").GetValue(item, null)" target="_blank">@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null)</a> > @item.GetType().GetProperty("CategoryName").GetValue(item, null) <a href="@ApiUrl/@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null).Replace(" ","-")/@item.GetType().GetProperty("CategoryName").GetValue(item, null).Replace(" ","-")/@item.GetType().GetProperty("SuperCategoryId").GetValue(item, null)/@item.GetType().GetProperty("CategoryId").GetValue(item, null)" class="pull-right"><small>View all</small></a></h2>
+                            <i class="fa fa-bars hidden-lg"></i>
+                            <ul class="menu-mobile">
+                                @foreach (var data in ViewBag.superCatInfo)
+                                {
+                                    foreach (var cat in data.GetType().GetProperty("Categories").GetValue(data, null))
+                                    {
+                                        if (cat.GetType().GetProperty("CategoryId").GetValue(cat, null) == item.GetType().GetProperty("CategoryId").GetValue(item, null))
+                                        {
+                                            foreach (var info in cat.GetType().GetProperty("SubCategories").GetValue(cat, null))
+                                            {
+                                                <li><a href="@ApiUrl/@item.GetType().GetProperty("SuperCategoryName").GetValue(item, null).Replace(" ","-")/@cat.GetType().GetProperty("CategoryName").GetValue(cat, null).Replace(" ","-")/@info.GetType().GetProperty("SubCategoryName").GetValue(info, null).Replace(" ","-")/@item.GetType().GetProperty("SuperCategoryId").GetValue(item, null)/@cat.GetType().GetProperty("CategoryId").GetValue(cat, null)/@info.GetType().GetProperty("SubCategoryId").GetValue(info, null)" title="Men’s Clothings">@info.GetType().GetProperty("SubCategoryName").GetValue(info, null)</a></li>
+                                            }
+                                        }
+                                    }
+                                }
+                            </ul>
+
+                        </div>
+                        <div class="product-banner">
+                            <div class="products-listing grid row">
+                                <div class="col-md-2 hidden-md hidden-sm hidden-xs">
+                                    <ul class="list-menu list-menu-mobi list-unstyled">
+                                        @foreach (var data in ViewBag.superCatInfo)
+                                        {
+                                            foreach (var cat in data.GetType().GetProperty("Categories").GetValue(data, null))
+                                            {
+                                                if (cat.GetType().GetProperty("CategoryId").GetValue(cat, null) == item.GetType().GetProperty("CategoryId").GetValue(item, null))
+                                                {
+                                                    foreach (var info in cat.GetType().GetProperty("SubCategories").GetValue(cat, null))
+                                                    {
+                                                        <li><a href="@ApiUrl/@data.GetType().GetProperty("SuperCategoryName").GetValue(data, null).Replace(" ","-")/@cat.GetType().GetProperty("CategoryName").GetValue(cat, null).Replace(" ","-")/@info.GetType().GetProperty("SubCategoryName").GetValue(info, null).Replace(" ","-")/@data.GetType().GetProperty("SuperCategoryId").GetValue(data, null)/@cat.GetType().GetProperty("CategoryId").GetValue(cat, null)/@info.GetType().GetProperty("SubCategoryId").GetValue(info, null)" title="@info.GetType().GetProperty("SubCategoryName").GetValue(info, null)">@info.GetType().GetProperty("SubCategoryName").GetValue(info, null)</a></li>
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    </ul>
+                                </div>
+                                <div class="col-lg-10 col-md-7 layout-space product-layout block-content">
+                                    <div class="wrap-product row">
+                                        @foreach (var product in item.GetType().GetProperty("products").GetValue(item, null))
+                                        {
+                                            <div class="item col-md-3 col-sm-6 col-xs-6 item-3">
+                                                <div class="product-item" data-id="product-206333935644">
+                                                    <div class="product-item-container grid-view-item   ">
+                                                        <div class="left-block">
+                                                            <div class="product-image-container product-image">
+                                                                <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@product.ProductName.Replace(" ","-")/@product.ProductId">
+                                                                    <img class="img-responsive" src="@product.ProductImgUrl.Replace("~",ImgUrl)" alt="@product.ProductName" />
+                                                                    <span class="second-img">
+                                                                        <img class="img-responsive s-img" src="@product.ProductImgUrl.Replace("~",ImgUrl)" alt="@product.ProductName">
+                                                                    </span>
+                                                                </a>
+                                                                <div class="label-info">
+                                                                </div>
+                                                            </div>
+                                                            @if (product.ProductDiscountPercentage != 0)
+                                                            {
+                                                                <div class="box-label">
+                                                                    <span class="label-product label-sale">
+                                                                        <span class="hidden">Save<br /></span>
+                                                                        @product.ProductDiscountPercentage %
+                                                                    </span>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                        <div class="right-block">
+                                                            <div class="caption">
+                                                                @if (product.ProductName.Length > 30)
+                                                                {
+                                                                    <h4 class="title-product"><a class="product-name" title="@product.ProductName" href="@ApiUrl/product/@product.ProductName.Replace(" ","-")/@product.ProductId">@product.ProductName.Substring(0, 30)...</a></h4>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <h4 class="title-product"><a class="product-name" title="@product.ProductName" href="@ApiUrl/product/@product.ProductName.Replace(" ","-")/@product.ProductId">@product.ProductName</a></h4>
+                                                                }
+                                                                <div class="price">
+                                                                    <!-- snippet/product-price.liquid -->
+                                                                    <span class="price-new"><span class='money'>Rs. @product.ProductCost</span></span>
+                                                                    @if (product.ProductDiscountPercentage != 0)
+                                                                    {
+                                                                        <span class="price-old"> <span class='money'>Rs. @product.ProductOriginalCost</span> </span>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<!-- scripts -->
+<script src="../assets/js/jquery-cookie.min.js" type="text/javascript"></script>
+<script src="../assets/js/api.jquery.js" type="text/javascript"></script>
+
+<link href="../assets/css/owl.carousel.min.css" rel="stylesheet" type="text/css" media="all" />
+
+<script src="../assets/js/libs.js" type="text/javascript"></script>
+<script src="../assets/js/owl.carousel.min.js" type="text/javascript"></script>
+@*<script type="text/javascript">
+        Shopify.doNotTriggerClickOnThumb = false;
+        var selectCallbackQuickview = function (variant, selector) {
+            var productItem = jQuery('.quick-view .product-item');
+            addToCart = productItem.find('.add-to-cart-btn'),
+                productPrice = productItem.find('.price'),
+                comparePrice = productItem.find('.compare-price'),
+                totalPrice = productItem.find('.total-price span');
+
+            if (variant) {
+                if (variant.available) {
+                    // We have a valid product variant, so enable the submit button
+                    addToCart.removeClass('disabled').removeAttr('disabled').text('Add to cart');
+
+                } else {
+                    // Variant is sold out, disable the submit button
+                    addToCart.val(window.inventory_text.sold_out).addClass('disabled').attr('disabled', 'disabled');
+                }
+
+
+                productPrice.html(Shopify.formatMoney(variant.price, window.money_format));
+
+
+                var form = jQuery('#' + selector.domIdPrefix).closest('form');
+                for (var i = 0, length = variant.options.length; i < length; i++) {
+                    var radioButton = form.find('.swatch[data-option-index="' + i + '"] :radio[value="' + variant.options[i] + '"]');
+                    if (radioButton.size()) {
+                        radioButton.get(0).checked = true;
+                    }
+                }
+
+
+                /*recaculate total price*/
+                //try pattern one before pattern 2
+                var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                var unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+
+                if (!unitPriceTextMatch) {
+                    regex = /([0-9]+[.|,][0-9]+)/g;
+                    unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+                }
+
+                if (unitPriceTextMatch) {
+                    var unitPriceText = unitPriceTextMatch[0];
+                    var unitPrice = unitPriceText.replace(/[.|,]/g, '');
+                    var quantity = parseInt(jQuery('.quick-view input[name=quantity]').val());
+                    var totalPrice = unitPrice * quantity;
+
+                    var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+                    regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                    if (!totalPriceText.match(regex)) {
+                        regex = /([0-9]+[.|,][0-9]+)/g;
+                    }
+                    totalPriceText = totalPriceText.match(regex)[0];
+
+                    var regInput = new RegExp(unitPriceText, "g");
+                    var totalPriceHtml = jQuery('.quick-view .price').html().replace(regInput, totalPriceText);
+                    jQuery('.quick-view .total-price span.money').html(totalPriceHtml);
+                }
+                /*end of price calculation*/
+                Currency.convertAll(window.shop_currency, jQuery('select[name=currencies] option:selected').val(), 'span.money', 'money_format');
+
+                /*begin variant image*/
+                if (variant && variant.featured_image) {
+                    var originalImage = jQuery(".quick-view .quickview-image img");
+                    var newImage = variant.featured_image;
+                    var element = originalImage[0];
+                    Shopify.Image.switchImage(newImage, element, function (newImageSizedSrc, newImage, element) {
+                        newImageSizedSrc = newImageSizedSrc.replace(/\?(.*)/, "");
+                        jQuery('.quick-view .more-view-wrapper img').each(function () {
+                            var grandSize = jQuery(this).attr('src');
+                            grandSize = grandSize.replace('compact', 'grande');
+
+                            if (grandSize == newImageSizedSrc) {
+                                jQuery(this).parent().trigger('click');
+                                return false;
+                            }
+                        });
+                    });
+                }
+                /*end of variant image*/
+
+            } else {
+                // The variant doesn't exist. Just a safegaurd for errors, but disable the submit button anyway
+                addToCart.text(window.inventory_text.unavailable).addClass('disabled').attr('disabled', 'disabled');
+            }
+        };
+    </script>*@
+
+
+
+@*<script type="text/javascript">
+        jQuery(document).ready(function ($) {
+            var currentAjaxRequest = null;
+            var searchForms = $('form[action="/search"]').css('position', 'relative').each(function () {
+                var input = $(this).find('input[name="q"]');
+                var offSet = input.position().top + input.innerHeight();
+                $('<ul class="box-results"></ul>').css({ 'position': 'absolute', 'left': '0px', 'top': offSet }).appendTo($(this)).hide();
+                input.attr('autocomplete', 'off').bind('keyup change', function () {
+                    var term = $(this).val();
+                    var form = $(this).closest('form');
+                    var searchURL = '/search?type=product&q=' + term;
+                    var resultsList = form.find('.box-results');
+                    if (term.length >= 3 && term != $(this).attr('data-old-term')) {
+                        $(this).attr('data-old-term', term);
+                        if (currentAjaxRequest != null) currentAjaxRequest.abort();
+                        currentAjaxRequest = $.getJSON(searchURL + '&view=json', function (data) {
+                            resultsList.empty();
+                            if (data.results_count == 0) {
+                                resultsList.hide();
+                            } else {
+                                $.each(data.results, function (index, item) {
+                                    var link = $('<a></a>').attr('href', item.url);
+                                    link.append('<span class="thumbnail"><img src="' + item.thumbnail + '" /></span>');
+                                    link.append('<span class="title_name">' + item.title + '</span>');
+                                    link.wrap('<li></li>');
+                                    resultsList.append(link.parent());
+                                });
+                                if (data.results_count > 5) {
+                                    resultsList.append('<li class="a-center"><span class="btn btn-results"><a href="' + searchURL + '"> All Results (' + data.results_count + ')</a></span></li>');
+                                }
+                                resultsList.fadeIn(200);
+                            }
+                        });
+                    }
+                });
+            });
+            $('body').bind('click', function () {
+                $('.box-results').hide();
+            });
+        });
+    </script>*@
+<script type="text/javascript">
+    function SearchProducts() {
+        var searchText = $('#txtRelatedProducts').val();
+        if (searchText.length > 1) {
+            var CurrentURL = window.location.href;
+            jQuery.support.cors = true;
+
+            console.log(searchText);
+            $.ajax({
+                url: '/api/SearchAutoCompletList?searchText=' + searchText,
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    alert(data);
+                },
+                error: function (x, y, z) {
+
+                }
+            });
+        }
+    }
+</script>
+<script>
+    //$('.vertical-wrapper').css({ "display": "block !important" }).show();
+
+    //if ($(window).width() < 481) {
+    //    $('.vertical-wrapper').css({ "display": "none" }).hide();
+    //    $('#show-verticalmenu').click(function () {
+    //        $('.vertical-wrapper').addClass('active').slideToggle();
+    //    });
+    //    $('.btn-mobile').click(function () {
+    //        $('.mobile-menu').addClass('mobile-menu-active').fadeToggle();
+    //    });
+    //}
+
+
+</script>
+<script>
+    if (window.location.href.includes('olhub')) {
+        setCookie();
+    }
+
+    function setCookie() {
+        var cname = 'olhub';
+        var cvalue = window.location.href.substring(window.location.href.lastIndexOf('/') + 1);
+        var d = new Date();
+        d.setTime(d.getTime() + (30 * 24 * 60 * 60 * 1000));
+        var expires = 'expires=' + d.toUTCString();
+        document.cookie = cname + '=' + cvalue + ';' + expires + ';path=/';
+    }
+</script>
+<script type="text/javascript">
+    if ($(window).width() < 481) {
+        $('.vertical-wrapper').css({ "display": "none" }).hide();
+        $('#show-verticalmenu').click(function () {
+            $('.vertical-wrapper').addClass('active').slideToggle();
+        });
+        $('.btn-mobile').click(function () {
+            $('.mobile-menu').addClass('mobile-menu-active').fadeToggle();
+        });
+
+    }
+    $(document).ready(function () {
+        $('#categories').show();
+
+        $("#owl-cat").owlCarousel({
+            items: 4,
+            nav: true,
+            rewindNav: false,
+            dots: false,
+            loop: false,
+            mouseDrag: true,
+            margin: 20,
+            responsiveClass: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                480: {
+                    items: 3
+                },
+                769: {
+                    items: 4
+                }
+            }
+        });
+        $(".next").click(function () {
+            owl.trigger('.owl-next');
+        });
+        $(".prev").click(function () {
+            owl.trigger('.owl-prev');
+        });
+        $('#latestproducts').show();
+        $('#featuredProducts').show();
+        $('#bestSellers').show();
+
+
+
+    });
+
+    //if ($(window).width() <= 767) {
+    //    $(".button-mobile").click(function () {
+    //        $(".mobile-menu").css({ "opacity": "1", "visibility": "visible" });
+    //    })
+    //    $(".close-megamenu").click(function () {
+    //        $(".mobile-menu").css({ "opacity": "0", "left": "300", "visibility": "hidden" });
+    //    })
+    //    $("#show-verticalmenu").click(function (event) {
+    //        event.stopPropagation();
+    //        $(".vertical-wrapper").slideToggle();
+    //    });
+
+    //    $("body:not(#show-verticalmenu)").click(function () {
+    //        $(".vertical-wrapper").slideUp();
+    //    });
+    //}
+    setTimeout(function () {
+        $('.alert-success').hide('slow');
+    }, 5000);
+</script>
+<!--banner styles -->
+<style>
+    .vertical-wrapper, .vertical-wrapper.active {
+        display: block
+    }
+
+
+    .mobile-menu-active {
+        visibility: visible;
+        opacity: 1;
+        filter: alpha(opacity=100);
+        /*-webkit-transform: translateX(300px);
+        -moz-transform: translateX(300px);
+        -ms-transform: translateX(300px);
+        -o-transform: translateX(300px);*/
+        display: block !important;
+    }
+
+    .carousel-control .fa-chevron-left, .carousel-control .fa-chevron-right, .carousel-control .icon-next, .carousel-control .icon-prev {
+        position: absolute;
+        top: 50%;
+        z-index: 5;
+        display: inline-block;
+        margin-top: -10px;
+    }
+
+        .carousel-control .fa-chevron-right:after {
+            z-index: 1;
+            content: "\f054";
+            font-family: 'FontAwesome';
+            font-size: 18px;
+            color: #000;
+            position: relative;
+            right: 23px;
+            background: rgba(255, 255, 255, 1);
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            line-height: 46px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .carousel-control .fa-chevron-left:after {
+            z-index: 1;
+            content: "\f053";
+            font-family: 'FontAwesome';
+            font-size: 18px;
+            color: #000;
+            position: relative;
+            left: -24px;
+            background: rgba(255, 255, 255, 1);
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            line-height: 46px;
+            display: inline-block;
+            text-align: center;
+        }
+
+    #myCarousel .carousel-inner > .item > img {
+        min-height: 315px;
+    }
+</style>

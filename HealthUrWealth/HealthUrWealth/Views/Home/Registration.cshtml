@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Registration</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="">
+                        <li itemprop="itemlistelement" itemscope itemtype="">
+                            <a href="../index.html" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                            <span itemprop="item"><span itemprop="name">Create Account</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</section>
+<div class="container">
+    <div class="wraper-inner mb40">
+        <div class="row">
+            <div class="col-xs-12 form-vertical mb-5">
+                <div class="col-lg-5">
+                    <img src="~/assets/images/introduce-ver2.png" class="img-responsive center-block" alt="image" />
+                </div>
+                <div class="col-lg-1">&nbsp;</div>
+                <div class="col-lg-5">
+                    <div class="formaccount ">
+                        <!--if you want to add class formlogin-->
+                        @if (TempData["RegStatus"] != null)
+                        {
+                            <div class="alert alert-danger fade in alert-dismissible">
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true" style="font-size:20px">×</span>
+                                </button>
+                                <strong>   @TempData["RegStatus"]</strong>
+                            </div>
+
+                        }
+
+                            <form method="post" action="/Home/Registration" id="create_customer" accept-charset="UTF-8">
+                                <input type="hidden" value="create_customer" name="form_type" /><input type="hidden" name="utf8" value="✓" />
+                                <h2 style="font-weight:900;" class="mb-5 pb-5">Create new account </h2>
+                                <label for="FirstName"><span class="text-pink">*</span> First Name</label>
+                                <input type="text" class="form-control" name="FirstName" id="FirstName" autofocus required pattern="[a-zA-Z]+*" oninvalid="this.setCustomValidity('only alphabetical characters are allowed')" oninput="this.setCustomValidity('')" placeholder="Enter First Name" />
+                                <label for="LastName"><span class="text-pink">*</span> Last Name</label>
+                                <input type="text" class="form-control" name="LastName" id="LastName" required pattern="[a-zA-Z]+*" oninvalid="this.setCustomValidity('only alphabetical characters are allowed')" oninput="this.setCustomValidity('')" placeholder="Enter Last Name" />
+                                <label for="MobileNumber"><span class="text-pink">*</span> Mobile Number</label>
+                                <input type="tel" class="form-control" name="MobileNo" id="MobileNumber" required pattern="[0-9]{10}" oninvalid="this.setCustomValidity('only numerical characters are allowed')" oninput="this.setCustomValidity('')" placeholder="Enter Mobile Number" />
+                                <label for="MobileNumber">Alternate Mobile Number</label>
+                                <input type="tel" class="form-control" name="AlternateContactNumber" id="AlternateContactNumber" pattern="[0-9]{10}" oninvalid="this.setCustomValidity('only numerical characters are allowed')" oninput="this.setCustomValidity('')" placeholder="Enter Mobile Number" />
+
+                                <label for="Email"><span class="text-pink">*</span> Email</label>
+                                <input type="email" class="form-control" name="EmailId" @*onchange="checkemailajax()"*@ id="Email" autocorrect="off" autocapitalize="off" required pattern="[^\u0040]+\u0040[^\u0040]+\.[a-zA-Z]{2,6}" oninvalid="this.setCustomValidity('incorrect E-mail format')" oninput="this.setCustomValidity('')" placeholder="Enter Valid Email Address" /><div style="color:lawngreen;display:none" id="emaillabel">Verified</div>
+                                <label for="CreatePassword"><span class="text-pink">*</span> Password</label>
+                                <input type="hidden" name="PassCode" id="CreatePassword" value="0" required class="form-control" placeholder="Enter Strong Password" />
+                                <small>By signing up, you agree to our <a href="@ApiUrl/Home/TermsandConditions" target="_blank"><u>Term of use and Privacy policy.</u></a></small>
+                                <p class="text-center cr_acc">
+                                    <input id="submitbutton" type="submit" value="Sign me up now!" class="btn btn-pink btn-lg pt-3 pb-3" />
+                                </p>
+                            </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    function checkemailajax()
+    {
+        var email = $("#Email").val();
+            $.ajax
+            ({
+            contentType: "application/json; charset=utf-8",
+            url: '../../Home/checkingemailajax?emailid='+email,
+            type: 'get',
+            async: false ,
+            dataType: 'json',
+                success: function (data)
+                {
+                    alert(data);
+                    if (data = true) {
+                        document.getElementById("submitbutton").disabled = true;
+                        $("#emaillabel").val("Email already exists");
+                        $("#emaillabel").css("color", "red");
+                        $("#emaillabel").css("display", "");
+                        $("#emaillabel").fadeIn(3000);
+                    }
+                    else {
+                        document.getElementById("submitbutton").enabled = true;
+                        $("#emaillabel").val("Verified");
+                        $("#emaillabel").css("color", "lawngreen");
+                        $("#emaillabel").css("display", "");
+                        $("#emaillabel").fadeIn(3000);
+                    }
+                }
+            });
+    }
+</script>
+
+

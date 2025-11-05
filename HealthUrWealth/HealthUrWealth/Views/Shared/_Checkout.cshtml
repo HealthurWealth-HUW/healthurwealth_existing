@@ -1,0 +1,775 @@
+﻿@model IEnumerable<Utility.UserProductTransaction>
+@{
+    Utility.User userData = (Utility.User)BAL.BalUtility.GetSession(Utility.Shared.Sessions.CustomerLogin);
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+    int codenable = 1;//0 to hide
+}
+<div class="sidebar" role="complementary" style="margin-top: 10px;padding: 20px 0;">
+    <div class="sidebar__header">
+
+        <a href="index" class="logo logo--left">
+            <h1 class="logo__text">Health ur Wealth</h1>
+        </a>
+
+    </div>
+    <div class="sidebar__content">
+        <div class="order-summary order-summary--is-collapsed" data-order-summary>
+
+            <div class="field--two-thirds field field--required col-md-6 col-xs-12" hidden>
+
+                <label class="field__label">walletdeb</label>
+                <div class="field__input-wrapper">
+                    <input placeholder="totalbal" class="field__input" size="30" type="text" name="walletdebtxt" id="walletdebamounttxt" style="color:orange" />
+                </div>
+            </div>
+            <div class="section__header">
+                <div class="layout-flex layout-flex--tight-vertical layout-flex--loose-horizontal layout-flex--wrap">
+                    <h2 class="section__title layout-flex__item layout-flex__item--stretch" style="color:#f7515b"><strong>Order Summary</strong></h2>
+                </div>
+            </div>
+            <div class="order-summary__sections">
+                <!--<div class="section section--contact-information">
+                    <div class="">
+                        <div class="layout-flex layout-flex--tight-vertical layout-flex--loose-horizontal layout-flex--wrap">
+                            <h2 class="section__title layout-flex__item layout-flex__item--stretch mb-0" style="color:#f7515b"><strong>@*Order Summary*@</strong><hr class="mb-0"></h2>
+
+                        </div>
+                    </div>
+                </div>-->
+                <div class="order-summary__section order-summary__section--product-list">
+                    <div class="order-summary__section__content">
+                        <table class="product-table">
+                            <caption class="visually-hidden">Shopping cart</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col"><span class="visually-hidden">Product</span></th>
+                                    <th scope="col"><span class="visually-hidden">Description</span></th>
+                                    <th scope="col"><span class="visually-hidden">Quantity</span></th>
+                                    <th scope="col"><span class="visually-hidden">Price</span></th>
+                                </tr>
+                            </thead>
+                            <tbody data-order-summary-section="line-items">
+                                @if (Model != null)
+                                {
+                                    foreach (Utility.UserProductTransaction cart in Model)
+                                    {
+                                        <tr class="product" data-product-id="207123906588" data-variant-id="2872543805468" data-product-type="Dilac" data-customer-ready-visible>
+                                            <td data-label="Product" class="product__image">
+                                                <div class="product-thumbnail">
+                                                    <div class="product-thumbnail__wrapper">
+                                                        <img alt="@cart.Product.ProductName" class="product-thumbnail__image" src="@cart.Product.ProductImgUrl.Replace("~", ImgUrl)" />
+                                                    </div>
+                                                </div>
+
+                                            </td>
+                                            <td data-label="Description" class="product__description">
+                                                <span class="product__description__name order-summary__emphasis">
+                                                    <strong>@cart.Product.ProductName</strong><br /><br />
+                                                    Qty: <strong>@cart.Quantity </strong>
+                                                </span>
+                                                <span class="product__description__variant order-summary__small-text"></span>
+                                            </td>
+                                            <td class="product__quantity"></td>
+                                            <td data-label="Amount" class="product__price">
+                                                <span class="order-summary__emphasis">@cart.CurrencySymbol @cart.ProductCost.00</span>
+                                                @if (cart.ProductDiscountPercentage != 0)
+                                                {
+                                                    <s class="old-price" style="color:#b3b3b3" id="ComparePrice-product-template"><span class="money">&nbsp Rs. @(cart.ProductDiscountCost+cart.Product.ProductCost)</span></s>
+                                                    @*<span class="price-old"> <span class='money'>Rs. @(cart.ProductDiscountCost+cart.Product.ProductCost)</span> </span>*@
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+
+                        </table>
+
+
+                        <div class="order-summary__scroll-indicator">
+                            Scroll for more items
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="12" viewBox="0 0 10 12"><path d="M9.817 7.624l-4.375 4.2c-.245.235-.64.235-.884 0l-4.375-4.2c-.244-.234-.244-.614 0-.848.245-.235.64-.235.884 0L4.375 9.95V.6c0-.332.28-.6.625-.6s.625.268.625.6v9.35l3.308-3.174c.122-.117.282-.176.442-.176.16 0 .32.06.442.176.244.234.244.614 0 .848" /></svg>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="order-summary__section order-summary__section--total-lines" data-order-summary-section="payment-lines">
+                    <table class="total-line-table" aria-live="polite" aria-atomic="true">
+                        <caption class="visually-hidden">Cost summary</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="visually-hidden">Description</span></th>
+                                <th scope="col"><span class="visually-hidden">Price</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="total-line-table__tbody">
+                            <tr class="total-line total-line--subtotal">
+                                <th class="total-line__name" scope="row">Subtotal</th>
+                                @{
+                                    decimal ProductCost = 0;
+                                    decimal SubTotal = 0;
+                                    string CartSymbol = "";
+                                    decimal? ShippingCharges = 0;
+                                    string Type = "Payment";
+                                    decimal? CouponAmount = 0;
+                                    if (ViewBag.Type != null)
+                                    {
+                                        Type = ViewBag.Type;
+                                    }
+                                }
+                                @{BAL.AddressRepository repo = new BAL.AddressRepository();
+                                    Utility.UserAddress userAddress = null;}
+
+                                @if (userData != null)
+                                {
+                                    userAddress = repo.UserAddress(userData.UserId);
+                                }
+                                @foreach (var cart in Model)
+                                {
+                                    SubTotal = cart.ProductCost + ProductCost;
+                                    ProductCost = SubTotal;
+                                    CartSymbol = cart.CurrencySymbol;
+
+                                    if (Type == "Payment" || Type == "payu" || Type == "Razor")
+                                    {
+                                        if (SubTotal <= 500)
+                                        {
+                                            //ShippingCharges = cart.Product.ShippingCost;
+                                            ShippingCharges = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ShippingCost"]);
+                                        }
+                                        else
+                                        {
+                                            ShippingCharges = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ShippingCostabovethousand"]);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (SubTotal <= 2000 && SubTotal >= 1000)
+                                        {
+                                            ShippingCharges = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ShippingCostabovethousandcod"]);
+                                        }
+                                        else if (SubTotal < 1000)
+                                        {
+                                            ShippingCharges = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ShippingCostbelowthousandcod"]);
+                                        }
+                                        else
+                                        {
+                                            ShippingCharges = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ShippingCostabovetwothousandcod"]);
+                                        }
+                                    }
+                                }
+                                @if (Model.Where(a=> a.ProductId == 91166).Any())
+                                {
+                                    ShippingCharges = 198;
+                                }
+                                 ProductId
+                                <td class="total-line__price">
+                                    <span class="order-summary__emphasis" id="walletpayalter2" data-checkout-subtotal-price-target="6600">
+                                        @CartSymbol @SubTotal.00
+                                    </span>
+                                </td>
+                            </tr>
+                            @if (Session["Promocode"] != null)
+                            {
+                                // decimal? CouponAmount = 0;
+                                Utility.Tbl_Coupon_Info PromocodeData = (Utility.Tbl_Coupon_Info)Session["Promocode"];
+                                if (PromocodeData.Coupon_Percentage == 0 || string.IsNullOrEmpty(PromocodeData.Coupon_Percentage.ToString()))
+                                {
+                                    CouponAmount = PromocodeData.Coupon_Amount;
+                                }
+                                else
+                                {
+                                    CouponAmount = Math.Round((Convert.ToDecimal((PromocodeData.Coupon_Percentage * SubTotal) / 100)), 0);
+                                }
+                                <tr class="total-line total-line--shipping">
+                                    <th class="total-line__name" scope="row">Applied Couponcode (@PromocodeData.Coupon_Code) </th>
+                                    <td class="total-line__price">
+                                        <span class="order-summary__emphasis" data-checkout-total-shipping-target="0">
+                                            -(@CouponAmount)
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                            @if (userData != null)
+                            {
+                                <tr class="total-line total-line--shipping">
+                                    <th class="total-line__name" scope="row">Shipping Charges</th>
+                                    <td class="total-line__price">
+                                        @if (ShippingCharges != 0)
+                                        {
+                                            <span class="order-summary__emphasis" id="shippingchargestag" data-checkout-total-shipping-target="0">
+                                                @CartSymbol @ShippingCharges.00
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="order-summary__emphasis" data-checkout-total-shipping-target="0">
+                                                <strong class="text-success" style="font-size: 18px;">Free</strong>
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                                @*<tr class="total-line total-line--shipping" id="divhide" hidden>
+                                    <th class="total-line__name" scope="row">Wallet Debited</th>
+                                    <td class="total-line__price">
+
+                                        <span class="order-summary__emphasis" id="walletdebamountlab" data-checkout-total-shipping-target="0">
+
+                                        </span>
+
+                                    </td>
+                                </tr>*@
+                            }
+
+                        </tbody>
+                        <tfoot class="total-line-table__footer">
+                            @if (Session["Promocode"] != null)
+                            {
+                                // decimal? CouponAmount = 0;
+                                Utility.Tbl_Coupon_Info PromocodeData = (Utility.Tbl_Coupon_Info)Session["Promocode"];
+                                if (PromocodeData.Coupon_Percentage == 0 || string.IsNullOrEmpty(PromocodeData.Coupon_Percentage.ToString()))
+                                {
+                                    CouponAmount = PromocodeData.Coupon_Amount;
+                                }
+                                else
+                                {
+                                    CouponAmount = Math.Round((Convert.ToDecimal((PromocodeData.Coupon_Percentage * SubTotal) / 100)), 0);
+                                }
+                                if (userData != null)
+                                {
+                                    <tr class="total-line">
+                                        <th class="total-line__name payment-due-label" scope="row">
+                                            <span class="payment-due-label__total">Total amount to be paid</span>
+                                        </th>
+                                        @if (CouponAmount <= 0 || CouponAmount == null)
+                                        {
+                                            <td class="total-line__price payment-due">
+                                                <span class="payment-due__currency"></span>
+                                                <span class="payment-due__price" id="walletpayalter3" data-checkout-payment-due-target="6600">
+                                                    @CartSymbol  @(SubTotal + ShippingCharges).00
+                                                </span>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="total-line__price payment-due">
+                                                <span class="payment-due__currency"></span>
+                                                <span class="payment-due__price" id="walletpayalter3" data-checkout-payment-due-target="6600">
+                                                    @CartSymbol  @(SubTotal + ShippingCharges - CouponAmount)
+                                                </span>
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr class="total-line">
+                                        <th class="total-line__name payment-due-label" scope="row">
+                                            <span class="payment-due-label__total">Total</span>
+                                        </th>
+                                        <td class="total-line__price payment-due">
+                                            <span class="payment-due__currency"></span>
+                                            <span class="payment-due__price" id="walletpayalter4" data-checkout-payment-due-target="6600">
+                                                @CartSymbol @(SubTotal).00
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                if (userData != null)
+                                {
+                                    <tr class="total-line">
+                                        <th class="total-line__name payment-due-label" scope="row">
+                                            <span class="payment-due-label__total">Total</span>
+                                        </th>
+                                        <td class="total-line__price payment-due">
+                                            <span class="payment-due__currency"></span>
+                                            <span class="payment-due__price" id="walletpayalter5" data-checkout-payment-due-target="6600">
+                                                @CartSymbol  @(SubTotal + ShippingCharges).00
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr class="total-line">
+                                        <th class="total-line__name payment-due-label" scope="row">
+                                            <span class="payment-due-label__total">Total</span>
+                                        </th>
+                                        <td class="total-line__price payment-due">
+                                            <span class="payment-due__currency"></span>
+                                            <span class="payment-due__price" id="walletpayalter6" data-checkout-payment-due-target="6600">
+                                                @CartSymbol @(SubTotal ).00
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tfoot>
+                    </table>
+
+                </div>
+            </div>
+
+            <!-- payment method section starts-->
+
+            @if (Model != null && Model.Count() != 0 && userData != null)
+            {
+                <div class="mt-5">
+                    <div class="section__header">
+                        <div class="layout-flex layout-flex--tight-vertical layout-flex--loose-horizontal layout-flex--wrap">
+                            <h2 class="section__title layout-flex__item layout-flex__item--stretch" style="color:#f7515b"><strong>Choose Payment Method</strong></h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-wrap">
+                    <div class="radio" style="display:none;">
+                        <label>
+                            <input type="radio" name="optradio" id="pay" disabled>
+                            <div class="pb-1" style="padding-top:2px;"><strong>Pay via Credit Card/Debit Card/Net Banking/Wallet</strong></div>
+                            <img src="/assets/images/payements.png" alt="" class="img-responsive" width="200" />
+
+                        </label>
+                    </div>
+                    <div class="radio" >
+                        <label>
+                            <input type="radio" name="optradio" id="pays" >
+                            <div class="pb-1" style="padding-top:2px;"><strong>Pay via Credit Card/Debit Card/Net Banking/Wallet</strong></div>
+                            <img src="data:image/png;base64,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" alt="" class="img-responsive" width="150" />
+
+                        </label>
+                    </div>
+                    <div class="radio">
+                        <label>
+                            <input type="radio" name="optradio" id="Pay_U_radio" style="padding-top:10px">
+                            <div class="pb-1" style="padding-top:2px;"><strong>Pay via Credit Card/Debit Card/Net Banking/Wallet</strong></div>
+                            <img src="/assets/images/payements.png" alt="" class="img-responsive" width="200" />
+
+                        </label>
+                    </div>
+                    <div class="radio" id="CODtagtohide">
+                            <label style="cursor:auto;">
+                                <!--<input type="radio" name="optradio" id="cash">-->
+                                <input type="radio" name="optradio" id="cash">
+                                <strong>Pay on Delivery/Cash on delivery</strong><br />
+                                <small class="text-pink pb-2" style="padding-top:5px;">* Shipping charges may vary depends on order amount</small>
+                                                        </label>
+                        </div>
+
+                </div>
+
+                <div id="pay-show" class="text-success" style='display:none'>
+                    <strong>Rs. 100 will be added to your cart.</strong>
+                </div>
+
+                if (ViewBag.wallbal != 0)
+                {
+                    <div class="payment-wrap pb-3" hidden>
+
+                        <input type="checkbox" id="checkbox" style="-webkit-appearance:checkbox" />
+                        <i class="fa fa-money fa-lg"></i> Wallet :&nbsp;&nbsp;<b>@Convert.ToDecimal(ViewBag.wallbal).ToString("#,##0")</b><br />
+                        <small class="text-pink pb-2" style="padding-top:5px;">* Excess amount will be debited from C.O.D or Bank wallet</small>
+
+                    </div>
+                }
+            }
+
+            <!-- payment method section ends -->
+        </div>
+        <span class="payment-due__price" id="getshippingcharges" hidden>
+            @ShippingCharges
+        </span>
+
+        <!-- coupons applied section -->
+        <div class="coupon-div" id="applied_offers_div" style="display:none">
+            <div class="coupon-inside">
+                Applied offers
+            </div>
+            <div class="coupon-content">
+                <div class="coupon-left">
+                    <img src="https://res.cloudinary.com/du8msdgbj/image/upload/v1558680358/vibatg4xwiuep6bhonzs.svg" alt="additional_offer_flag">
+                </div>
+                <div class="coupon-right">
+                    <b id="coupon_name_here">Amazon Pay</b>:<p id="coupon_desc_here"> Pay and win between ₹20 to ₹250, once per user between 1st to 31st Oct</p>
+                    <br />
+                    <p>Total amount saved: Rs</p><h1 id="amount_saved_here">5rs</h1>
+                </div>
+            </div>
+        </div>
+        <!-- coupons applied section ends -->
+        @*<div class="col-xs-12 clearfix pull-right buttons right" id="so-groups">*@
+        <div class="" id="so-groups">
+
+            @if (Model.Count() != 0 && userData != null)
+            {
+                <div class="text-center">
+                    @*<button name="button" id="btnPayment" type="button" onclick="MakePaytm()" class="step__footer__continue-btn btn" style="width:50%;">
+                            @if (Session["Promocode"] != null)
+                            {
+                                <span class="btn__content" id="walletpayalter7">Proceed to Pay</span>
+                            }
+                            else
+                            {
+                                <span class="btn__content" id="walletpayalter8">Proceed to Pay</span>
+                            }
+                        </button>*@
+                    <button name="button" id="Nopayment" type="button" onclick="alert('Please Select Payment Type')" class="step__footer__continue-btn btn" style="width:50%;">
+
+                        <span class="btn__content" id="">Proceed to Pay</span>
+
+                    </button>
+                    <button name="button" id="btn_Pay_U_Money" type="button" @*onclick="document.getElementById('submit_Pay_U').click()"*@ onclick="Pay_U_adrress_check()" class="step__footer__continue-btn btn">
+                        @if (Session["Promocode"] != null)
+                        {
+                            <span class="btn__content">Proceed to Pay</span>
+                        }
+                        else
+                        {
+                            <span class="btn__content">Proceed to Pay</span>
+                        }
+                    </button>
+                    @if (codenable != 0)
+                    {
+                        <button name="button" id="btnCash" type="button" onclick="PopupCheck()" class="step__footer__continue-btn btn" style="width:50%;">
+                            @if (Session["Promocode"] != null)
+                            {
+                                <span class="btn__content" id="walletpayalter9">Proceed to Pay</span>
+                            }
+                            else
+                            {
+                                <span class="btn__content" id="walletpayalter10">Proceed to Pay</span>
+                            }
+
+
+
+                        </button>
+                    }
+                    else
+                    {
+                        <button name="button" id="btnCash" type="button" onclick="alert('The COD payment method is Temporarily Suspended due to COVID Strain')" class="step__footer__continue-btn btn" style="width:50%;">
+                            @if (Session["Promocode"] != null)
+                            {
+                                <span class="btn__content" id="walletpayalter9">Proceed to Pay</span>
+                            }
+                            else
+                            {
+                                <span class="btn__content" id="walletpayalter10">Proceed to Pay</span>
+                            }
+                        </button>
+                    }
+
+                    <button id="rzp-button1" type="button" onclick="razor()" class="step__footer__continue-btn btn" style="width:50%;">Proceed to Pay</button>
+                    <span id="fetchforrazor" hidden>@(SubTotal + ShippingCharges)</span>
+                    <span id="fetchemlrazor" hidden>@userData.EmailId</span>
+                    <span id="fetchmblrazor" hidden>@userData.MobileNo</span>
+                </div>
+                //given by raja
+                <meta name="viewport" content="width=device-width">
+
+                <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+                <script>
+                    function razor() {
+                        var amount = $("#fetchforrazor").text();
+                        var udata = $("#fetchemlrazor").text();
+                        var umbldata = $("#fetchmblrazor").text();
+                        if (amount == 0) {
+                            razorpayajaxcall(amount, "hi");
+
+                        }
+                        else {
+
+                            if ($('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+                                checkAddress();
+                            }
+                            else {
+                                var streetaddress1 = $('#StreetAddress1').val();
+                                var streetaddress2 = $('#StreetAddress2').val();
+                                var landMark = $('#LandMark').val();
+                                var city = $('#City').val();
+                                var state = $('#StateId').val();
+                                var country = $('#Country').val();
+                                var pincode = $('#PinCode').val();
+                                var userId = $('#userId').val();
+
+                                $("#btnCOD").attr("disabled", true);
+                                $("#btnPayment").attr("disabled", true);
+                                //$("#rzp-button1").attr("disabled", true);
+
+
+
+
+                                //alert(amount);
+                                var options = {
+                                    "key": "rzp_live_sCmRG79rkBdmYS", // Enter the Key ID generated from the Dashboard
+                                    "amount": amount * 100, // Amount is in currency subunits. Default currency is INR. Hence, 29935 refers to 29935 paise or INR 299.35.
+                                    "currency": "INR",
+                                    "name": "HealthUrWealth",
+                                    "description": "Product Purchase",
+                                    "image": "https://www.healthurwealth.com/assets/images/logo.png",
+                                    //"order_id": 129011,//Order ID is generated as Orders API has been implemented. Refer the Checkout form table given below
+                                    "handler": function (response) {
+                                        //var amounts = toString(amount * 100)
+                                        //alert(response.razorpay_payment_id);
+                                        //PopupCheck();
+                                        //window.location.href = "../../Home/paytm";
+                                        //window.location.href = "../../Home/paymentstatus";
+                                        razorpayajaxcall(amount * 100, response.razorpay_payment_id);
+                                    },
+                                    "prefill": {
+                                        "contact": umbldata,
+                                        "name": "Cash back",
+                                        "email": udata
+                                    },
+                                    "notes": {
+                                        "address": "note value",
+                                        "merchant_order_id": "129011"
+                                    },
+                                    "theme": {
+                                        "color": "#F37254"
+                                    }
+                                };
+                                var rzp1 = new Razorpay(options);
+                                document.getElementById('rzp-button1').onclick = function (e) {
+                                    rzp1.open();
+                                    e.preventDefault();
+                                }
+                            }
+
+                        }
+                    }
+                </script>
+
+
+                @* <div class="payment-wrap">
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" name="optradio" id="pay">
+                                        <img src="/assets/images/payements.png" alt="" class="img-responsive" width="150" />
+                                        <div class="" style="padding-top:5px;">Wallet/Credit&Debit Card/Net Banking</div>
+                                    </label>
+                                </div>
+
+                                <div class="radio">
+                                    <label style="cursor:auto">
+                                        <!--<input type="radio" name="optradio" id="cash">-->
+                                          <input type="radio" name="optradio" id="cash" disabled />
+                                        @*<img src="/assets/images/cod.png" alt="" class="img-responsive" />*
+                                        <i class="fa fa-money fa-lg"></i> Cash on Delivery<br />
+                                        <!--<small class="text-pink" style="padding-top:5px;">* Shipping charges may vary depends on order amount</small>-->
+                                        <label><p style="font-size:15px;color:#ffa500;padding-top:5px;">(To minimise contact between you and the delivery partner. COD option is temporarily disabled.)</p></label>
+                                    </label>
+                                </div>
+                            </div>
+
+                           <div id="pay-show" class="text-success" style='display:none'>
+                                <strong>Rs. 100 will be added to your cart.</strong>
+                            </div>
+                           <div class="text-center">
+                               <button name="button" id="btnPayment" type="button" onclick="MakePaytm()" class="step__footer__continue-btn btn">
+                                   @if (Session["Promocode"] != null)
+                                   {
+                                       <span class="btn__content">Pay @CartSymbol @(SubTotal + ShippingCharges - CouponAmount)</span>
+                                   }
+                                   else
+                                   {
+                                       <span class="btn__content">Pay @CartSymbol @(SubTotal + ShippingCharges)</span>
+                                   }
+                               </button>
+                               <button name="button" id="btnCash" type="button" onclick="PopupCheck()" class="step__footer__continue-btn btn">
+                                   @if (Session["Promocode"] != null)
+                                   {
+                                       <span class="btn__content">Pay @CartSymbol @(SubTotal + ShippingCharges - CouponAmount)</span>
+                                   }
+                                   else
+                                   {
+                                       <span class="btn__content">Pay @CartSymbol @(SubTotal + ShippingCharges)</span>
+                                   }
+                               </button>
+                           </div>
+                            @*<button name="button" id="btnPayment" type="button" onclick="MakePaytm()" class="step__footer__continue-btn btn ">
+                        <span class="btn__content">MakePayment</span>
+                        <i class="btn__spinner icon icon--button-spinner"></i>
+                    </button>
+
+                    <button name="button" type="button" class="step__footer__continue-btn btn" id="categories" data-target="popup" data-popup="#popup-categories">
+                        <span class="btn__content">Cash On Delivery</span>
+                        <i class="btn__spinner icon icon--button-spinner"></i>
+                    </button>**@
+            }
+
+
+            <!-- Modal -->
+            <div class="popup popup-categories popup-hidden" id="popup-categories">
+                <div class="popup-screen">
+                    <div class="popup-position">
+                        <div class="popup-container popup-small">
+                            <div class="popup-header">
+                                <span><i class="fa fa-align-justify"></i>Cash On Delivery</span>
+                                <a class="popup-close" data-target="popup-close" data-popup-close="#popup-categories">&times;</a>
+                            </div>
+                            <div class="popup-content">
+                                <div class="nav-secondary">
+                                    <p style="font-weight: bold;">Rs.50 will applicable for Order Amount below Rs.2000 on Cash on Delivery</p>
+                                    <div class="col-xs-12 center">
+                                        <button class="btn btn-danger" type="button" onclick="closeCODPopup();"><span><span>Cancel</span></span></button>
+                                        <button class="btn btn-primary" type="button" id="btnCOD" onclick="PopupCheck();"><span><span>Proceed</span></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popup popup-cod popup-hidden" id="popup-cod">
+                <div class="popup-screen">
+                    <div class="popup-position">
+                        <div class="popup-container popup-small">
+                            <div class="popup-header">
+                                <span><i class="fa fa-align-justify"></i>Cash On Delivery</span>
+                                <a class="popup-close" data-target="popup-close" data-popup-close="#popup-cod">&times;</a>
+                            </div>
+                            <div class="popup-content">
+                                <div class="nav-secondary">
+                                    <p>Your order requesting is processing, please wait... Enter the 6 digit code sent to you via email and SMS</p>
+                                    <input type="text" class="form-control" placeholder="Enter OTP" id="txtOtp" style="border-radius: 0; height: 27px; line-height: 25px; width: 175px; margin-bottom: 5px;" />
+                                    <button class="btn btn-primary" type="button" onclick="VerifyOTP();" style="margin-bottom: 5px; margin: 0 0 0 10px;"><span><span>Verify</span></span></button>
+                                    <br />
+                                    Not yet recieved? <a href="javascript:COD();">Resend OTP</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $("#cash").click(function () {
+        if ($('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+            checkAddress();
+        }
+        var streetaddress1 = $('#StreetAddress1').val();
+        var streetaddress2 = $('#StreetAddress2').val();
+        var landMark = $('#LandMark').val();
+        var city = $('#City').val();
+        var state = $('#StateId').val();
+        var country = $('#Country').val();
+        var pincode = $('#PinCode').val();
+        var userId = $('#userId').val();
+        $(".loading").show().fadeOut(10000);
+        $.ajax({
+            //contentType: "application/json; charset=utf-8",
+            url: "../../Home/checkoutajax?Type=Cod&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId,
+            type: 'Get',
+            //data: "{ 'Type':'" + Type + "'}",
+            //dataType: 'json',
+            success: function (data) {
+                //alert(data);
+                $('#divcontent').empty();
+                $('#divcontent').append(data);
+                getcheckboxdata('Cod');
+
+            }
+        });
+        //window.location.href = "../../Home/checkout?Type=Cod&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId;
+        //var Type = "Cod";
+        //alert(Type);
+        //$.ajax({
+        //    //contentType: "application/json; charset=utf-8",
+        //    url: '../../Home/UpdateShippingCharges?Type=cod',
+        //    type: 'Get',
+        //    //data: "{ 'Type':'" + Type + "'}",
+        //    data: "",
+        //    //dataType: 'json',
+        //    success: function (data) {
+        //        alert(data);
+        //        location.reload();
+        //    }
+        //});
+        //$("#pay-show").show();
+    });
+    $("#pays").click(function () {
+        if ($('#checkout_shipping_address_first_name').val().trim() == '' || $('#checkout_shipping_address_last_name').val().trim() == '' || $('#checkout_shipping_address_EmailId').val().trim() == '' || $('#checkout_shipping_address_MobileNo').val().trim() == '0' || $('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+            checkAddress();
+        }
+        var streetaddress1 = $('#StreetAddress1').val();
+        var streetaddress2 = $('#StreetAddress2').val();
+        var landMark = $('#LandMark').val();
+        var city = $('#City').val();
+        var state = $('#StateId').val();
+        var country = $('#Country').val();
+        var pincode = $('#PinCode').val();
+        var userId = $('#userId').val();
+        //  "{ 'StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }"
+        $(".loading").show().fadeOut(10000);
+        $.ajax({
+            //contentType: "application/json; charset=utf-8",
+            url: "../../Home/checkoutajax?Type=Razor&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId,
+            type: 'Get',
+            //data: "{ 'Type':'" + Type + "'}",
+            //dataType: 'json',
+            success: function (data) {
+                //alert(data);
+                $('#divcontent').empty();
+                $('#divcontent').append(data);
+                getcheckboxdata('Razor');
+
+            }
+        });
+    });
+
+    $("#Pay_U_radio").click(function () {
+        $(".loading").show().fadeOut(10000);
+        if ($('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+            checkAddress();
+        }
+        var streetaddress1 = $('#StreetAddress1').val();
+        var streetaddress2 = $('#StreetAddress2').val();
+        var landMark = $('#LandMark').val();
+        var city = $('#City').val();
+        var state = $('#StateId').val();
+        var country = $('#Country').val();
+        var pincode = $('#PinCode').val();
+        var userId = $('#userId').val();
+
+        //  "{ 'StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }"
+
+        $.ajax({
+            //contentType: "application/json; charset=utf-8",
+            url: "../../Home/checkoutajax?Type=payu&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId,
+            type: 'Get',
+            //data: "{ 'Type':'" + Type + "'}",
+            //dataType: 'json',
+            success: function (data) {
+                //alert(data);
+                $('#divcontent').empty();
+                $('#divcontent').append(data);
+                getcheckboxdata('payu');
+
+            }
+        });
+        //window.location.href = "../../Home/checkout?Type=payu&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId;
+        //var Type = "Payment";
+        //alert(Type);
+        //$.ajax({
+        //    //contentType: "application/json; charset=utf-8",
+        //    url: '../../Home/UpdateShippingCharges?Type=Payment',
+        //    type: 'Get',
+        //    //data: "{ 'Type':'" + Type + "'}",
+        //    data:"",
+        //    //dataType: 'json',
+        //    success: function (data) {
+        //        alert(data);
+        //        location.reload();
+        //    }
+        //});
+        //$("#pay-show").hide();
+    });
+</script>

@@ -1,0 +1,1078 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\Tejdeep\Healthurwealth2021\HealthUrWealth\HealthUrWealth\bin\app.publish\</_PublishTargetUrl>
+    <History>True|2025-08-12T08:57:04.4674335Z;False|2025-08-12T14:25:13.2488864+05:30;False|2025-08-12T14:23:15.0549233+05:30;False|2025-08-12T14:19:58.3002596+05:30;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ApplicationInsights.config">
+      <publishTime>11/26/2020 20:29:35</publishTime>
+    </File>
+    <File Include="assets/css/animate.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/animate9c9b.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/font-awesome.min.css">
+      <publishTime>10/05/2020 12:03:09</publishTime>
+    </File>
+    <File Include="assets/css/fonts/1YwB1sO8YE1Lyjf12WNiUA.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/4udXuXg54JlPEP5iKO5Amegdm0LZdjqr5-oayXSOefg.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/4udXuXg54JlPEP5iKO5AmT0LW-43aMEzIO6XUTLjad8.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/ElUAY9q6T0Ayx4zWzW63VFtXRa8TVwTICgirnJhmVJw.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/fontawesome-webfont.eot">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/fontawesome-webfont.woff">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/fontawesome-webfont.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/GcIHC9QEwVkrA19LJU1qlPk_vArhqVIZ0nv9q090hN8.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/Simple-Line-Icons %281%29.eot">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/Simple-Line-Icons.eot">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/Simple-Line-Icons.ttf">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/Simple-Line-Icons.woff">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/Simple-Line-Icons.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/UyBMtLsHKBKXelqf4x7VRQ.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/WB2LNay3rHMH1zU8UJnUHBJtnKITppOI_IvcXXDNrsc.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/z9rX03Xuz9ZNHTMg1_ghGegdm0LZdjqr5-oayXSOefg.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/fonts/z9rX03Xuz9ZNHTMg1_ghGT0LW-43aMEzIO6XUTLjad8.woff2">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/owl.carousel.min.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/owl.carousel.min9c9b.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/preview-bar.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/simple-line-icons.css">
+      <publishTime>10/05/2020 16:18:05</publishTime>
+    </File>
+    <File Include="assets/css/ss_slider.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/style-config.scss.css">
+      <publishTime>06/11/2021 13:57:59</publishTime>
+    </File>
+    <File Include="assets/css/style-config.scss9c9b.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/style-respon.scss.css">
+      <publishTime>10/06/2022 14:53:00</publishTime>
+    </File>
+    <File Include="assets/css/style-respon.scss9c9b.css">
+      <publishTime>08/22/2020 13:13:30</publishTime>
+    </File>
+    <File Include="assets/css/style-sections.scss.css">
+      <publishTime>11/26/2020 20:30:04</publishTime>
+    </File>
+    <File Include="assets/css/style-sections.scss9c9b.css">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/style-theme.scss.css">
+      <publishTime>04/04/2023 17:21:03</publishTime>
+    </File>
+    <File Include="assets/css/style-theme.scss9c9b.css">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/styles.css">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/css/styles9c9b.css">
+      <publishTime>10/05/2020 16:17:20</publishTime>
+    </File>
+    <File Include="assets/css/theme.scss.css">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/css/theme.scss9c9b.css">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/about-us.jpg">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/add_contact4bef.png">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/ajax-loader.gif">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/box-check-atv.png">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/box-check.png">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/cate.png">
+      <publishTime>10/08/2020 11:19:40</publishTime>
+    </File>
+    <File Include="assets/images/cl-image-1.jpg">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/cl-image-2.jpg">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/cl-image-3.jpg">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/cl-image-4.jpg">
+      <publishTime>08/22/2020 13:13:31</publishTime>
+    </File>
+    <File Include="assets/images/email_contact51c0.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/favicon.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/ico-payments.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-account.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-download.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-login.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-recent.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-register.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-security.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/icon-whylist.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/logo.png">
+      <publishTime>10/08/2020 11:19:32</publishTime>
+    </File>
+    <File Include="assets/images/logos/logo1.png">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/logos/logo2.png">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/logos/logo3.png">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/logos/logo4.png">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/logos/logo5.png">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/logos/logo6.png">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/order-history.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/partners.png">
+      <publishTime>12/23/2020 15:58:01</publishTime>
+    </File>
+    <File Include="assets/images/payement-images.png">
+      <publishTime>10/08/2020 11:19:55</publishTime>
+    </File>
+    <File Include="assets/images/phone_contact8ae5.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/products/1_0114104a-df54-495b-9010-fa1dffab82ba_1024x1024%402x.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_0114104a-df54-495b-9010-fa1dffab82ba_110x110_crop_center%402xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_ef1b79b0-2403-42f1-b2b7-cd8436e6eebf_110x110_crop_center%402x53aa.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_ef1b79b0-2403-42f1-b2b7-cd8436e6eebf_230x230_crop_center53aa.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_ef1b79b0-2403-42f1-b2b7-cd8436e6eebf_250x25053aa.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_ef1b79b0-2403-42f1-b2b7-cd8436e6eebf_large53aa.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_f6c6e4b5-39f7-4811-ae9c-ca5b7b9e3ab5_110x110_crop_center%402xdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_f6c6e4b5-39f7-4811-ae9c-ca5b7b9e3ab5_230x230_crop_centerdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/1_f6c6e4b5-39f7-4811-ae9c-ca5b7b9e3ab5_250x250daf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_00d139fb-82a8-4260-bfe8-586024f16d7f_110x110_crop_center%402xdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879%402xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_1024x1024%402x.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_110x110_crop_center%402xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_199xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_230x230_crop_center%402xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_230x230_crop_centerbfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_250x250bfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_85x110bfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_374127dc-e857-452a-a817-e86f0a855879_largebfc8.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_45da7131-8816-4c99-b218-cbf267407423_110x110_crop_center%402x8fc9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/2_7951d380-1ca3-416f-b0ef-59e5ee3ce2ac_110x110_crop_center%402x53aa.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_35fc4055-1332-4aea-8812-066337203f1c_110x110_crop_center%402x8fc9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c%402xdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c_110x110_crop_center%402xdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c_199xdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c_230x230_crop_centerdaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c_250x250daf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c_85x110daf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_5fc403e3-4cc7-4ab3-b6a4-9a30746cc58c_largedaf9.jpg">
+      <publishTime>08/22/2020 13:13:33</publishTime>
+    </File>
+    <File Include="assets/images/products/3_e6a849a0-d1b6-4fed-b587-d1a5de443b67_1024x1024%402x.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/3_e6a849a0-d1b6-4fed-b587-d1a5de443b67_110x110_crop_center%402xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/3_fe45ec33-e5cc-49d8-8010-2d7862ce34b9_110x110_crop_center%402x53aa.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_08cf7601-6483-4110-83f7-0e3fd8d9116f%402x53aa.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_08cf7601-6483-4110-83f7-0e3fd8d9116f_110x110_crop_center%402x53aa.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_08cf7601-6483-4110-83f7-0e3fd8d9116f_230x230_crop_center53aa.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_08cf7601-6483-4110-83f7-0e3fd8d9116f_250x25053aa.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_08cf7601-6483-4110-83f7-0e3fd8d9116f_large53aa.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_1382ff4d-1860-42d4-be66-a8e105d1b7b1_1024x1024%402x.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_1382ff4d-1860-42d4-be66-a8e105d1b7b1_110x110_crop_center%402xbfc8.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_96da3d8c-1d2a-4fbb-af46-15e09a58067e_110x110_crop_center%402x8fc9.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_96da3d8c-1d2a-4fbb-af46-15e09a58067e_230x230_crop_center8fc9.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_96da3d8c-1d2a-4fbb-af46-15e09a58067e_250x2508fc9.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_96da3d8c-1d2a-4fbb-af46-15e09a58067e_300x300%402x8fc9.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_96da3d8c-1d2a-4fbb-af46-15e09a58067e_large8fc9.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/products/4_f11b94b9-060c-46df-847e-1f6ce7aff712_110x110_crop_center%402xdaf9.jpg">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/shopping-cart.png">
+      <publishTime>08/22/2020 13:13:32</publishTime>
+    </File>
+    <File Include="assets/images/slides/slide1.png">
+      <publishTime>11/07/2022 17:14:34</publishTime>
+    </File>
+    <File Include="assets/images/slides/slide2.png">
+      <publishTime>08/22/2020 13:13:34</publishTime>
+    </File>
+    <File Include="assets/images/slides/slide3.png">
+      <publishTime>12/23/2020 17:23:45</publishTime>
+    </File>
+    <File Include="assets/js/api.jquery.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/bootstrap-notify.min.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/bootstrap-notify.min9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/bootstrap.min.js">
+      <publishTime>10/05/2020 16:04:34</publishTime>
+    </File>
+    <File Include="assets/js/bootstrap.min9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/checkout.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/countries.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/currencies.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/express_buttons.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery-cookie.min.js">
+      <publishTime>10/05/2020 17:19:56</publishTime>
+    </File>
+    <File Include="assets/js/jquery-cookie.min9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery.currencies.min.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery.elevateZoom.min.js">
+      <publishTime>10/05/2020 16:03:34</publishTime>
+    </File>
+    <File Include="assets/js/jquery.elevateZoom.min9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery.min.js">
+      <publishTime>10/05/2020 16:06:25</publishTime>
+    </File>
+    <File Include="assets/js/jquery.nav.js">
+      <publishTime>10/05/2020 16:05:32</publishTime>
+    </File>
+    <File Include="assets/js/jquery.nav9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery.themepunch.revolution.min.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery.themepunch.tools.min.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/jquery.tmpl.min.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/libs.js">
+      <publishTime>10/05/2020 16:02:39</publishTime>
+    </File>
+    <File Include="assets/js/libs9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/match-media.min.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/option_selection.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/owl.carousel.min.js">
+      <publishTime>10/07/2020 12:24:45</publishTime>
+    </File>
+    <File Include="assets/js/owl.carousel.min9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/preview_bar.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/scripts.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/scripts9c9b.js">
+      <publishTime>10/05/2020 14:04:00</publishTime>
+    </File>
+    <File Include="assets/js/sdk.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/shopify_common.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/shop_events_listener.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/spr.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/ss_custom.js">
+      <publishTime>10/05/2020 16:00:58</publishTime>
+    </File>
+    <File Include="assets/js/ss_custom9c9b.js">
+      <publishTime>08/22/2020 13:13:35</publishTime>
+    </File>
+    <File Include="assets/js/theme.js">
+      <publishTime>08/22/2020 13:13:36</publishTime>
+    </File>
+    <File Include="assets/js/theme9c9b.js">
+      <publishTime>08/22/2020 13:13:36</publishTime>
+    </File>
+    <File Include="assets/js/trekkie.storefront.min.js">
+      <publishTime>08/22/2020 13:13:36</publishTime>
+    </File>
+    <File Include="assets/js/webfont.js">
+      <publishTime>08/22/2020 13:13:36</publishTime>
+    </File>
+    <File Include="assets/js/wish-list.js">
+      <publishTime>08/22/2020 13:13:36</publishTime>
+    </File>
+    <File Include="assets/js/wish-list9c9b.js">
+      <publishTime>08/22/2020 13:13:36</publishTime>
+    </File>
+    <File Include="bin/ApplicationInsights.config">
+      <publishTime>11/26/2020 20:29:35</publishTime>
+    </File>
+    <File Include="bin/BAL.dll">
+      <publishTime>08/12/2025 14:24:32</publishTime>
+    </File>
+    <File Include="bin/BAL.dll.config">
+      <publishTime>08/12/2025 14:18:01</publishTime>
+    </File>
+    <File Include="bin/BAL.pdb">
+      <publishTime>08/12/2025 14:24:32</publishTime>
+    </File>
+    <File Include="bin/BouncyCastle.Crypto.dll">
+      <publishTime>12/08/2020 18:05:32</publishTime>
+    </File>
+    <File Include="bin/DAL.dll">
+      <publishTime>08/12/2025 14:22:19</publishTime>
+    </File>
+    <File Include="bin/DAL.dll.config">
+      <publishTime>08/12/2025 14:17:31</publishTime>
+    </File>
+    <File Include="bin/DAL.pdb">
+      <publishTime>08/12/2025 14:22:19</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>03/02/2015 09:32:26</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>03/02/2015 09:32:26</publishTime>
+    </File>
+    <File Include="bin/HealthUrWealth.dll">
+      <publishTime>08/12/2025 14:26:52</publishTime>
+    </File>
+    <File Include="bin/HealthUrWealth.pdb">
+      <publishTime>08/12/2025 14:26:52</publishTime>
+    </File>
+    <File Include="bin/itextsharp.dll">
+      <publishTime>02/24/2022 19:20:06</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.DependencyCollector.dll">
+      <publishTime>11/26/2020 20:31:51</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
+      <publishTime>11/26/2020 20:31:51</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
+      <publishTime>11/26/2020 20:31:52</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Web.dll">
+      <publishTime>11/26/2020 20:31:51</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.WindowsServer.dll">
+      <publishTime>11/26/2020 20:31:52</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.dll">
+      <publishTime>11/26/2020 20:31:50</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>06/13/2016 23:06:14</publishTime>
+    </File>
+    <File Include="bin/paytm.dll">
+      <publishTime>11/26/2020 20:30:08</publishTime>
+    </File>
+    <File Include="bin/RestSharp.dll">
+      <publishTime>09/30/2020 21:10:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe.config">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.rsp">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe.config">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.rsp">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Win32.Primitives.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.AppContext.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Console.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.FileVersionInfo.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.Process.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.StackTrace.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Compression.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.DriveInfo.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.Primitives.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Pipes.dll">
+      <publishTime>11/26/2020 20:31:54</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.AccessControl.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Claims.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Algorithms.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Encoding.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Primitives.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.X509Certificates.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Principal.Windows.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Threading.Thread.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.ValueTuple.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.ReaderWriter.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XmlDocument.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.XDocument.dll">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe.config">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.rsp">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>11/26/2020 20:31:55</publishTime>
+    </File>
+    <File Include="bin/SendGrid.dll">
+      <publishTime>11/18/2020 22:38:38</publishTime>
+    </File>
+    <File Include="bin/SendGrid.pdb">
+      <publishTime>11/18/2020 22:38:38</publishTime>
+    </File>
+    <File Include="bin/StarkbankEcdsa.dll">
+      <publishTime>06/23/2020 15:00:34</publishTime>
+    </File>
+    <File Include="bin/System.dll">
+      <publishTime>03/28/2019 02:11:14</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.Formatting.dll">
+      <publishTime>11/26/2020 20:31:52</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.WebHost.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>11/26/2020 20:31:52</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>11/26/2020 20:31:52</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>11/26/2020 20:31:52</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>11/26/2020 20:31:53</publishTime>
+    </File>
+    <File Include="bin/Utility.dll">
+      <publishTime>08/12/2025 14:22:17</publishTime>
+    </File>
+    <File Include="bin/Utility.dll.config">
+      <publishTime>08/12/2025 14:17:31</publishTime>
+    </File>
+    <File Include="bin/Utility.pdb">
+      <publishTime>08/12/2025 14:22:17</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>11/26/2020 20:32:00</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>08/22/2020 13:13:39</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>08/22/2020 13:13:39</publishTime>
+    </File>
+    <File Include="Content/no prod.png">
+      <publishTime>08/22/2020 13:13:39</publishTime>
+    </File>
+    <File Include="Content/no-product-found.jpg">
+      <publishTime>08/22/2020 13:13:39</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>08/22/2020 13:13:40</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>11/26/2020 20:29:35</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>11/26/2020 20:29:35</publishTime>
+    </File>
+    <File Include="Mail_Pages/32/facebook_32.png">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/32/google-plus_32.png">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/32/pinterest_32.png">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/32/rss_32.png">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/32/twitter_32.png">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/32/youtube_32.png">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/Banners/BlueBanner.jpg">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/Banners/HUWBanner.jpg">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/Banners/HUWBanner1.jpg">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/CashOnDelivery_OTP.html">
+      <publishTime>04/12/2023 11:31:48</publishTime>
+    </File>
+    <File Include="Mail_Pages/ContactUs.html">
+      <publishTime>08/17/2021 14:19:30</publishTime>
+    </File>
+    <File Include="Mail_Pages/Forgotpassword.html">
+      <publishTime>08/17/2021 16:44:39</publishTime>
+    </File>
+    <File Include="Mail_Pages/invoice.html">
+      <publishTime>05/22/2023 14:42:03</publishTime>
+    </File>
+    <File Include="Mail_Pages/NeedHelp.html">
+      <publishTime>08/17/2021 16:46:20</publishTime>
+    </File>
+    <File Include="Mail_Pages/Notifyme Available.html">
+      <publishTime>08/17/2021 14:19:56</publishTime>
+    </File>
+    <File Include="Mail_Pages/Notifyme.html">
+      <publishTime>08/17/2021 14:20:05</publishTime>
+    </File>
+    <File Include="Mail_Pages/OrderCancelledbyAdmin.html">
+      <publishTime>08/17/2021 16:46:35</publishTime>
+    </File>
+    <File Include="Mail_Pages/OrderReSend.html">
+      <publishTime>08/17/2021 16:46:45</publishTime>
+    </File>
+    <File Include="Mail_Pages/Outofstock.html">
+      <publishTime>08/17/2021 14:20:36</publishTime>
+    </File>
+    <File Include="Mail_Pages/PaymentSuccess.html">
+      <publishTime>08/17/2021 16:46:52</publishTime>
+    </File>
+    <File Include="Mail_Pages/ProductCancel.html">
+      <publishTime>08/17/2021 16:47:00</publishTime>
+    </File>
+    <File Include="Mail_Pages/ProductDelivered.html">
+      <publishTime>08/17/2021 16:47:10</publishTime>
+    </File>
+    <File Include="Mail_Pages/ProductDispatched.html">
+      <publishTime>08/17/2021 16:47:18</publishTime>
+    </File>
+    <File Include="Mail_Pages/ProductPending.html">
+      <publishTime>08/17/2021 16:47:25</publishTime>
+    </File>
+    <File Include="Mail_Pages/ProductPending_000.html">
+      <publishTime>11/26/2020 20:31:44</publishTime>
+    </File>
+    <File Include="Mail_Pages/ShipmentCreated.html">
+      <publishTime>08/17/2021 14:21:42</publishTime>
+    </File>
+    <File Include="Mail_Pages/UserRequestforOrderCancelling.html">
+      <publishTime>08/17/2021 16:47:33</publishTime>
+    </File>
+    <File Include="PrescriptionImgs/q2.png">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="PrescriptionImgs/Untitled.png">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="PrescriptionImgs/Untitled1.png">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="PrescriptionImgs/Untitled3.png">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="PrescriptionImgs/Untitled4.png">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="PrescriptionImgs/wisata.png">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Scripts/SHA512.js">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Views/Home/AboutUs.cshtml">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Views/Home/Brandwiseproducts.cshtml">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Views/Home/Cart.cshtml">
+      <publishTime>12/18/2020 11:41:21</publishTime>
+    </File>
+    <File Include="Views/Home/CategoriesList.cshtml">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Views/Home/CategoryPage.cshtml">
+      <publishTime>05/19/2021 17:09:11</publishTime>
+    </File>
+    <File Include="Views/Home/ChangePassword.cshtml">
+      <publishTime>05/20/2021 16:32:17</publishTime>
+    </File>
+    <File Include="Views/Home/checkout.cshtml">
+      <publishTime>06/30/2023 10:49:02</publishTime>
+    </File>
+    <File Include="Views/Home/ComingSoon.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Contact.cshtml">
+      <publishTime>07/14/2021 12:52:21</publishTime>
+    </File>
+    <File Include="Views/Home/Covid.cshtml">
+      <publishTime>05/24/2021 10:40:07</publishTime>
+    </File>
+    <File Include="Views/Home/DiagnosticTests.cshtml">
+      <publishTime>01/18/2021 16:48:22</publishTime>
+    </File>
+    <File Include="Views/Home/Disclaimer.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Getproducts.cshtml">
+      <publishTime>12/13/2021 11:38:44</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>11/17/2022 15:44:06</publishTime>
+    </File>
+    <File Include="Views/Home/jsadjcbxzhda.cshtml">
+      <publishTime>09/28/2021 15:17:38</publishTime>
+    </File>
+    <File Include="Views/Home/KnowMedicines.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Login.cshtml">
+      <publishTime>06/23/2023 16:32:12</publishTime>
+    </File>
+    <File Include="Views/Home/Medicines.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Mmh.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/MyOrders.cshtml">
+      <publishTime>02/18/2022 17:48:16</publishTime>
+    </File>
+    <File Include="Views/Home/NewArrivals.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/OrdersAndReturns.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Ordersuccess.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Order_History.cshtml">
+      <publishTime>04/02/2024 12:31:33</publishTime>
+    </File>
+    <File Include="Views/Home/paymentfailed.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/PaymentStatus.cshtml">
+      <publishTime>07/05/2023 17:47:42</publishTime>
+    </File>
+    <File Include="Views/Home/Prescriptionpage.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/PrivacyPolicy.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/ProductInfo.cshtml">
+      <publishTime>09/29/2021 13:18:02</publishTime>
+    </File>
+    <File Include="Views/Home/Registration.cshtml">
+      <publishTime>04/12/2023 12:44:05</publishTime>
+    </File>
+    <File Include="Views/Home/Search.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/SpecialOffers.cshtml">
+      <publishTime>05/20/2021 16:32:17</publishTime>
+    </File>
+    <File Include="Views/Home/SubCategoryPage.cshtml">
+      <publishTime>05/19/2021 17:09:11</publishTime>
+    </File>
+    <File Include="Views/Home/SuperCategoryPage.cshtml">
+      <publishTime>05/19/2021 17:09:11</publishTime>
+    </File>
+    <File Include="Views/Home/TermsandConditions.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Home/Userinfo.cshtml">
+      <publishTime>02/07/2022 11:36:43</publishTime>
+    </File>
+    <File Include="Views/Home/UserWallet.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>11/26/2020 20:31:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_Additionalinfo.cshtml">
+      <publishTime>09/14/2021 17:19:55</publishTime>
+    </File>
+    <File Include="Views/Shared/_Cart.cshtml">
+      <publishTime>07/05/2023 17:44:43</publishTime>
+    </File>
+    <File Include="Views/Shared/_Checkout.cshtml">
+      <publishTime>07/25/2025 17:24:01</publishTime>
+    </File>
+    <File Include="Views/Shared/_Diagnostictests.cshtml">
+      <publishTime>01/06/2021 14:33:48</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>04/02/2024 14:58:02</publishTime>
+    </File>
+    <File Include="Views/Shared/_RelatedProductsPartialPage.cshtml">
+      <publishTime>10/14/2021 19:54:12</publishTime>
+    </File>
+    <File Include="Views/Shared/_Trackformedicines.cshtml">
+      <publishTime>11/26/2020 20:31:47</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>11/26/2020 20:31:45</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>08/12/2025 14:19:55</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

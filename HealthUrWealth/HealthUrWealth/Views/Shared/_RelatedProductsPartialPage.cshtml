@@ -1,0 +1,215 @@
+﻿@using DAL
+@model Utility.Product
+
+@{
+    Layout = null;
+    db_Zon_HuwEntities context = new db_Zon_HuwEntities();
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+@if (Model.RelatedProducts != null && Model.RelatedProducts.Count != 0)
+{
+    <div class="col-main col-lg-12 pb-5 mb-5">
+        @*<div id="shopify-section-collection-info" class="shopify-section">
+                <a href="javascript:void(0)" class="open-sidebar hidden-lg hidden-md"><i class="fa fa-bars"></i> Sidebar</a>
+
+
+                <div class="collection-main">
+
+                </div>
+            </div>*@
+        <h3 class="text-black">Related Products</h3>
+        <div id="shopify-section-collection-template" class="shopify-section">
+            <style>
+                .grid__item--collection-template .grid-view-item__image {
+                    max-height: 345px;
+                }
+            </style>
+            <div id="shopify-section-1510113846214" class="shopify-section home-section clearfix">
+                <div class="featured product wrap-products-slider products-list widget-product-carousel">
+                    <div class="container">
+                        <div class="inner-line products-listing grid">
+                            <div class="row product-layout">
+                                <!-- New Arrivals -->
+                                <div id="latestproducts" >
+
+                                    <div class="">
+                                        <h2 style="font-size:18px;line-height: 20px;" class="text-black" hidden>
+                                            <span class="animation">
+                                                New Arrivals
+                                            </span>
+                                            <a href="@Url.Action("NewArrivals","Home")" class="pull-right text-blue"><small style="font-size:92%;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                                        </h2>
+                                        <hr class="row-before" />
+                                        <div class="wrap style1">
+                                            <div class="home-title">
+                                                <img class="img-responsive" alt="" src="" />
+                                                <h2>New Arrivals</h2>
+                                            </div>
+
+                                            <div class="ss-carousel ss-owl banner-carousel">
+                                                <div class="owl-carousel"
+                                                     data-nav="false"
+                                                     data-margin="5"
+                                                     data-autoplay="true"
+                                                     data-autospeed="3333"
+                                                     data-speed="3333"
+                                                     data-column1="4"
+                                                     data-column2="2"
+                                                     data-column3="2"
+                                                     data-column4="2"
+                                                     data-column5="2">
+                                                    @foreach (var item in Model.RelatedProducts)
+                                                    {
+                                                        <div>
+                                                            <div class="item product-item">
+                                                                <div class="product-item" data-id="product-211334266908">
+                                                                    <div class="product-item-container grid-view-item   ">
+                                                                        <div class="left-block">
+                                                                            <div class="product-image-container product-image">
+                                                                                <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.Product1.ProductName.Replace(" ", "-")/@item.Product1.ProductId">
+                                                                                    <img class="img-responsive" src="@item.Product1.ProductImgUrl.Replace("~", ImgUrl)" alt="" />
+                                                                                    <span class="second-img">
+                                                                                        <img class="img-responsive s-img" alt="" src="@item.Product1.ProductImgUrl.Replace("~", ImgUrl)">
+                                                                                    </span>
+                                                                                </a>
+                                                                            </div>
+                                                                            @if (item.Product1.Quantity == 0)
+                                                                            {
+                                                                                <div class="label-info">
+                                                                                    <span class="label-stock label label2  font-ct">Out Of Stock</span>
+                                                                                </div>
+                                                                            }
+                                                                            @if (item.Product1.ProductDiscountPercentage != 0)
+                                                                            {
+                                                                                <div class="box-label">
+                                                                                    <span class="label-product label-sale">
+                                                                                        <span class="hidden">Sale</span>
+                                                                                        @item.Product1.ProductDiscountPercentage % Off
+                                                                                    </span>
+                                                                                </div>
+                                                                            }
+                                                                        </div>
+                                                                        <div class="right-block">
+                                                                            <div class="caption">
+                                                                                @if (item.Product1.ProductName.Length > 30)
+                                                                                {
+                                                                                    <h4 class="title-product"><a class="product-name" title="@item.Product1.ProductName" href="@ApiUrl/product/@item.Product1.ProductName.Replace(" ", "-")/@item.Product1.ProductId">@item.Product1.ProductName.Substring(0, 30)...</a></h4>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <h4 class="title-product"><a class="product-name" title="@item.Product1.ProductName" href="@ApiUrl/product/@item.Product1.ProductName.Replace(" ", "-")/@item.Product1.ProductId">@item.Product1.ProductName</a></h4>
+                                                                                }
+                                                                                <div class="price">
+                                                                                    <!-- snippet/product-price.liquid -->
+                                                                                    <span class="visually-hidden">Regular price</span>
+                                                                                    @if (item.Product1.ProductDiscountPercentage != 0)
+                                                                                    {
+                                                                                        <span class="price-old"> <span class='money'>Rs. @item.Product1.ProductOriginalCost</span> </span>
+                                                                                    }
+                                                                                    <span class="price-new"><span class='money'>&nbsp;Rs. @item.Product1.ProductCost</span></span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="col-main col-lg-12  pb-5 mb-5">
+        @*<div id="shopify-section-collection-info" class="shopify-section">
+                <a href="javascript:void(0)" class="open-sidebar hidden-lg hidden-md"><i class="fa fa-bars"></i> Sidebar</a>
+
+
+                <div class="collection-main">
+
+                </div>
+            </div>*@
+        <h3 class="text-black">Related Products</h3>
+        <div id="shopify-section-collection-template" class="shopify-section">
+            <style>
+                .grid__item--collection-template .grid-view-item__image {
+                    max-height: 345px;
+                }
+            </style>
+            <div data-section-id="collection-template" data-section-type="collection-template" class="products-collection">
+                <div class="product-wrapper" id="Collection">
+                    <div class="products-listing products-grid grid row  grid--view-itemss">
+                        @foreach (var item in context.Products.Where(x => x.SubCategoryId == Model.SubCategoryId && x.IsActive == true && x.IsDeleted == false && x.Quantity > 0).Take(4).ToList())
+                        {
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-6 col-xxs-6 col-xs-6 mb-5 pb-4">
+                                <div class="product-item" data-id="product-211334266908">
+                                    <div class="product-item-container grid-view-item   ">
+                                        <div class="left-block">
+                                            <div class="product-image-container product-image">
+                                                <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.ProductName.Replace(" ", "-")/@item.ProductId">
+                                                    <img class="img-responsive" src="@item.ProductImgUrl.Replace("~", ImgUrl)" alt="" />
+                                                    <span class="second-img">
+                                                        <img class="img-responsive s-img" alt="" src="@item.ProductImgUrl.Replace("~", ImgUrl)">
+                                                    </span>
+                                                </a>
+                                                @if (item.Quantity == 0)
+                                                {
+                                                    <div class="label-info">
+                                                        <span class="label-stock label label2  font-ct">Out Of Stock</span>
+                                                    </div>
+                                                }
+                                            </div>
+                                            @if (item.ProductDiscountPercentage != 0)
+                                            {
+                                                <div class="box-label">
+                                                    <span class="label-product label-sale">
+                                                        <span class="hidden">Sale</span>
+                                                        @item.ProductDiscountPercentage % Off
+                                                    </span>
+                                                </div>
+                                            }
+
+                                        </div>
+                                        <div class="right-block">
+                                            <div class="caption">
+                                                @if (item.ProductName.Length > 30)
+                                                {
+                                                    <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ", "-")/@item.ProductId">@item.ProductName.Substring(0, 30)...</a></h4>
+                                                }
+                                                else
+                                                {
+                                                    <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ", "-")/@item.ProductId">@item.ProductName</a></h4>
+                                                }
+                                                <div class="price">
+                                                    <!-- snippet/product-price.liquid -->
+                                                    <span class="visually-hidden">Regular price</span>
+                                                    @if (item.ProductDiscountPercentage != 0)
+                                                    {
+                                                        <span class="price-old"> <span class='money'>Rs. @item.ProductOriginalCost</span> </span>
+                                                    }
+                                                    <span class="price-new"><span class='money'>&nbsp;Rs. @item.ProductCost</span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

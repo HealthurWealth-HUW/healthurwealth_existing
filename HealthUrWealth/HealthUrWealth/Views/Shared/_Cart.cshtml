@@ -1,0 +1,441 @@
+﻿@model IEnumerable<Utility.UserProductTransaction>
+@{
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+@if (TempData["Cart"] != null)
+{
+    <div class="alert alert-danger fade in alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true" style="font-size:20px">×</span>
+        </button>
+        <strong>@TempData["Cart"]</strong>
+    </div>
+}
+<!-- if no items are in cart it shows the text-->
+
+@if (Model.Count() == 0)
+{
+    <div class="empty-page-content pt-1">
+        @*<h2 class="page-title">Your cart</h2>*@
+        <div class="text-center">
+            <h3 class="text-pink mb-3"><strong>Your cart is currently empty.</strong></h3><br />
+            <img src="~/assets/images/empty-cart.png" class="center-block img-responsive" alt="empty cart" />
+            @*<div class="cookie-message">
+                    <p>Enable cookies to use the shopping cart</p>
+                </div>*@
+            <br />
+            <a href="../../Home/index" class="btn btn--has-icon-after cart__continue-btn mt-4 btn-pink">Continue shopping<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon--wide icon-arrow-right" viewBox="0 0 20 8"><path d="M15.186.445c.865.944 1.614 1.662 2.246 2.154.631.491 1.227.857 1.787 1.098v.44a9.933 9.933 0 0 0-1.875 1.196c-.606.485-1.328 1.196-2.168 2.134h-.752c.612-1.309 1.253-2.315 1.924-3.018H.77v-.986h15.577c-.495-.632-.84-1.1-1.035-1.406-.196-.306-.486-.843-.87-1.612h.743z" fill="#000" fill-rule="evenodd" /></svg></a>
+        </div>
+    </div>
+}
+else
+{
+    <form action="/cart" method="post" novalidate class="">
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead class="bg-gray">
+                    <tr>
+                        <th class="text-center">Product</th>
+                        <th></th>
+                        <th class="text-center">Price</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-center">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Utility.UserProductTransaction cart in Model)
+                    {
+                        <tr class="bg-white" id="trtag_@cart.Product.ProductId">
+                            <td data-label="Product" class="text-center center">
+                                <a href="@ApiUrl/product/@cart.Product.ProductName.Replace(" ", " -")/@cart.Product.ProductId">
+                                    <img class="cart__image center-block img-responsive" src="@cart.Product.ProductImgUrl.Replace(" ~", ImgUrl)" alt="@cart.Product.ProductName">
+                                </a>
+                            </td>
+                            <td data-label="Description" class="pt30" id="tdtag_@cart.Product.ProductId">
+                                <div class="list-view-item__title">
+                                    <a href="@ApiUrl/product/@cart.Product.ProductName.Replace(" ", " -")/@cart.Product.ProductId">
+                                        @cart.Product.ProductName
+                                    </a>
+                                    <span class="pull-right pr20" title="Delete Product" onclick="RemoveProduct(@cart.Product.ProductId)"><i class="fa fa-trash text-danger fa-lg"></i></span>
+                                    <!-- apply coupon code-->
+                                    <div class="coupon-wrap row pt10">
+                                        <div class="col-md-12 xsmt20">
+                                            <!-- add offer -->
+                                            @if (cart.Product.coupname == null)
+                                            {
+                                                <div id="beforeadd">
+                                                    <a href="javascipt:" class="btn-coupon" id="addoffer_@cart.Product.ProductId" data-internalid="@cart.Product.ProductId"><i class="fa fa-plus-circle text-pink"></i> <small>Add Offer</small></a>
+
+                                                    <div class="offer" id="offer_@cart.Product.ProductId" hidden>
+                                                        <!-- offer added -->
+                                                        <a href="javascipt:;" class="btn-coupon" id="addoffer_@cart.Product.ProductId" data-internalid="@cart.Product.ProductId"><i class="fa fa-check-circle text-success"></i> <small>Offer added &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong class="text-success" id="label_@cart.Product.ProductId"></strong></small></a>
+                                                        <!-- remove offer -->
+                                                        @*<a href="javascipt:;" onclick="removecashbackcoup()" class="pull-right"><i class="fa fa-times text-pink"></i> <small>Remove offer</small></a>*@
+                                                        <!-- label to show coupon applied unedited edition -->
+                                                        @*<label id="lab_@cart.Product.ProductId" style="color:orange"></label>*@
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div id="beforeadd">
+                                                    <a href="javascipt:" class="btn-coupon" id="addoffer_@cart.Product.ProductId" data-internalid="@cart.Product.ProductId" hidden><i class="fa fa-plus-circle text-pink"></i> <small>Add New Offer</small></a>
+
+                                                    <div class="offer" id="offer_@cart.Product.ProductId">
+                                                        <!-- offer added -->
+                                                        @if (cart.CashbackAmount != "0")
+                                                        {
+                                                            <a href="javascipt:;" class="btn-coupon" id="addoffer_@cart.Product.ProductId" data-internalid="@cart.Product.ProductId"><i class="fa fa-check-circle text-success"></i> <small>Offer added &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong class="text-success" id="label_@cart.Product.ProductId">Cashback amount: Rs.@cart.CashbackAmount</strong></small></a><br />
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="javascipt:" class="btn-coupon" id="addoffer_@cart.Product.ProductId" data-internalid="@cart.Product.ProductId"><i class="fa fa-plus-circle text-pink"></i> <small>Add Offer</small></a>
+                                                        }
+                                                        @*<label style="color:#ff525b">@cart.Product.coupname</label>*@
+                                                        <!-- remove offer -->
+                                                        @*<a href="javascipt:;" onclick="removecashbackcoup()" class="pull-right"><i class="fa fa-times text-pink"></i> <small>Remove offer</small></a>*@
+                                                        <!-- label to show coupon applied unedited edition -->
+                                                        @*<label id="lab_@cart.Product.ProductId" style="color:orange"></label>*@
+                                                    </div>
+                                                </div>
+                                            }
+                                            <div id="dghas">
+                                                <!-- hidden textbox to read productid -->
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-12 xsmt10">
+                                            <!-- hidden textbox to read productid -->
+                                            <input type="text" name="note" id="@cart.Product.ProductId" readonly class="cashbacktextboxes" style="outline: none;background-color: rgb(255, 255, 255);margin-bottom: 0px;margin-right: 0px;border-top-width: 0px;border-left-width: 0px;border-right-width: 0px;border-bottom-width: 0px;color: #ff525b;font-weight:bold;" />
+                                        </div>
+
+                                        <div class="col-md-4 pt8">
+                                            <input type="hidden" name="note" id="latestlabelforcashback" class="form-control input-xs" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Price" class="text-center pt30">
+                                <span class='money'><strong> @cart.CurrencySymbol @cart.Product.ProductCost</strong></span>
+                                <div class="cart__edit medium-up--hide">
+                                    <button type="button" class="btn btn--secondary btn--small js-edit-toggle cart__edit--active" data-target="line1">
+                                        <span class="cart__edit-text--edit">Edit</span>
+                                        <span class="cart__edit-text--cancel">Cancel</span>
+                                    </button>
+                                </div>
+                            </td>
+                            <td data-label="Quantity" class="text-right pt30">
+                                <a href="/cart/change?line=1&amp;quantity=0" class="btn btn--small btn--secondary cart__remove medium-up--hide small--hide">Remove</a>
+                                <div class="cart__qty form_qty">
+                                    <label for="updates_2872543805468:6c15e9f69836790e599e6414e185526a" class="cart__qty-label">Quantity</label>
+                                    <input type="text" readonly id="qty_@cart.Product.ProductId" name="quantity" value="@cart.Quantity" min="1" class="form-control">
+                                    <div class="increase items" id="divIncrease_@cart.Product.ProductId" onclick="IncreaseQuantity(@cart.Product.ProductId,@cart.Quantity,@cart.Product.ProductCost)">
+                                        <i class="fa fa-angle-up qtyi"></i>
+                                    </div>
+                                    <div class="reduced items" id="divReduced_@cart.Product.ProductId" onclick="DecreaseQuantity(@cart.Product.ProductId,@cart.Quantity,@cart.Product.ProductCost)">
+                                        <i class="fa fa-angle-down qtyp"></i>
+                                    </div>
+                                </div>
+                                <input type="button" name="update" class="btn btn--small cart__update medium-up--hide small--hide" value="Update">
+                            </td>
+                            <td data-label="Total" class="text-center pt30">
+                                <div>
+                                    <i class='money' id="pcost_@cart.Product.ProductId"></i>
+                                    <span class='money' id="Pspan_@cart.Product.ProductId"><strong>@cart.CurrencySymbol @cart.ProductCost</strong></span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Where(x => x.Product.ProductId == 92141).FirstOrDefault() == null)
+                    {
+                        <tr class="bg-white " id="trtag_92141"  style="height:20px;">
+                            <td data-label="Product" class="text-center center">
+                                <a href="https://www.healthurwealth.com/product/Promepro -Multivitamin -Gummies -Immunity -Booster -Assorted - -orange -and -mixed -fruit -10`s/92141">
+                                    <img class="cart__image center-block img-responsive" src="https://www.healthurwealth.com/UploadFiles/329552552.jpg" alt="Promepro Multivitamin Gummies Immunity Booster Assorted  orange and mixed fruit 10`s">
+                                </a>
+                            </td>
+                            <td data-label="Description" class="pt30" id="tdtag_92141">
+                                <div class="list-view-item__title">
+                                    <a href="https://www.healthurwealth.com/product/Promepro -Multivitamin -Gummies -Immunity -Booster -Assorted - -orange -and -mixed -fruit -10`s/92141">
+                                        Promepro Multivitamin Gummies Immunity Booster Assorted  orange and mixed fruit 10`s
+                                    </a>
+                                    <!-- apply coupon code-->
+                                    <div class="coupon-wrap row pt10">
+                                        <div class="col-md-12 xsmt20">
+                                            <!-- add offer -->
+                                            <div id="beforeadd">
+                                                <a href="javascipt:" class="btn-coupon" id="addoffer_92141" data-internalid="92141"><i class="fa fa-plus-circle text-pink"></i> <small>Add Offer</small></a>
+
+                                                <div class="offer" id="offer_92141" hidden="">
+                                                    <!-- offer added -->
+                                                    <a href="javascipt:;" class="btn-coupon" id="addoffer_92141" data-internalid="92141"><i class="fa fa-check-circle text-success"></i> <small>Offer added &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong class="text-success" id="label_92141"></strong></small></a>
+                                                    <!-- remove offer -->
+                                                    <!-- label to show coupon applied unedited edition -->
+
+                                                </div>
+                                            </div>
+                                            <div id="dghas">
+                                                <!-- hidden textbox to read productid -->
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-12 xsmt10">
+                                            <!-- hidden textbox to read productid -->
+                                            <input type="text" name="note" id="92141" readonly="" class="cashbacktextboxes" style="outline: none;background-color: rgb(255, 255, 255);margin-bottom: 0px;margin-right: 0px;border-top-width: 0px;border-left-width: 0px;border-right-width: 0px;border-bottom-width: 0px;color: #ff525b;font-weight:bold;">
+                                        </div>
+
+                                        <div class="col-md-4 pt8">
+                                            <input type="hidden" name="note" id="latestlabelforcashback" class="form-control input-xs" disabled="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Price" class="text-center pt20">
+                                <span class="money"><strong> Rs. 165</strong></span>
+                                <div class="cart__edit medium-up--hide">
+                                    <button type="button" class="btn btn--secondary btn--small js-edit-toggle cart__edit--active" data-target="line1">
+                                        <span class="cart__edit-text--edit">Edit</span>
+                                        <span class="cart__edit-text--cancel">Cancel</span>
+                                    </button>
+                                </div>
+                            </td>
+                            <td data-label="Quantity" class="text-right pt30" colspan="2">
+                                @*<a href="/cart/change?line=1&amp;quantity=0" class="btn btn--small btn--secondary cart__remove medium-up--hide small--hide">Remove</a>*@
+                                <div class="cart__qty form_qty">
+                                    <a href="../../Home/cart?ProductId=92141&quantity=1" name="Add to cart" class="btn btn-small cart__update" value="Add to Cart">Add to cart</a>
+
+                                </div>
+                                <input type="button" name="update" class="btn btn--small cart__update medium-up--hide small--hide" value="Update">
+                            </td>
+                            @*<td data-label="Total" class="text-center pt30">
+                                <div>
+                                    <i class="money" id="pcost_92141"></i>
+                                    <span class="money" id="Pspan_92141"><strong>Rs. 165</strong></span>
+                                </div>
+                                            </td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </form>
+    <footer class="cart__footer b-all pl-3 pt-3 pr-3">
+        <div class="row">
+
+
+            <div class="col-md-6 col-xs-12 text-right small--text-center medium-up--one-half xsmt20 mt-2 pull-right">
+                <div class="pt-3">
+                    <span class="cart__subtotal-title"><strong> Sub Total:</strong></span>
+                    @{
+                        decimal ProductCost = 0;
+                        decimal SubTotal = 0;
+                        string CartSymbol = "";
+                        decimal? ShippingCharges = 0;
+                    }
+                    @foreach (var cart in Model)
+                    {
+                        SubTotal = cart.ProductCost + ProductCost;
+                        ProductCost = SubTotal;
+                        CartSymbol = cart.CurrencySymbol;
+                        if (SubTotal <= 500)
+                        {
+                            ShippingCharges = cart.Product.ShippingCost;
+                        }
+                        else
+                        {
+                            ShippingCharges = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["ShippingCostabovethousand"]);
+                        }
+                    }
+                    <span class="cart__subtotal"><span class='money'><strong> @CartSymbol @SubTotal</strong></span></span>
+                </div>
+                <div style="display:none">
+                    <span class="cart__subtotal-title">Shipping Charges</span>
+                    <span class="cart__subtotal"><span class='money'><strong>@CartSymbol @ShippingCharges</strong></span></span>
+                </div>
+                @if (Session["Promocode"] != null)
+                {
+                    decimal? CouponAmount = 0;
+                    Utility.Tbl_Coupon_Info PromocodeData = (Utility.Tbl_Coupon_Info)Session["Promocode"];
+                    <div>
+                        <span class="cart__subtotal-title">Applied Couponcode (@PromocodeData.Coupon_Code) :</span>
+
+                        @if (PromocodeData.Coupon_Percentage == 0 || string.IsNullOrEmpty(PromocodeData.Coupon_Percentage.ToString()))
+                        {
+                            CouponAmount = PromocodeData.Coupon_Amount;
+                        }
+                        else
+                        {
+                            CouponAmount = Math.Round((Convert.ToDecimal((PromocodeData.Coupon_Percentage * SubTotal) / 100)), 0);
+                        }
+
+                        <span class="cart__subtotal"><span class='money'><strong>-@CouponAmount</strong></span></span>
+                    </div>
+                }
+
+                <div>
+                    <span class="cart__subtotal-title  text-pink"><strong> Grand Total:</strong></span>
+                    @if (Session["Promocode"] != null)
+                    {
+                        decimal? CouponAmount = 0;
+                        Utility.Tbl_Coupon_Info PromocodeData = (Utility.Tbl_Coupon_Info)Session["Promocode"];
+                        if (PromocodeData.Coupon_Percentage == 0 || string.IsNullOrEmpty(PromocodeData.Coupon_Percentage.ToString()))
+                        {
+                            CouponAmount = PromocodeData.Coupon_Amount;
+                        }
+                        else
+                        {
+                            CouponAmount = Math.Round((Convert.ToDecimal((PromocodeData.Coupon_Percentage * SubTotal) / 100)), 0);
+                        }
+                        <span class="cart__subtotal"><span class='money'><strong>@CartSymbol @(SubTotal - CouponAmount)</strong></span></span>
+                    }
+                    else
+                    {
+                        <span class="cart__subtotal"><span class='money'><strong>@CartSymbol @(SubTotal)</strong></span></span>
+                    }
+                </div>
+                @*<div class="cart__shipping">*Shipping &amp; taxes calculated at checkout*</div>*@
+
+                @{List<Utility.Tbl_Presecription_Info>
+                          imagess = BAL.BalUtility.GetImages() ?? new List<Utility.Tbl_Presecription_Info>
+                              ();
+                    List<Utility.UserProductTransaction>
+                        cartitems = BAL.BalUtility.GetCart() ?? new List<Utility.UserProductTransaction>
+                            ();
+                    //Utility.UserProductTransaction cartss = cartitems.FirstOrDefault(x => x.Isprescription == true);
+                    var count = (from a in cartitems where a.Isprescription == true select a).Count();
+                    @*if (imagess.Count != 0)
+                        {
+                        <input type="button" name="checkout" onclick="window.location.href='@ApiUrl/Home/checkout'" class="btn btn--small-wide bg-blue" value="Check out">
+
+                        }
+
+                        else*@
+
+
+
+                }
+            </div>
+            <div class="col-md-6 coupon-wrapper">
+                <!-- upload presciption -->
+                @if (ViewBag.prscis == true)
+                {
+                    <div id="form" class="col-md-12 col-xs-12 medium-up--one-half cart-note b-all pt20 pb30 mb10">
+                        @*@using (Html.BeginForm("Cart", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                            {*@
+
+                        <label for="CartSpecialInstructions" class="cart-note__label small--text-center col-xs-12 text-capitalize">Upload Prescription</label>
+                        <div class="col-md-12">
+                            <input type="file" name="files" multiple id="files" placeholder="Upload prescription here..." class="form-control filestyle" data-icon="false" />
+                            @*<output id="list" class="popup-gallery"> </output>
+                                <small class="text-muted">Note: You can upload only 5 images at a time. </small>*@
+                        </div>
+                        @*<input type="submit" value="submit" />*@
+                        @*<input type="button" value="submit" id="auto" class="btn btn-default" />*@
+                        <div id="strrbind"></div>
+                    </div>
+                }
+                <!-- upload presciption ends -->
+                <div class="col-md-12 col-xs-12" id="showpromotext">
+                    <p><i class="fa fa-ticket fa-lg text-pink"></i> If you have the coupon <a href="javascript:;" onclick="showoptiontoenterpromocode()" class="text-blue">add here</a></p>
+                </div>
+                <div class="col-md-12 col-xs-12 medium-up--one-half cart-note b-all pt10 pb20" id="showpromotextbox" style="display:none;">
+                    @*<label for="CartSpecialInstructions" class="cart-note__label small--text-center col-xs-12 text-capitalize">Add Coupon Code</label>*@
+                    <div class="col-md-9 col-xs-7">
+                        <input type="text" name="note" id="txtCouponCode" placeholder="Add Coupon Code" class="form-control input-sm mt-2" />
+                    </div>
+                    <div class="col-md-3 col-xs-5 xsmt20 mt-2">
+                        <input type="button" onclick="AddCouponCode()" class="btn btn-block btn-sm" value="Apply Coupon" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="mt-5 mb-5 pb-5 clearfix text-center">
+        <a href="../../Home/index" class="btn btn-light cart__update cart__continue--large">Continue shopping</a>
+        <input type="button" style="display:none" name="checkout" id="beforevalidate" onclick="validate()" class="btn btn-pink" value="Proceed to Check out">
+        <input type="button" style="display:none" name="checkout" id="aftervalidate" onclick="window.location.href='@ApiUrl/Home/checkout'" class="btn btn-pink" value="Proceed to Check out">
+        <span id="validateforimageexist" hidden>@imagess.Count</span>
+    </div>
+}
+<!-- script for upload button -->
+<script src="~/assets/js/bootstrap-filestyle.min.js"></script>
+<script>
+    $('.coupon-section, .overlay').hide();
+    $(document).ready(function () {
+        $('.btn-coupon').click(function () {
+            //alert('hi');
+            $('.overlay, .coupon-section').show();
+            $('body').css({ 'overflow': 'hidden' });
+            var id = $(this).attr("data-internalid");
+            Addcoupondata(id);
+        });
+
+        //close section
+        $('.close-btn').click(function () {
+            $('.overlay, .coupon-section').hide();
+            $('body').css({ 'overflow': 'auto' });
+        });
+
+        $('.terms').click(function () {
+
+            $('.toolti').slideToggle();
+        });
+        $('.toolti').hide();
+
+    });
+    $('#files').change(function () {
+        ajaxforimages();
+
+        $('#beforevalidate').hide();
+        $('#aftervalidate').show();
+
+    });
+    /*$('#files').change(function ()*/
+    function ajaxforimages() {
+
+        // Checking whether FormData is available in browser
+        if (window.FormData !== undefined) {
+
+            var fileUpload = $("#files").get(0);
+            var files = fileUpload.files;
+
+            // Create FormData object
+            var fileData = new FormData();
+
+            // Looping over all files and add it to FormData object
+            for (var i = 0; i < files.length; i++) {
+                fileData.append(files[i].name, files[i]);
+            }
+
+            // Adding one more key to FormData object
+            //fileData.append('username', 'Manas');
+            //var coupon = $('#txtCouponCode').val();
+
+            $.ajax({
+                url: '../../Home/Cartss',
+                type: "POST",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: fileData,
+                success: function (result) {
+
+                    $('#strrbind').html('');
+                    $('#strrbind').append(result);
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+        else {
+            alert("FormData is not supported.");
+        }
+    }
+    function showoptiontoenterpromocode() {
+        $('#showpromotext').hide();
+        $('#showpromotextbox').show();
+
+    }
+</script>

@@ -1,0 +1,389 @@
+﻿@model IEnumerable<Utility.ProductListDTO>
+
+@{
+    string scid = Request.Url.AbsolutePath.Split('/')[2];
+    if (scid == "1")
+    {
+        ViewBag.Title = "Buy personal care products online | Grooming kit";
+        ViewBag.MetaKeywords = "skin care, hair care, bath and body care, men care, grooming, healthcare, personal care products";
+        ViewBag.MetaDescription = "healthurwealth a beauty products store: Buy beauty, skin care Online at best price in India. Select from wide range of health care";
+    }
+    if (scid == "2")
+    {
+        ViewBag.Title = "Supplements for general health care | wellness goods for daily care";
+        ViewBag.MetaKeywords = "general health, health supplement, wellness goods, daily care, cardiovascular support, vitamin & omega supplements, eye health, digestive care";
+        ViewBag.MetaDescription = "healthurwealth supplies Wellness products, eye health products for men, products enhance immunity &balanced nutritional supplement to";
+    }
+    if (scid == "3")
+    {
+        ViewBag.Title = "Diagnostics and monitoring machine for patient and doctor assistance";
+        ViewBag.MetaKeywords = "health device, pain assistance, patient assistance, respiratory assistance, diagnostic and monitoring equipment";
+        ViewBag.MetaDescription = "healthurwealth provides a large variety of diagnostic and monitoring health device for respiratory, pain, patient assistance.  Visit us for more assistance";
+    }
+    if (scid == "4")
+    {
+        ViewBag.Title = "Buy best protein supplements for workout online | Fitness product";
+        ViewBag.MetaKeywords = "fitness product, protein supplement, workout essentials, nutrition";
+        ViewBag.MetaDescription = "healthurwealth sells best fitness product including protein supplement, workout essentials, nutrition. Largest selection of protein, workout supplements.";
+    }
+    if (scid == "5")
+    {
+        ViewBag.Title = "Best collection for personal wellness product | healthurwealth";
+        ViewBag.MetaKeywords = "self care, sexual wellness, dental care, vision care, protein supplement,";
+        ViewBag.MetaDescription = "Discover the best product for self care, sexual wellness, dental care, protein supplement online in best price of the market etc in healthurwealth";
+    }
+    if (scid == "6")
+    {
+        ViewBag.Title = "Buy pre & post maternity care product | bath & skin care for baby";
+        ViewBag.MetaKeywords = "diapers, bath and skin care, baby care,";
+        ViewBag.MetaDescription = "Excellent maternal health care needed for you and your baby time. Healthurwealth provides Maternity health care products to fulfill the needs of women pre, during and post pregnancy.";
+    }
+    if (scid == "8")
+    {
+        ViewBag.Title = "Offered Products | healthurwealth";
+        ViewBag.MetaKeywords = "offers, discount, percentage,";
+        ViewBag.MetaDescription = "Excellent maternal health care needed for you and your baby time. Healthurwealth provides Maternity health care products to fulfill the needs of women pre, during and post pregnancy.";
+    }
+    if (scid == "9")
+    {
+        ViewBag.Title = "Buy ayurvedic product | healthurwealth";
+        ViewBag.MetaKeywords = "ayurvedic, natural health";
+        ViewBag.MetaDescription = "Excellent maternal health care needed for you and your baby time. Healthurwealth provides Maternity health care products to fulfill the needs of women pre, during and post pregnancy.";
+    }
+    ViewBag.Canonical = Request.Url.AbsoluteUri;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+    string searchfilterurl = Request.QueryString["constraint"];
+    string[] arrayofsearchfilterurl = new string[10];
+    if (searchfilterurl != null)
+    {
+        arrayofsearchfilterurl = searchfilterurl.Split(' ');
+    }
+}
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>@Request.Url.AbsolutePath.Split('/')[1].Replace("-", " ")</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope>
+                        <li itemprop="itemlistelement" itemscope>
+                            <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope>
+                            <span itemprop="item"><span itemprop="name"></span>@Request.Url.AbsolutePath.Split('/')[1].Replace("-", " ")</span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container mb-5 pb-5">
+    <div class="row">
+        <div class="col-sidebar sidebar-fixed col-lg-3 col-md-3">
+            <span id="close-sidebar" class="btn-fixed hidden-md hidden-lg"><i class="fa fa-times"></i></span>
+            <div id="shopify-section-sidebar" class="shopify-section">
+                <div class="block widget-filter yt-left-wrap clearfix">
+                    <div id="layered-navigation">
+                        <div class="block block-layered-nav">
+                            <div class="block-title">
+                                <strong><span>Shop By</span></strong>
+                            </div>
+                            <div class="block-content">
+                                <dl id="narrow-by-list">
+                                    <div class="widget widget-category filter-tags">
+                                        <dt class="category-filter">Categories</dt>
+                                        <div class="widget-content">
+                                            <ul class="toggle-menu list-menu">
+                                                @foreach (var catData in ViewBag.CategoriesOfSuperCategories)
+                                                {
+                                                    <li class="active toggle-content">
+                                                        <a href="?catId=@catData.GetType().GetProperty("CategoryId").GetValue(catData, null)">@catData.GetType().GetProperty("CategoryName").GetValue(catData, null)<span class="count hidden">(  )</span><span class="caret"></span></a>
+                                                        <ul class="sub-menu level-1" style="display: none;">
+                                                            @foreach (var subCatData in catData.GetType().GetProperty("SubCategories").GetValue(catData, null))
+                                                            {
+                                                                <template id="whereisthis">
+                                                                </template>
+                                                                <li>
+                                                                    <a href="?subCatId=@subCatData.GetType().GetProperty("SubCategoryId").GetValue(subCatData, null)">@subCatData.GetType().GetProperty("SubCategoryName").GetValue(subCatData, null) (@subCatData.GetType().GetProperty("Count").GetValue(subCatData, null))<span class="count"></span></a>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="filter-tags">
+                                        <dt>
+                                            <span class="category-filter">Price</span>
+                                            <a href="javascript:void(0)" class="clear" style="display:none">
+                                                Clear
+                                            </a>
+                                        </dt>
+                                        <dd>
+                                            <ol>
+                                                <li>
+                                                    @if (arrayofsearchfilterurl.Contains("0-2500"))
+                                                    {
+                                                        <input type="checkbox" value="0-2500" checked="checked" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" value="0-2500" />
+                                                    }
+                                                    <label>Below 2,500</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    @if (arrayofsearchfilterurl.Contains("2501-5000"))
+                                                    {
+                                                        <input type="checkbox" value="2501-5000" checked="checked" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" value="2501-5000" />
+                                                    }
+                                                    <label>2,501 - 5,000</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    @if (arrayofsearchfilterurl.Contains("5001-7500"))
+                                                    {
+                                                        <input type="checkbox" value="5001-7500" checked="checked" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" value="5001-7500" />
+                                                    }
+                                                    <label>5,001 - 7,500</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    @if (arrayofsearchfilterurl.Contains("7501-10000"))
+                                                    {
+                                                        <input type="checkbox" value="7501-10000" checked="checked" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" value="7501-10000" />
+                                                    }
+                                                    <label>7,501 - 10,000</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    @if (arrayofsearchfilterurl.Contains("10000-1000000"))
+                                                    {
+                                                        <input type="checkbox" value="10000-1000000" checked="checked" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" value="10000-1000000" />
+                                                    }
+                                                    <label>Above 10,000</label>
+                                                </li>
+                                            </ol>
+                                        </dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix clr clear"></div>
+                <div class="block sidebar-html">
+                    <h3 class="block-title">Custom Services</h3>
+                    <div class="widget-content">
+                        <div class="rte-setting">
+                            <div class="services-sidebar">
+                                <ul>
+                                    <li>
+                                        <div class="service-content">
+                                            <div class="service-icon" style="font-size: 30px;">
+                                                <em class="fa fa-truck"><span class="hidden">Icon</span></em>
+                                            </div>
+                                            <div class="service-info">
+                                                <h4><a href="#" title="Cash on delivery">COD</a></h4>
+                                                <p>COD Available</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="service-content">
+                                            <div class="service-icon" style="font-size: 30px;">
+                                                <em class="fa fa-support"><span class="hidden">Icon</span></em>
+                                            </div>
+
+                                            <div class="service-info">
+                                                <h4><a href="#" title="Support 24/7">Support 24/7</a></h4>
+                                                <p>Email Support</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    @*<li>
+                                            <div class="service-content">
+                                                <div class="service-icon" style="font-size: 30px;">
+                                                    <em class="fa fa-refresh"><span class="hidden">Icon</span></em>
+                                                </div>
+
+                                                <div class="service-info">
+                                                    <h4><a href="#" title="Free return">Free return</a></h4>
+                                                    <p>365 a day</p>
+                                                </div>
+                                            </div>
+                                        </li>*@
+                                    <li>
+                                        <div class="service-content">
+                                            <div class="service-icon" style="font-size: 25px; position: relative; top: 4px;">
+                                                <em class="fa fa-credit-card"><span class="hidden">Icon</span></em>
+                                            </div>
+
+                                            <div class="service-info">
+                                                <h4><a href="#" title="payment method">payment method</a></h4>
+                                                <p>Secure payment </p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-overlay"></div>
+        <div class="col-main col-lg-9 col-md-9 col-sm-12 col-xs-12">
+            <div id="shopify-section-collection-info" class="shopify-section">
+                <a href="javascript:void(0)" class="open-sidebar btn btn-secondary hidden-lg hidden-md hidden-sm hidden-xs"><i class="fa fa-filter"></i> Shop By Filters</a>
+                <div class="collection-main">
+
+                </div>
+            </div>
+            <div id="shopify-section-collection-template" class="shopify-section">
+                <style>
+                    .grid__item--collection-template .grid-view-item__image {
+                        max-height: 345px;
+                    }
+                </style>
+                <div data-section-id="collection-template" data-section-type="collection-template" class="products-collection">
+                    <div class="product-wrapper" id="Collection">
+                        <div class="products-listing products-grid grid row  grid--view-itemss">
+                            @if (Model.Count() != 0)
+                            {
+                                foreach (Utility.ProductListDTO superCategoryProduct in Model)
+                                {
+                                    <div class="product-layout grid__item grid__item--collection-template col-md-4 col-sm-4 col-xxs-6 col-xs-6  mb-5 pb-4">
+                                        <div class="product-item" data-id="product-211334266908">
+                                            <div class="product-item-container grid-view-item   ">
+                                                <div class="left-block">
+                                                    <div class="product-image-container product-image">
+                                                        <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@superCategoryProduct.ProductName.Replace(" ", "-")/@superCategoryProduct.ProductId">
+                                                            <img class="img-responsive" src="@superCategoryProduct.ProductImgUrl.Replace("~", ImgUrl)" alt="@superCategoryProduct.ProductName" />
+                                                            
+                                                        </a>
+                                                        @if (superCategoryProduct.Quantity == 0)
+                                                        {
+                                                            <div class="label-info">
+                                                                <span class="label-stock label label2  font-ct">Out of Stock</span>
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                    @if (superCategoryProduct.ProductDiscountPercentage != 0)
+                                                    {
+                                                        <div class="box-label">
+                                                            <span class="label-product label-sale">
+                                                                <span class="hidden">Save</span>
+                                                                @superCategoryProduct.ProductDiscountPercentage %
+                                                            </span>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="right-block">
+                                                    <div class="caption">
+                                                        @if (superCategoryProduct.ProductName.Length > 30)
+                                                        {
+                                                            <h4 class="title-product"><a class="product-name" title="@superCategoryProduct.ProductName" href="@ApiUrl/product/@superCategoryProduct.ProductName.Replace(" ", "-")/@superCategoryProduct.ProductId">@superCategoryProduct.ProductName.Substring(0, 30)...</a></h4>
+                                                        }
+                                                        else
+                                                        {
+                                                            <h4 class="title-product"><a class="product-name" title="@superCategoryProduct.ProductName" href="@ApiUrl/product/@superCategoryProduct.ProductName.Replace(" ", "-")/@superCategoryProduct.ProductId">@superCategoryProduct.ProductName</a></h4>
+                                                        }
+                                                            <div class="price">
+                                                                <!-- snippet/product-price.liquid -->
+                                                                <span class="visually-hidden">Regular price</span>
+                                                                @if (superCategoryProduct.ProductDiscountPercentage != 0)
+                                                                {
+                                                                    <span class="price-old"> <span class='money'>Rs. @superCategoryProduct.ProductOriginalCost</span> </span>
+                                                                }
+                                                                <span class="price-new"><span class='money'>&nbsp;Rs. @superCategoryProduct.ProductCost</span></span>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="text-center">
+                                    <img src="~/assets/images/no-products.png" alt="No Products found image" class="img-responsive center-block" />
+                                    <h4><strong>Sorry! no products found...</strong></h4>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="@ApiUrl/assets/js/owl.carousel.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    jQuery(document).ready(function ($) {
+        var currentAjaxRequest = null;
+        var searchForms = $('form[action="/search"]').css('position', 'relative').each(function () {
+            var input = $(this).find('input[name="q"]');
+            var offSet = input.position().top + input.innerHeight();
+            $('<ul class="box-results"></ul>').css({ 'position': 'absolute', 'left': '0px', 'top': offSet }).appendTo($(this)).hide();
+            input.attr('autocomplete', 'off').bind('keyup change', function () {
+                var term = $(this).val();
+                var form = $(this).closest('form');
+                var searchURL = '/search?type=product&q=' + term;
+                var resultsList = form.find('.box-results');
+                if (term.length >= 3 && term != $(this).attr('data-old-term')) {
+                    $(this).attr('data-old-term', term);
+                    if (currentAjaxRequest != null) currentAjaxRequest.abort();
+                    currentAjaxRequest = $.getJSON(searchURL + '&view=json', function (data) {
+                        resultsList.empty();
+                        if (data.results_count == 0) {
+                            resultsList.hide();
+                        }
+                        else {
+                            $.each(data.results, function (index, item) {
+                                var link = $('<a></a>').attr('href', item.url);
+                                link.append('<span class="thumbnail"><img src="' + item.thumbnail + '" /></span>');
+                                link.append('<span class="title_name">' + item.title + '</span>');
+                                link.wrap('<li></li>');
+                                resultsList.append(link.parent());
+                            });
+                            if (data.results_count > 5) {
+                                resultsList.append('<li class="a-center"><span class="btn btn-results"><a href="' + searchURL + '"> All Results (' + data.results_count + ')</a></span></li>');
+                            }
+                            resultsList.fadeIn(200);
+                        }
+                    });
+                }
+            });
+        });
+        $('body').bind('click', function () {
+            $('.box-results').hide();
+        });
+    })
+</script>

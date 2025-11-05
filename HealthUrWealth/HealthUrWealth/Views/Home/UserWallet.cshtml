@@ -1,0 +1,685 @@
+﻿
+@model Tuple<List<Utility.CashBackTable>,List<Utility.PendingCashBackTable>>
+@{
+    ViewBag.Title = "UserWallet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    table, td, th {
+        border: 1px solid black;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th {
+        height: 50px;
+    }
+
+    input[type=file] {
+        visibility: visible;
+    }
+
+    .thumb {
+        width: 120px;
+        border: 1px solid #f1f1f1;
+        padding: 1px;
+        cursor: pointer;
+        visibility: visible;
+    }
+
+    .default .thumb {
+        width: 150px;
+    }
+
+    .remove_img_preview {
+        position: relative;
+        top: -35px;
+        right: 10px;
+        background: black;
+        color: white;
+        border-radius: 50px;
+        font-size: 0.9em;
+        padding: 0px 5px 1px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+        .remove_img_preview:before {
+            content: "×";
+        }
+    /**** image upload button styles for multiple *****/
+    .box.has-advanced-upload {
+        outline: 2px dashed #92b0b3;
+        outline-offset: -10px;
+        -webkit-transition: outline-offset .15s ease-in-out, background-color .15s linear;
+        transition: outline-offset .15s ease-in-out, background-color .15s linear;
+        padding-bottom: 30px;
+        padding: 0;
+    }
+
+        .box.has-advanced-upload .box__input {
+            text-align: center;
+        }
+
+            .box.has-advanced-upload .box__input label {
+                display: block;
+                padding-bottom: 15px
+            }
+
+                .box.has-advanced-upload .box__input label img, .box.has-advanced-upload .box__input label input[type='file'] {
+                    display: block;
+                    visibility: visible;
+                }
+
+                .box.has-advanced-upload .box__input label .choose {
+                    display: block;
+                    text-align: center;
+                }
+
+
+    .box.is-dragover {
+        outline-offset: -20px;
+        outline-color: #c8dadf;
+        background-color: #fff;
+    }
+
+    .box__dragndrop,
+    .box__icon {
+        /*display: none;*/
+    }
+
+    .box.has-advanced-upload .box__dragndrop {
+        display: inline;
+    }
+
+    .box.has-advanced-upload .box__icon {
+        /*width: 100%;
+            height: 80px;*/
+        width: 80px;
+        padding-top: 20px;
+        margin: 0 auto;
+        fill: #92b0b3;
+        display: block;
+        margin-bottom: 0px;
+    }
+
+    .box.is-uploading .box__input,
+    .box.is-success .box__input,
+    .box.is-error .box__input {
+        visibility: hidden;
+    }
+
+    .box__uploading,
+    .box__success,
+    .box__error {
+        display: none;
+    }
+
+    .box.is-uploading .box__uploading,
+    .box.is-success .box__success,
+    .box.is-error .box__error {
+        display: block;
+        position: absolute;
+        top: 25%;
+        right: 0;
+        left: 0;
+        text-align: center;
+        -webkit-transform: translateY( -50% );
+        transform: translateY( -50% );
+    }
+
+    .box__uploading {
+        font-style: italic;
+    }
+
+    .box__success {
+        -webkit-animation: appear-from-inside .25s ease-in-out;
+        animation: appear-from-inside .25s ease-in-out;
+    }
+
+    .box__restart {
+        font-weight: 700;
+    }
+
+        .box__restart:focus,
+        .box__restart:hover {
+            color: #39bfd3;
+        }
+
+    .js .box__file {
+        width: 0.1px;
+        height: 0.1px;
+        opacity: 0;
+        /*overflow: hidden;
+        position: absolute;*/
+        z-index: -1;
+        display: block;
+    }
+
+        .js .box__file + label {
+            max-width: 100%;
+            text-align: center;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+            .js .box__file + label:hover strong,
+            .box__file:focus + label strong,
+            .box__file.has-focus + label strong {
+                color: #39bfd3;
+            }
+
+        .js .box__file:focus + label,
+        .js .box__file.has-focus + label {
+            outline: 1px dotted #000;
+            outline: -webkit-focus-ring-color auto 5px;
+        }
+
+        .js .box__file + label * {
+            /* pointer-events: none; */ /* in case of FastClick lib use */
+        }
+
+    .no-js .box__file + label {
+        /*display: none;*/
+        display: block;
+    }
+
+    .no-js .box__button {
+        display: block;
+    }
+
+    .box__button {
+        font-weight: 700;
+        color: #e5edf1;
+        background-color: #39bfd3;
+        display: none;
+        padding: 8px 16px;
+        margin: 40px auto 0;
+    }
+
+        .box__button:hover,
+        .box__button:focus {
+            background-color: #0f3c4b;
+        }
+
+    .zoom:hover {
+        transform: scale(5); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+        z-index: 1;
+    }
+
+    .color {
+        color: #75b239;
+    }
+
+    #errmsg {
+        color: red;
+    }
+</style>
+
+<section id="breadcrumbs" class=" breadcrumbbg" style="margin-bottom:0;">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+
+            <div class="breadcrumbtitle">
+                <h1>Wallet</h1>
+            </div>
+            <nav>
+                <ol class="breadcrumb" itemscope itemtype="">
+                    <li itemprop="itemlistelement" itemscope itemtype="">
+                        <a href="/" title="Back to the frontpage" itemprop="item">
+                            <span itemprop="name">Home</span>
+                        </a>
+                        <meta itemprop="position" content="1" />
+                    </li>
+                    <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                        <span itemprop="item"><span itemprop="name">Wallet</span></span>
+                        <meta itemprop="position" content="2" />
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+<div class="container page-about">
+    <!--<h2 class="page-title">About Us</h2>-->
+    <div class="row">
+        <div class="welcome-about-us pt25 pb30">
+            <div class="section__content">
+                <div class="fieldset row">
+                    <div class="col-lg-3">
+                        @*<div class="section__header clearfix pt0 title-about-us">
+                <h2 class="section__title">
+                   Wallet Information
+                </h2>
+            </div>*@
+                        <div class="clearfix bg-gray" style="border: 1px solid #DCDCDC; padding: 20px; ">
+                            <div class="">
+                                <h2 class="section__title text-center">Wallet Balance</h2>
+                                <img src="https://png.clipart.me/istock/thumbs/3538/35383206-vector-wallet-with-card-icon.jpg" alt="wallet image" class="img-responsive center-block" />
+                            </div>
+                            <div class="form-group text-center">
+                                Available Balance<br /><label class="field__label text-success" style="font-weight: bolder;"> &#8377;@Convert.ToDecimal(ViewBag.wallbal).ToString("#,##0.00")</label>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+
+                    <div class="col-lg-9">
+                        <div class="field--two-thirds field field--required">
+                            <div class="section__header title-about-us">
+                                <h2 class="section__title" style="font-size: 155.3%;">Total Transactions</h2>
+                            </div>
+                        </div>
+                        <div class="form-group field--two-thirds field field--required">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered table-striped table-info">
+                                    <thead class="bg-warning">
+                                        <tr>
+                                            @*<th scope="col" style="height:39px;">S.No</th>*@
+                                            <th scope="col" style="height:39px;">OrderId</th>
+                                            <th scope="col" style="height:39px;">Transaction Type</th>
+                                            <th scope="col" style="height:39px;">Date</th>
+                                            <th scope="col" style="height:39px;">Credit</th>
+                                            <th scope="col" style="height:39px;">Debit</th>
+                                            <th scope="col" style="height:39px;">Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{int index = 1;}
+                                        @foreach (Utility.CashBackTable product in Model.Item1.ToList())
+                                        {
+
+                                            <tr>
+                                                @*<td>@index</td>*@
+                                                <td>@product.orderid</td>
+                                                <td>@product.Messages</td>
+                                                <td>@product.date.Value.ToShortDateString()</td>
+                                                @*<td class="num">@Convert.ToDecimal(product.totalAmount).ToString("#,##0.00")</td>*@
+                                                <td class="num text-success">@Convert.ToDecimal(product.credit).ToString("#,##0.00")</td>
+                                                <td class="num text-primary">@Convert.ToDecimal(product.debit).ToString("#,##0.00")</td>
+                                                <td class="num"><strong>@Convert.ToDecimal(product.balance).ToString("#,##0.00")</strong></td>
+                                            </tr>
+                                            index++;
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="field--two-thirds field field--required">
+                            <div class="section__header title-about-us">
+                                <h2 class="section__title" style="font-size: 155.3%;">Pending Transactions</h2>
+                            </div>
+                        </div>
+                        <div class="form-group field--two-thirds field field--required">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered table-striped table-info">
+                                    <thead class="bg-warning">
+                                        <tr>
+                                            @*<th scope="col" style="height:39px;">S.No</th>*@
+                                            <th scope="col" style="height:39px;">OrderId</th>
+                                            <th scope="col" style="height:39px;">Transaction Type</th>
+                                            <th scope="col" style="height:39px;">Date</th>
+                                            <th scope="col" style="height:39px;">Credit</th>
+                                            <th scope="col" style="height:39px;">Debit</th>
+                                            <th scope="col" style="height:39px;">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{int indexx = 1;}
+                                        @foreach (Utility.PendingCashBackTable productt in Model.Item2.ToList())
+                                        {
+
+                                            <tr>
+                                                @*<td>@index</td>*@
+                                                <td>@productt.orderid</td>
+                                                <td>@productt.Messages</td>
+                                                <td>@productt.date.Value.ToShortDateString()</td>
+                                                @*<td class="num">@Convert.ToDecimal(product.totalAmount).ToString("#,##0.00")</td>*@
+                                                <td class="num text-success">@Convert.ToDecimal(productt.credit).ToString("#,##0.00")</td>
+                                                <td class="num text-primary">@Convert.ToDecimal(productt.debit).ToString("#,##0.00")</td>
+                                                <td class="num"><strong>@*@Convert.ToDecimal(productt.balance).ToString("#,##0.00")*@Pending</strong></td>
+                                            </tr>
+                                            indexx++;
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="form-group field--two-thirds field field--required">
+                            <h4 class="col-lg-12 bg-success pt20 pb20 text-center">*These transactions will be deposited once the amount has been retrived.</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<div>
+        <h1>Your current wallet balance is:</h1>
+        <div style="  font-family: consolas;
+      border: 2px solid #73AD21;
+      border-radius: 25px;">
+            <h3 style="
+        width: 500px;
+        height: 25px;
+        padding-left: 600px;
+        padding-bottom: 0px;
+        color:forestgreen;
+    ">
+
+            </h3>
+        </div>
+    </div>*@
+@*<h1>add money to wallet:</h1>
+    <div class="">
+        <div class="archive-product-wrapper clearfix boxes" id="box_6" style="">
+            <div class="b-all clearfix pt-3 mb-5">
+                <div class="col-lg-12" id="divWalletAmount">
+                    <div class="form form-horizontal">
+                        <div class="form-group">
+                            <label class="control-label col-md-4 form-control-static">
+                                Available Wallet Balance:
+                            </label>
+                            <div class="col-md-6">
+                                <span class="form-control">@ViewBag.wallbal</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-4 form-control-static">
+                                Add Wallet Amount:
+                            </label>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" id="txtWalletAmount" placeholder="Enter Wallet Amount">
+                                &nbsp;<span id="errmsg"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-4"></label>
+                            <div class="col-md-8">
+                                @*<input type="button" id="btnAddWalletAmount" class="btn btn-primary" value="Add Amount" onclick="MakePaytmforwallet()">*@
+@*<button name="button" id="btnPaymentx" type="button" onclick="MakePaytmforwallet()">Paytm</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+<form id="form1"></form>
+<script src="/lib/jquery.min.js"></script>
+<script src="/lib/jquery.plugin.js"></script>
+<script src="asssets/js/countries.js"></script>
+<script src="/assets/js/jquery.tmpl.min.js" type="text/javascript"></script>
+<!-- paginatin script -->
+<script type="text/javascript">
+  
+</script>
+<!-- paginatin script ends -->
+<script type="text/javascript">
+
+    function MakePaytmforwallet() {
+        //alert('hi');
+        $.ajax({
+            contentType: "application/json; charset=utf-8",
+            url: "../../Home/Paytmforwallet",
+            type: 'post',
+            //data: JSON.stringify(data),
+            //data: "{ 'StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "','walletdebamount': '" + walletdebamount+"'}",
+            data: "hhh",
+            dataType: 'json',
+            success: function (json) {
+                var MID = json['MID'];
+                var RequestType = json['REQUEST_TYPE'];
+                var userId = json['CUST_ID'];
+                var orderAmount = json['TXN_AMOUNT'];
+                var merchantTxnId = json['ORDER_ID'];
+                var currency = "INR";
+                var checksum = json['checksum'];
+                var channelId = json['CHANNEL_ID'];
+                var industryTypeId = json['INDUSTRY_TYPE_ID'];
+                var webSite = json['WEBSITE'];
+                var mobileNo = json['MOBILE_NO'];
+                var email = json['EMAIL'];
+
+                var param = "REQUEST_TYPE=" + RequestType + "&MID=" + MID + "&ORDER_ID=" + merchantTxnId + "&CUST_ID=" + userId + "&TXN_AMOUNT=" + orderAmount + "&CHANNEL_ID=" + channelId + "&INDUSTRY_TYPE_ID=" + industryTypeId + "&WEBSITE=" + webSite + "&MOBILE_NO=" + mobileNo + "&EMAIL=" + email + "&CHECKSUMHASH=" + checksum;
+                //var marchantPaytmUrlpart = "https://pguat.paytm.com/oltp-web/processTransaction?" + param;
+                var marchantPaytmUrlpart = "https://secure.paytm.in/oltp-web/processTransaction?" + param;
+
+                submitPaytmForm(marchantPaytmUrlpart);
+            }
+        });
+    }
+
+    function submitPaytmForm(marchantPaytmUrlpart) {
+        //alert(marchantPaytmUrlpart);
+        $("#form1").attr('action', marchantPaytmUrlpart);
+        $("#form1").attr('method', 'POST');
+        $('#form1').submit();
+    }
+
+    //$(document).ready(function () {
+    //    //alert($("#num1").text());
+    //    //var num1 = $("#num1").text();
+    //    //var num2 = $("#num2").text();
+    //    //var num3 = $("#num3").text();
+    //    //var num4 = $("#num4").text();
+    //    //num1 = num1.toFixed(2);
+    //    //num2 = num2.toFixed(2);
+    //    //num3 = num3.toFixed(2);
+    //    //num4 = num4.toFixed(2);
+    //    //$("#num1").html(num1);
+    //    //$("#num2").html(num2);
+    //    //$("#num3").html(num3);
+    //    //$("#num4").html(num4);
+    //    var numx = $(".num").text();
+    //    $(".num").html(numx.toFixed(2));
+    //});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script type="text/javascript">
+
+        function AddWalletAmount() {
+
+            var amount = $('#txtWalletAmount').val();
+
+            if (amount == null || amount.length <= 0) {
+                alert('Please enter the wallet amount.');
+            }
+            else
+            {
+                     $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: "../../Home/addmoneytowallet?"+amount,
+                type: 'post',
+                dataType: 'json',
+                success: function (json) {
+                    var responsePGID = 0;
+                    var mobileNo = @ViewBag.Mobilenum//mobilenum;
+                    var email = '@ViewBag.emailid'//email;
+                    var merchantTxnId = json;
+                    var userId = @ViewBag.UserID//userid;
+                    var options = {
+                        "key": "rzp_test_XGsmbNMluaPJD2",
+                        "amount": amount * 100, // 2000 paise = INR 20
+                        "name": "TPM",
+                        "description": "Add Points",
+                        "handler": function (response) {
+                            window.location.href = "../../Home/addmoneytowallet?" + response.razorpay_payment_id + "&WalletId=" + merchantTxnId;
+                        },
+                        "prefill": {
+                            "name": "TPM",
+                            "email": email,
+                            "contact": mobileNo
+                        },
+                        "notes": {
+                            "address": "",
+                            "merchant_order_id": "W" + merchantTxnId
+                        },
+                        "theme": {
+                            "color": ""
+                        }
+                    };
+                    var rzp1 = new Razorpay(options);
+
+                    rzp1.open();
+                    e.preventDefault();
+                    //window.location.href = "../../Home/addmoneytowallet?" + responsePGID + "&WalletId=" + merchantTxnId;
+                }
+            });
+                }
+        }
+    </script>*@
+
+
+

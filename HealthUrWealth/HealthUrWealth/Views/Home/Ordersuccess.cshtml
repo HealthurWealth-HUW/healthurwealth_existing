@@ -1,0 +1,65 @@
+﻿@model Utility.Tbl_Prescriptionorders
+@{
+    ViewBag.Title = "Ordersuccess";
+}
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Order Status</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="">
+                        <li itemprop="itemlistelement" itemscope itemtype="">
+                            <a href="../index.html" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                            <span itemprop="item"><span itemprop="name">Order Medicines Status</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container">
+    <div class="wraper-inner">
+        <div class="row">
+            <div class="col-xs-12 text-center p-5 mt-5 mb-5">
+                <i class="fa fa-archive fa-4x"></i>
+                <h3 class="pr-2 text-uppercase" style="font-weight:bold;font-size:23px;">It's Ordered!</h3>
+
+                <h4>Hi @Model.Name, your order has been received.</h4>
+                <p>Order ID: <span class="text-success" style="font-weight:bold;">@Model.OrderId</span></p>
+
+                <p>Order Date: <span class="text-success" style="font-weight:bold;">@Model.CreatedOn.Value.ToString("dd/MM/yyyy")</span></p>
+
+                <p>Order Status: <span class="text-success" style="font-weight:bold;">@Enum.GetName(typeof(Utility.Shared.orderstatus), Model.Status)</span></p>
+                @if (Model.Orderitems != "")
+                {
+                    <p>Order Items: <span class="text-success" style="font-weight:bold;">@Model.Orderitems</span></p>
+                }
+                else
+                {
+                    <p>Order Items: <span class="text-warning" style="font-weight:bold;">Uploaded Prescription</span></p>
+                }
+                @if (Model.Amount != null)
+                {
+                    <p>Order Amount: <span class="text-success" style="font-weight:bold;">@Model.Amount</span></p>
+
+                }
+                else
+                {
+                    <p>Order Amount: <span class="text-success" style="font-weight:bold;">N/A</span></p>
+
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+    

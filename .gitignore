@@ -48,3 +48,15 @@ Thumbs.db
 *.mov
 *.wmv
 
+/BAL/bin
+/BAL/obj
+/DAL/bin
+/DAL/obj
+/Utility/bin
+/Utility/obj
+/HealthUrWealth/.vs/HealthUrWealth
+/HealthUrWealth/packages
+/HealthUrWealth/HealthUrWealth/bin
+/HealthUrWealth/HealthUrWealth/obj/Debug
+/HealthUrWealth/HealthUrWealth/obj/Release/Package/PackageTmp
+/HealthUrWealth/HealthUrWealth/obj/Release

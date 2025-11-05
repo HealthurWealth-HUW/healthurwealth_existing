@@ -1,0 +1,189 @@
+﻿
+@{
+    ViewBag.Title = "jsadjcbxzhda";
+}
+
+<div id="pay_u_money" hidden>
+    @{ var pay_data = ViewBag.pay_u_data; }
+    @*     <form method="post" action="https://sandboxsecure.payu.in/_payment" id="form1" name="formname"> *@
+
+    @*this is test site*@
+    <form method="post" action="https://secure.payu.in/_payment" id="form1" name="formname">
+        @*this is live site*@
+
+
+
+        <input name="key" type="hidden" id="key" value="@pay_data.key" />
+        <input name="hash" type="hidden" id="hash" value="" />
+        <input name="txnid" type="hidden" id="txnid" value="@pay_data.txnid" />
+        <table>
+            <tr>
+                <td><b>Mandatory Parameters</b></td>
+            </tr>
+            <tr>
+                <td>Amount: </td>
+                <td>
+                    <input name="amount" type="text" id="amount" value="@pay_data.Amount.00" />
+                </td>
+                <td>First Name: </td>
+                <td>
+                    <input name="firstname" type="text" id="firstname" value="@pay_data.firstname" />
+                </td>
+            </tr>
+            <tr>
+                <td>Email: </td>
+                <td>
+                    <input name="email" type="text" id="email" value="@pay_data.emailid" />
+                </td>
+                <td>Phone: </td>
+                <td>
+                    <input name="phone" type="text" id="phone" value="@pay_data.phone" />
+                </td>
+            </tr>
+            <tr>
+                <td>Product Info: </td>
+                <td colspan="3">
+                    <input name="productinfo" type="text" id="productinfo" value="product from HUW" />
+                </td>
+            </tr>
+            <tr>
+                <td>Success URI: </td>
+                <td colspan="3">
+                    <input name="surl" type="text" id="surl" value="@pay_data.Success_URL" />
+                </td>
+            </tr>
+            <tr>
+                <td>Failure URI: </td>
+                <td colspan="3">
+                    <input name="furl" type="text" id="furl" value="@pay_data.Failure_URL" />
+                </td>
+            </tr>
+            <tr>
+                <td><b>Optional Parameters</b></td>
+            </tr>
+            <tr>
+                <td>Last Name: </td>
+                <td>
+                    <input name="lastname" type="text" id="lastname" />
+                </td>
+                <td>Cancel URI: </td>
+                <td>
+                    <input name="curl" type="text" id="curl" />
+                </td>
+
+            </tr>
+            <tr>
+                <td>Address1: </td>
+                <td>
+                    <input name="address1" type="text" id="address1" />
+                </td>
+                <td>Address2: </td>
+                <td>
+                    <input name="address2" type="text" id="address2" />
+                </td>
+            </tr>
+            <tr>
+                <td>City: </td>
+                <td>
+                    <input name="city" type="text" id="city" />
+                </td>
+                <td>State: </td>
+                <td>
+                    <input name="state" type="text" id="state" />
+                </td>
+            </tr>
+            <tr>
+                <td>Country: </td>
+                <td>
+                    <input name="country" type="text" id="country" />
+                </td>
+                <td>Zipcode: </td>
+                <td>
+                    <input name="zipcode" type="text" id="zipcode" />
+                </td>
+            </tr>
+            <tr>
+                <td>UDF1: </td>
+                <td>
+                    <input name="udf1" type="text" id="udf1" />
+                </td>
+                <td>UDF2: </td>
+                <td>
+                    <input name="udf2" type="text" id="udf2" />
+                </td>
+            </tr>
+            <tr>
+                <td>UDF3: </td>
+                <td>
+                    <input name="udf3" type="text" id="udf3" />
+                </td>
+                <td>UDF4: </td>
+                <td>
+                    <input name="udf4" type="text" id="udf4" />
+                </td>
+            </tr>
+            <tr>
+                <td>UDF5: </td>
+                <td>
+                    <input name="udf5" type="text" id="udf5" />
+                </td>
+                <td>PG: </td>
+                <td>
+                    <input name="pg" type="text" id="pg" />
+                </td>
+            </tr>
+            <tr>
+                <td>Service Provider: </td>
+                <td>
+                    <input name="service_provider" type="text" value="payu_paisa" id="service_provider" />
+                </td>
+            </tr>
+            <tr>
+
+                <td colspan="4"></td>
+
+            </tr>
+        </table>
+        <br />
+        <input type="submit" name="submit" value="submit" id="submit_Pay_U" style="width:100px;" onclick='SubmitForm()' />
+    </form>
+</div>
+<script src="~/Scripts/SHA512.js"></script>
+
+<script>
+    $(document).ready(function () {
+        pay_U_fillform($("#txnid").val());
+    });
+    $(function () {
+        var str = $("#key").val() + "|" + $("#txnid").val() + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+        var x = SHA512(str);
+        $("#hash").val(x);
+
+    }
+    );
+    function newhash() {
+        var str = $("#key").val() + "|" + $("#txnid").val() + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+        var x = SHA512(str);
+        $("#hash").val(x);
+    }
+    function pay_U_fillform(transid) {
+        var str = $("#key").val() + "|" + transid + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+        var x = SHA512(str);
+        var amount = $("#amount").val();
+        $("#hash").val(x);
+        $("#txnid").val(transid);
+        $.ajax({
+            contentType: "application/json; charset=utf-8",
+            url: '../../Home/Pay_U_money_ajax?amount=' + amount,
+            type: 'post',
+            async: false,
+            dataType: 'json',
+            success: function (data) {
+                if (data == "Success") {
+                    document.getElementById('submit_Pay_U').click();
+                }
+            }
+        });
+
+    }
+</script>

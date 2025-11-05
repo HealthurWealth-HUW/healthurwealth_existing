@@ -1,0 +1,1149 @@
+﻿@model Utility.User
+
+@{
+    ViewBag.Title = "Prescription Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+
+}
+<section id="breadcrumbs" class=" breadcrumbbg mb-2">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Medicines Prescription </h1>
+                <nav>
+                    <ol class="breadcrumb">
+                        <li itemprop="itemlistelement">
+                            <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement">
+                            <span itemprop="item"><span itemprop="name">Upload Prescription</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- content starts -->
+<div id="shopify-section-template-about" class="shopify-section mb-5 pb-5">
+    <div class="container page-about">
+        <!--<h2 class="page-title">About Us</h2>-->
+        <div class="row">
+            <div class="pl-0 col-lg-12 col-md-12 col-12">
+                <h2 class="h3 text-pink">Verified Medicines</h2>
+                <p>Medicines can  improve your health. If you are like most people, you need to take medicine at some point in your life. You may need to take medicine every day. You want to make sure that your medicines are safe, and that they will help you get better.</p>
+                <p>There are always risks to taking medicines. Even safe medicines can cause unwanted side effects. To reduce the risk of reactions and make sure that you get better, it is important thing to take the medicines correctly. </p>
+                <ul class="pt-2">
+                    <li>
+                        <h4><i class="fa fa-medkit text-pink"></i> <span class="text-blue">Genuine Medicines</span></h4>
+                        <p>Be assured that we will deliver genuine brands and medicines from authorized distribution partners.</p>
+                    </li>
+                    <li>
+                        <h4><i class="fa fa-motorcycle text-pink"></i> <span class="text-blue"> Door Delivery</span></h4>
+                        <p>Get your prescription medicines conveniently delivered right at your doorstep.</p>
+                    </li>
+                </ul>
+                <h3 class="font-weight-bold text-black mt-5">Send your medicine priscription image to this whatsapp number  <span class="text-pink"> +91 9440689551</span>.</h3>
+            </div>
+        </div>
+    </div>
+</div>
+            <!-- content ends -->
+            <!-- prescription upload content starts -->
+            <div class="hidden">
+                <head>
+                    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+                            integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+                            crossorigin="anonymous"></script>
+                </head>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-lg-offset-2">
+                            <div class="">
+                                <!-- section 1 -->
+                                <div id="part1" class="col-lg-12">
+                                    <!--tabs -->
+                                    <nav>
+                                        <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                                            <a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-home" aria-selected="true">1. Upload Prescriptions</a>
+                                            <a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-profile" aria-selected="false" disabled>2. Specify Medicines</a>
+                                            <a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-profile" aria-selected="false" disabled>3. Delivery Address</a>
+                                        </div>
+                                    </nav>
+                                    <div class="tab-content py-3 px-3 px-sm-0 clearfix" id="nav-tabContent">
+                                        <div class="tab-pane fade  active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" style="opacity:1;">
+                                            <!--upload-->
+                                            <div class="tab-pane col-lg-12" id="tab_default_1" style="visibility:visible">
+                                                <div class="form button-text js">
+                                                    <div class="form-group box">
+                                                        <div class="box__input">
+                                                            <img src="http://icons.iconarchive.com/icons/graphicloads/100-flat-2/256/arrow-upload-icon.png" class="box__icon" alt="upload image" />
+                                                            <input type="file" name="file" id="file" class="box__file files" data-multiple-caption="{count} files selected" multiple accept="image/*" />
+                                                            @*<input type="file" name="files" multiple id="files" class="form-control filestyle" data-icon="false" />*@
+                                                            @if (Model.EmailId != "")
+                                                            {
+                                                                <label for="file">
+                                                                    <span class="choose" data-target="#popup-login"><strong>Choose a file</strong></span>
+                                                                </label>
+                                                            }
+                                                            else
+                                                            {
+                                                                <label for="">
+                                                                    <span class="choose" data-toggle="modal" data-target="#popup-login"><strong>Choose a file</strong></span>
+                                                                </label>
+                                                            }@*<button type="submit" class="box__button">Upload</button>*@
+                                                        </div>
+                                                        @*<div class="box__uploading">Uploaded&hellip;</div>*@
+                                                        <div class="box__success">Done! <a href="https://css-tricks.com/examples/DragAndDropFileUploading//?" class="box__restart" role="button">Upload more?</a></div>
+                                                        <div class="box__error">Error! <span></span>. <a href="https://css-tricks.com/examples/DragAndDropFileUploading//?" class="box__restart" role="button">Try again!</a></div>
+                                                    </div>
+                                                    <output class="mt-2" id="list"></output>
+                                                </div>
+                                            </div>
+                                            @*<form action="/home/Prescriptionpage" method="post" enctype="multipart/form-data" class="col-xs-6">
+                                                    <div id="form" class="cart-note pt20 pb30 mb10">
+                                                        <label for="CartSpecialInstructions" class="cart-note__label small--text-center col-xs-12 text-capitalize">Upload Prescription</label>
+                                                        <div class="col-md-10">
+                                                            <input type="file" name="files" multiple id="files" class="form-control filestyle" data-icon="false" />
+                                                        </div>
+                                                        <div id="strrbind"></div>
+                                                    </div>
+                                                    <input type="submit" value="submit" class="btn" />
+                                                </form>*@
+                                            <!-- upload ends -->
+                                        </div>
+                                        @*<div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                                                <div class="col-lg-12">
+                                                    <!--my prescriptions (will show your prescriptions on clicking)-->
+                                                    <button id="presimgsbutton" type="button" class="btn-presc btn-block" style="padding:50px;">My prescriptions</button><br />
+                                                    @foreach (var item in ViewBag.imagesobj)
+                                                    {
+                                                        <img id="Presimages" src="" style="display:none" />
+                                                    }
+                                                    <!--my prescriptions (will show your prescriptions on clicking) ends here-->
+                                                </div>
+                                            </div>*@
+                                        <div class="col-lg-12 text-right">
+                                            <p>&nbsp;</p>
+                                            @if (Model.EmailId != "")
+                                            {
+                                                <!--continue to part 2 button-->
+                                                <a href="javascript:;" type="button" class="btn" data-toggle="modal" onclick="continuepart2()">Continue <i class="fa fa-angle-double-right"></i></a>
+                                                <!--continue to part 2 button-->
+                                            }
+                                            else
+                                            {
+                                                <!--continue to part 2 button-->
+                                                <a href="javascript:;" type="button" class="btn" data-toggle="modal" data-target="#popup-login">Continue <i class="fa fa-angle-double-right"></i></a>
+                                                <!--continue to part 2 button-->
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <!-- tabs ends -->
+                                </div>
+
+                                <!-- section 2 -->
+                                <div id="part2" class="col-lg-12">
+                                    <nav>
+                                        <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                                            <a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-home" aria-selected="true">1. Upload Prescriptions</a>
+                                            <a class="nav-item nav-link active" id="nav-profile-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-profile" aria-selected="false" disabled>2. Specify Medicines</a>
+                                            <a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-profile" aria-selected="false" disabled>3. Delivery Address</a>
+                                        </div>
+                                    </nav>
+                                    <div class="tab-content py-3 px-3 px-sm-0 clearfix" id="nav-tabContent">
+                                        <div class="tab-pane fade  active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" style="opacity:1;">
+                                            <!--upload-->
+                                            <div class="tab-pane col-lg-12" id="tab_default_1" style="visibility:visible">
+                                                <div class="col-lg-12">
+                                                    @*<input id="asperprescriptionid" type="radio" onchange="radiobut(this.id)" name="choices" value="asperprescription"> Order all medicines as per prescription<br>*@
+                                                    <label class="radio-inline">
+                                                        <input type="radio" name="choices" id="asperprescriptionid" onchange="radiobut(this.id)" choices>Order all medicines as per prescription
+                                                    </label><br />
+                                                    <div class="col-lg-12">
+                                                        <input type="text" id="durationofdosage" placeholder="Duration of dosage" hidden style="height: 30px;padding: 5px 10px;font-size: 12px;line-height: 1.5;border-radius: 3px;color: #555;background-color: #fff;background-image: none;border: 1px solid #e5e5e5;    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s; width: 40%;margin-bottom:20px;" />
+                                                        <span id="durationofdosagespan" hidden>&nbsp;&nbsp;days</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    @*<input id="ownchoiceid" type="radio" onchange="radiobut(this.id)" name="choices" value="ownchoice"> Let me specify medicines<br><br />*@
+                                                    <label class="radio-inline">
+                                                        <input type="radio" name="choices" id="ownchoiceid" onchange="radiobut(this.id)" value="ownchoice"> Let me specify medicines
+                                                    </label><br />
+                                                    <div class="col-lg-12">
+                                                        <input type="button" id="btn" value="Add Medicine" hidden style="-webkit-appearance: button;cursor: pointer;padding: 5px 10px;font-size: 12px;line-height: 1.5;border-radius: 3px;margin-bottom: 10px;margin-top:15px;font-weight: normal;text-align: center;white-space: nowrap;vertical-align: middle;-ms-touch-action: manipulation;touch-action: manipulation;    user-select: none;background-image: none;border: 1px solid transparent;border-radius: 0;background: #444;color: #fff;" />
+                                                        <div id="wrap" hidden></div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    @*<input id="callmeid" onchange="radiobut(this.id)" type="radio" name="choices" value="callme" onclick="addnewboxes()"> Call me for details<br /><br />*@
+                                                    <label class="radio-inline">
+                                                        <input id="callmeid" type="radio" name="choices" onchange="radiobut(this.id)" value="callme" onclick="addnewboxes()">Call me for details
+                                                    </label>
+                                                </div>
+                                                <!--attached pics-->
+                                                @*@foreach (var item in ViewBag.imagesobj)
+                                                    {
+                                                        <img id="Presimages" src="" style="display:none" />
+                                                    }*@
+                                                <div class="col-lg-12"><p>&nbsp;</p></div>
+                                                <div class="col-lg-6 text-left">
+                                                    <button type="button" onclick="back1()" id="placeorderbutton" class="btn"><i class="fa fa-angle-double-left"></i> back</button>
+                                                </div>
+                                                <div class="col-lg-6 text-right">
+                                                    <!--continue to part 3 button-->
+                                                    <button type="button" onclick="continuepart3()" id="part1continuebutton" class="btn">Continue <i class="fa fa-angle-double-right"></i></button>
+                                                    <!--continue to part 3 button-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- section 3 -->
+                                <div id="part3" class="col-lg-12">
+                                    <nav>
+                                        <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                                            <a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-home" aria-selected="true">1. Upload Prescriptions</a>
+                                            <a class="nav-item nav-link active" id="nav-profile-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-profile" aria-selected="false" disabled>2. Specify Medicines</a>
+                                            <a class="nav-item nav-link active" id="nav-profile-tab" data-toggle="tab" href="javascript:;" role="tab" aria-controls="nav-profile" aria-selected="false" disabled>3. Delivery Address</a>
+                                        </div>
+                                    </nav>
+                                    <div class="tab-content py-3 px-3 px-sm-0 clearfix" id="nav-tabContent">
+                                        <div class="tab-pane fade  active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" style="opacity:1;">
+                                            <!--upload-->
+                                            <div class="tab-pane" id="tab_default_1" style="visibility:visible">
+                                                @if (ViewBag.address != null)
+                                                {
+                                                    var item = ViewBag.address;
+                                                    <div class="form">
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Address">
+                                                            <label class="field__label">Street Address 1</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input value="@item.StreetAddress1" id="streetaddress1txt" class="field__input" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Address">
+                                                            <label class="field__label">Street Address 2</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input value="@item.StreetAddress2" id="streetaddress2txt" class="field__input" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Landmark">
+                                                            <label class="field__label">Landmark</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input value="@item.LandMark" id="landmarktxt" class="field__input" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="City">
+                                                            <label class="field__label">City</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input value="@item.City" id="citytxt" class="field__input" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="State">
+                                                            <label class="field__label">State</label>
+                                                            <div class="field__input-wrapper">
+                                                                <select size="1" class="field__input field__input--select" name="StateId" id="StateId" style="width:100%;line-height:18px;">
+
+                                                                    @foreach (Utility.State sta in ViewBag.States)
+                                                                    {
+                                                                        if (sta.StateId == item.StateId)
+                                                                        {
+                                                                            <option data-code="KH" value="@sta.StateId" selected>@sta.StateName</option>
+                                                                        }
+                                                                        <option data-code="KH" value="@sta.StateId">@sta.StateName</option>
+                                                                    }
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Pincode">
+                                                            <label class="field__label">Pincode</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input value="@item.PinCode" id="pincodetxt" class="field__input" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="form form-horizontal">
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Address">
+                                                            <label class="field__label">Street Address 1</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input class="field__input" id="streetaddress1txt" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Address">
+                                                            <label class="field__label">Street Address 2</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input class="field__input" id="streetaddress2txt" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="Landmark">
+                                                            <label class="field__label">Landmark</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input class="field__input" id="landmarktxt" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="first_name">
+                                                            <label class="field__label">City</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input class="field__input" size="100" id="citytxt" type="text" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="State">
+                                                            <label class="field__label">State</label>
+                                                            <div class="field__input-wrapper">
+                                                                <select size="1" class="field__input field__input--select" name="StateId" id="StateId" style="width:100%;line-height:18px;">
+                                                                    @foreach (Utility.State sta in ViewBag.States)
+                                                                    {
+                                                                        <option data-code="KH" value="@sta.StateId">@sta.StateName</option>
+                                                                    }
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group field--half field field--optional col-md-6 col-xs-12" data-address-field="first_name">
+                                                            <label class="field__label">Pincode</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input class="field__input" id="pincodetxt" size="100" type="text" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                @*<table>
+                                                        <tr>
+                                                            <td>street address1</td>
+                                                            @*<td>@ViewBag.address.useraddress.streetaddress1</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>street address2</td>
+                                                            @*<td>@ViewBag.address.useraddress.streetaddress2</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>landmark</td>
+                                                            @*<td>@ViewBag.address.useraddress.landmark</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>city</td>
+                                                            @*<td>@ViewBag.address.useraddress.city</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>state name</td>
+                                                            @*<td>@ViewBag.address.useraddress.statename</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>pincode</td>
+                                                            @*<td>@ViewBag.address.useraddress.pincode</td>
+                                                        </tr>
+                                                    </table>*@
+                                                <!--address-->
+                                                <!--address ends-->
+                                                @*@foreach (var item in ViewBag.imagesobj)
+                                                    {
+                                                        <img id="presimages" src="" style="display:none" />
+                                                    }*@
+                                                <div class="col-lg-12"><p>&nbsp;</p></div>
+                                                <div class="col-lg-6 text-left">
+                                                    <button type="button" onclick="back2()" id="placeorderbutton" class="btn"><i class="fa fa-angle-double-left"></i> back</button>
+                                                </div>
+                                                <div class="col-lg-6 text-right">
+                                                    <button type="button" onclick="placeorder()" id="placeorderbutton" class="btn">Continue <i class="fa fa-angle-double-right"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- prescription upload content ends -->
+            <script>
+                var i = 1;
+                var r = 1;
+                $("#btn").click(function () {
+                    if (i < 100) {
+                        var $d = $("<div />", { id: "d" + i, class: 'row', style: "margin-bottom:15px;" });
+                        for (n = 1; n < 3; n++) {
+                            var placeholderrr = "Drug"
+                            if (n == 2) {
+                                placeholderrr = "Duration";
+                            }
+                            var $i = $("<input />", { type: "text", class: "col-lg-4", id: "i" + n, placeholder: placeholderrr, style: "height: 30px;padding: 5px 10px;font-size: 12px;line-height: 1.5;border-radius: 3px;color: #555;background-color: #fff;background-image: none;border: 1px solid #e5e5e5;    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s; margin-bottom:0px;margin-right:15px;" });
+                            $d.append($i);
+                        }
+                        var $r = $("<input/>", { type: "button", class: "btn-danger input-sm", id: "r" + i, val: "Remove", onclick: "removethisdiv(d" + i + ")" });
+                        $d.append($r);
+                        $('#wrap').append($d);
+                        i++;
+                    }
+                });
+            </script>
+            <script>
+                $("#part2").hide();
+                $("#part3").hide();
+                function radiobut(id) {
+                    $("#durationofdosage").hide();
+                    $("#durationofdosagespan").hide();
+                    $("#btn").hide();
+                    $("#wrap").hide();
+                    if (id == "asperprescriptionid") {
+                        $("wrap").empty();
+                        $("#durationofdosage").show();
+                        $("#durationofdosagespan").show();
+                    }
+                    if (id == "ownchoiceid") {
+                        $("#durationofdosage").val("");
+                        $("#btn").click();
+                        $("#btn").show();
+                        $("#wrap").show();
+                    }
+                    if (id == "callmeid") {
+                        $("wrap").empty();
+                        $("#durationofdosage").val("");
+                    }
+                }
+                function continuepart2() {
+                    if ($('#list').children().length > 0) {
+                        fetchallpics();
+                        $("#part1").hide();
+                        $("#part3").hide();
+                        $("#part2").show();
+                    }
+                    else {
+                        alert('Please upload prescription to continue');
+                    }
+
+                }
+                function continuepart3() {
+                    var continueornot = true;
+                    if (document.getElementById("asperprescriptionid").checked == true && $("#durationofdosage").val() == '') {
+                        continueornot = false;
+                    }
+                    if (document.getElementById("ownchoiceid").checked == true) {
+                        if (($("#i1").val() == '' || $("#i1").val() == '')) {
+                            //alert('here');
+                            continueornot = false;
+                        }
+                    }
+                    if (continueornot == true) {
+                        $("#part1").hide();
+                        $("#part2").hide();
+                        $("#part3").show();
+                    }
+                    else {
+                        alert('please enter the required fields');
+                    }
+                }
+                function back1() {
+                    $("#part2").hide();
+                    $("#part3").hide();
+                    $("#part1").show();
+                }
+                function back2() {
+                    $("#part1").hide();
+                    $("#part3").hide();
+                    $("#part2").show();
+                }
+                function hideandshowimgs() {
+                    $("#presimgsbutton").hide();
+                    $("#Presimages").show();
+                }
+                function fetchallpics() {
+                    //var imagesurl = $(".thumb")
+                    ajaxforimagesinprescription();
+                    //$(".thumb").each(function (index)
+                    //{
+                    //    alert(index + ": " + $(this).attr("src"));
+                    //});
+                }
+                function removethisdiv(div) {
+                    div.remove();
+                }
+
+            </script>
+            <script>
+                //function placeorder() {
+                //    var xhttp = new XMLHttpRequest();
+                //    xhttp.onreadystatechange = function () {
+                //        if (this.readyState == 4 && this.status == 200) {
+                //            document.getElementById("demo").innerHTML = this.responseText;
+                //        }
+                //    };
+                //    xhttp.open("GET", "demo_get.asp?t=" + Math.random(), true);
+                //    xhttp.send();
+                //}
+
+            </script>
+            <script>
+                function placeorder() {
+                    var x = "";
+                    if ($('#streetaddress1txt').val() == '' || $('#streetaddress2txt').val() == '' || $('#landmarktxt').val() == '' || $('#citytxt').val() == '' || $('#StateId').val() == '' || $('#pincodetxt').val() == '') {
+                        alert('Please fill address fields');
+                    }
+                    else {
+                        var medicines = [];
+                        for (var x = 0; x < 101; x++) {
+                            medicines[x] = "";
+                        }
+                        var duration = "";
+                        var phonecall = "false";
+
+                        st1 = $('#streetaddress1txt').val();
+                        st2 = $('#streetaddress2txt').val();
+                        ld = $('#landmarktxt').val();
+                        cty = $('#citytxt').val();
+                        stdid = $('#StateId').val();
+                        pinc = $('#pincodetxt').val();
+                        if (document.getElementById("asperprescriptionid").checked == true) {
+                            duration = $("#durationofdosage").val();
+                            //alert(duration);
+                        }
+                        if (document.getElementById("ownchoiceid").checked == true) {
+                            for (var i = 0; i < 101; i++) {
+                                //medicines[i] = "";
+                                if ($("#d" + i).length > 0) {
+                                    $("#d" + i + " :text").each(function () {
+                                        medicines[i] += $(this).val() + "/";
+                                    });
+                                }
+                            }
+                        }
+                        if (document.getElementById("callmeid").checked == true) {
+                            phonecall = "true";
+                        }
+                        //alert(duration);
+                        $.ajax({
+                            url: '../../Home/precriptionpurchase?url=' + x + '&st1=' + st1 + '&st2=' + st2 + '&ld=' + ld + '&cty=' + cty + '&stdid=' + stdid + '&pinc=' + pinc + '&med=' + medicines + '&dur=' + duration + '&phonecall=' + phonecall,
+                            type: 'GET',
+                            dataType: 'json',
+                            success: function (data) {
+                                if (data = 'success') {
+                                    //alert('order successfully placed');
+                                    window.location.href = "../../Home/index"
+                                }
+                            }
+                        });
+                    }
+                }
+            </script>
+
+
+            <!-- image priview script -->
+            <script type="text/javascript">
+                var count = 0;
+
+                function handleFileSelect(evt) {
+                    var $fileUpload = $("input#file[type='file']");
+                    count = count + parseInt($fileUpload.get(0).files.length);
+
+                    if (parseInt($fileUpload.get(0).files.length) > 6 || count > 5) {
+                        alert("You can only upload a maximum of 5 files");
+                        count = count - parseInt($fileUpload.get(0).files.length);
+                        evt.preventDefault();
+                        evt.stopPropagation();
+                        return false;
+                    }
+                    var files = evt.target.files;
+                    for (var i = 0, f; f = files[i]; i++) {
+                        if (!f.type.match('image.*')) {
+                            continue;
+                        }
+                        var reader = new FileReader();
+
+                        reader.onload = (function (theFile) {
+                            return function (e) {
+                                var span = document.createElement('span');
+                                span.innerHTML = ['<img class="thumb" src="', e.target.result, '" title="', escape(theFile.name), '"/><span class="remove_img_preview remove"></span>'].join('');
+                                document.getElementById('list').insertBefore(span, null);
+                            };
+                        })(f);
+
+                        reader.readAsDataURL(f);
+                    }
+                }
+
+                $('#file').change(function (evt) {
+                    handleFileSelect(evt);
+                });
+
+                $('#list').on('click', '.remove_img_preview', function () {
+                    $(this).parent('span').remove();
+                    count--;
+                    //this is not working...
+                    var i = array.indexOf($(this));
+                    if (i != -1) {
+                        array.splice(i, 1);
+                    }
+                    // tried this too:
+                    //$(this).parent('span').splice( 1, 1 );
+                });
+
+            </script>
+            <!-- image priview script -->
+            <!-- select image when select -->
+            <script type="text/javascript">
+                //$(".exampleone img").imgCheckbox();
+                $(".exampleone").submit(function () {
+                    $("body").css({ "opacity": 0 }).animate({ "opacity": 1 }, "fast");
+                    $(".formoutput").text($(this).serialize());
+                    return false;
+                })
+            </script>
+            <script>
+
+                'use strict';
+
+                ; (function (document, window, index) {
+                    // feature detection for drag&drop upload
+                    var isAdvancedUpload = function () {
+                        var div = document.createElement('div');
+                        return (('draggable' in div) || ('ondragstart' in div && 'ondrop' in div)) && 'FormData' in window && 'FileReader' in window;
+                    }();
+
+
+                    // applying the effect for every form
+                    var forms = document.querySelectorAll('.box');
+                    Array.prototype.forEach.call(forms, function (form) {
+                        var input = form.querySelector('input[type="file"]'),
+                            label = form.querySelector('label'),
+                            errorMsg = form.querySelector('.box__error span'),
+                            restart = form.querySelectorAll('.box__restart'),
+                            droppedFiles = false,
+                            showFiles = function (files) {
+                                label.textContent = files.length > 1 ? (input.getAttribute('data-multiple-caption') || '').replace('{count}', files.length) : files[0].name;
+                            },
+                            triggerFormSubmit = function () {
+                                var event = document.createEvent('HTMLEvents');
+                                event.initEvent('submit', true, false);
+                                form.dispatchEvent(event);
+                            };
+
+                        // letting the server side to know we are going to make an Ajax request
+                        var ajaxFlag = document.createElement('input');
+                        ajaxFlag.setAttribute('type', 'hidden');
+                        ajaxFlag.setAttribute('name', 'ajax');
+                        ajaxFlag.setAttribute('value', 1);
+                        form.appendChild(ajaxFlag);
+
+                        // automatically submit the form on file select
+                        input.addEventListener('change', function (e) {
+                            showFiles(e.target.files);
+
+                            triggerFormSubmit();
+
+                        });
+
+                        // drag&drop files if the feature is available
+                        if (isAdvancedUpload) {
+                            form.classList.add('has-advanced-upload'); // letting the CSS part to know drag&drop is supported by the browser
+
+                            ['drag', 'dragstart', 'dragend', 'dragover', 'dragenter', 'dragleave', 'drop'].forEach(function (event) {
+                                form.addEventListener(event, function (e) {
+                                    // preventing the unwanted behaviours
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                });
+                            });
+                            ['dragover', 'dragenter'].forEach(function (event) {
+                                form.addEventListener(event, function () {
+                                    form.classList.add('is-dragover');
+                                });
+                            });
+                            ['dragleave', 'dragend', 'drop'].forEach(function (event) {
+                                form.addEventListener(event, function () {
+                                    form.classList.remove('is-dragover');
+                                });
+                            });
+                            form.addEventListener('drop', function (e) {
+                                droppedFiles = e.dataTransfer.files; // the files that were dropped
+                                showFiles(droppedFiles);
+
+
+                                triggerFormSubmit();
+
+                            });
+                        }
+
+
+                        // if the form was submitted
+                        form.addEventListener('submit', function (e) {
+                            // preventing the duplicate submissions if the current one is in progress
+                            if (form.classList.contains('is-uploading')) return false;
+
+                            form.classList.add('is-uploading');
+                            form.classList.remove('is-error');
+
+                            if (isAdvancedUpload) // ajax file upload for modern browsers
+                            {
+                                e.preventDefault();
+
+                                // gathering the form data
+                                var ajaxData = new FormData(form);
+                                if (droppedFiles) {
+                                    Array.prototype.forEach.call(droppedFiles, function (file) {
+                                        ajaxData.append(input.getAttribute('name'), file);
+                                    });
+                                }
+
+                                // ajax request
+                                var ajax = new XMLHttpRequest();
+                                ajax.open(form.getAttribute('method'), form.getAttribute('action'), true);
+
+                                ajax.onload = function () {
+                                    form.classList.remove('is-uploading');
+                                    if (ajax.status >= 200 && ajax.status < 400) {
+                                        var data = JSON.parse(ajax.responseText);
+                                        form.classList.add(data.success == true ? 'is-success' : 'is-error');
+                                        if (!data.success) errorMsg.textContent = data.error;
+                                    }
+                                    else alert('Error. Please, contact the webmaster!');
+                                };
+
+                                ajax.onerror = function () {
+                                    form.classList.remove('is-uploading');
+                                    alert('Error. Please, try again!');
+                                };
+
+                                ajax.send(ajaxData);
+                            }
+                            else // fallback Ajax solution upload for older browsers
+                            {
+                                var iframeName = 'uploadiframe' + new Date().getTime(),
+                                    iframe = document.createElement('iframe');
+
+                                $iframe = $('<iframe name="' + iframeName + '" style="display: none;"></iframe>');
+
+                                iframe.setAttribute('name', iframeName);
+                                iframe.style.display = 'none';
+
+                                document.body.appendChild(iframe);
+                                form.setAttribute('target', iframeName);
+
+                                iframe.addEventListener('load', function () {
+                                    var data = JSON.parse(iframe.contentDocument.body.innerHTML);
+                                    form.classList.remove('is-uploading')
+                                    form.classList.add(data.success == true ? 'is-success' : 'is-error')
+                                    form.removeAttribute('target');
+                                    if (!data.success) errorMsg.textContent = data.error;
+                                    iframe.parentNode.removeChild(iframe);
+                                });
+                            }
+                        });
+
+
+                        // restart the form if has a state of error/success
+                        Array.prototype.forEach.call(restart, function (entry) {
+                            entry.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                form.classList.remove('is-error', 'is-success');
+                                input.click();
+                            });
+                        });
+
+                        // Firefox focus bug fix for file input
+                        input.addEventListener('focus', function () { input.classList.add('has-focus'); });
+                        input.addEventListener('blur', function () { input.classList.remove('has-focus'); });
+
+                    });
+                }(document, window, 0));
+
+            </script>
+            <style>
+                        input[type=file] {
+                            visibility: visible;
+                        }
+
+                        .thumb {
+                            width: 120px;
+                            border: 1px solid #f1f1f1;
+                            padding: 1px;
+                            cursor: pointer;
+                            visibility: visible;
+                        }
+
+                        .default .thumb {
+                            width: 170px;
+                        }
+
+                        .remove_img_preview {
+                            position: relative;
+                            top: -35px;
+                            right: 10px;
+                            background: black;
+                            color: white;
+                            border-radius: 50px;
+                            font-size: 0.9em;
+                            padding: 0px 5px 1px;
+                            text-align: center;
+                            cursor: pointer;
+                        }
+
+                            .remove_img_preview:before {
+                                content: "×";
+                            }
+                        /**** image upload button styles for multiple *****/
+                        .box.has-advanced-upload {
+                            outline: 2px dashed #92b0b3;
+                            outline-offset: -10px;
+                            -webkit-transition: outline-offset .15s ease-in-out, background-color .15s linear;
+                            transition: outline-offset .15s ease-in-out, background-color .15s linear;
+                            padding-bottom: 30px;
+                            padding: 0;
+                        }
+
+                            .box.has-advanced-upload .box__input {
+                                text-align: center;
+                            }
+
+                                .box.has-advanced-upload .box__input label {
+                                    display: block;
+                                    padding-bottom: 15px
+                                }
+
+                                    .box.has-advanced-upload .box__input label img, .box.has-advanced-upload .box__input label input[type='file'] {
+                                        display: block;
+                                        visibility: visible;
+                                    }
+
+                                    .box.has-advanced-upload .box__input label .choose {
+                                        display: block;
+                                        text-align: center;
+                                    }
+
+
+                        .box.is-dragover {
+                            outline-offset: -20px;
+                            outline-color: #c8dadf;
+                            background-color: #fff;
+                        }
+
+                        .box__dragndrop,
+                        .box__icon {
+                            display: none;
+                        }
+
+                        .box.has-advanced-upload .box__dragndrop {
+                            display: inline;
+                        }
+
+                        .box.has-advanced-upload .box__icon {
+                            /*width: 100%;
+                        height: 80px;*/
+                            width: 80px;
+                            padding-top: 20px;
+                            margin: 0 auto;
+                            fill: #92b0b3;
+                            display: block;
+                            margin-bottom: 0px;
+                        }
+
+                        .box.is-uploading .box__input,
+                        .box.is-success .box__input,
+                        .box.is-error .box__input {
+                            visibility: visible;
+                        }
+
+                        .box__uploading,
+                        .box__success,
+                        .box__error {
+                            display: none;
+                        }
+
+                        .box.is-uploading .box__uploading,
+                        .box.is-success .box__success,
+                        .box.is-error .box__error {
+                            display: block;
+                            position: absolute;
+                            top: 25%;
+                            right: 0;
+                            left: 0;
+                            text-align: center;
+                            -webkit-transform: translateY( -50% );
+                            transform: translateY( -50% );
+                        }
+
+                        .box__uploading {
+                            font-style: italic;
+                        }
+
+                        .box__success {
+                            -webkit-animation: appear-from-inside .25s ease-in-out;
+                            animation: appear-from-inside .25s ease-in-out;
+                        }
+
+
+                        .box__restart {
+                            font-weight: 700;
+                        }
+
+                            .box__restart:focus,
+                            .box__restart:hover {
+                                color: #39bfd3;
+                            }
+
+                        .js .box__file {
+                            width: 0.1px;
+                            height: 0.1px;
+                            opacity: 0;
+                            /*overflow: hidden;
+                        position: absolute;*/
+                            z-index: -1;
+                            display: block;
+                        }
+
+                            .js .box__file + label {
+                                max-width: 100%;
+                                text-align: center;
+                                text-overflow: ellipsis;
+                                white-space: nowrap;
+                                cursor: pointer;
+                                display: block;
+                                margin: 0 auto;
+                                overflow: hidden;
+                            }
+
+                                .js .box__file + label:hover strong,
+                                .box__file:focus + label strong,
+                                .box__file.has-focus + label strong {
+                                    color: #39bfd3;
+                                }
+
+                            .js .box__file:focus + label,
+                            .js .box__file.has-focus + label {
+                                outline: 1px dotted #000;
+                                outline: -webkit-focus-ring-color auto 5px;
+                            }
+
+                            .js .box__file + label * {
+                                /* pointer-events: none; */ /* in case of FastClick lib use */
+                            }
+
+                        .no-js .box__file + label {
+                            /*display: none;*/
+                            display: block;
+                        }
+
+                        .no-js .box__button {
+                            display: block;
+                        }
+
+                        .box__button {
+                            font-weight: 700;
+                            color: #e5edf1;
+                            background-color: #39bfd3;
+                            display: none;
+                            padding: 8px 16px;
+                            margin: 40px auto 0;
+                        }
+
+                            .box__button:hover,
+                            .box__button:focus {
+                                background-color: #0f3c4b;
+                            }
+
+                        .no-js .js {
+                            display: block
+                        }
+
+
+                        nav > .nav.nav-tabs {
+                            border: none;
+                            color: #fff;
+                            background: #efefef;
+                            border-radius: 0;
+                            text-align: center;
+                            padding: 4px;
+                        }
+
+
+                        nav > div a.nav-item.nav-link.active {
+                            border: none;
+                            padding: 5px 25px;
+                            color: #fff;
+                            background: #f7515b;
+                            border-radius: 0;
+                        }
+
+                        nav > div a.nav-item.nav-link {
+                            border: none;
+                            padding: 5px 25px;
+                            color: #000;
+                            background: #efefef;
+                            border-radius: 0;
+                        }
+                        /*nav > div a.nav-item.nav-link.active:after {
+                    content: "";
+                    position: relative;
+                    bottom: -60px;
+                    left: -10%;
+                    border: 15px solid transparent;
+                    border-top-color: #e74c3c;
+                }*/
+                        .tab-content {
+                            background: #fdfdfd;
+                            line-height: 25px;
+                            border: 1px solid #ddd;
+                            /*border-top: 5px solid #e74c3c;*/
+                            /*border-bottom: 5px solid #e74c3c;*/
+                            padding: 30px 25px;
+                            margin-bottom: 20px;
+                        }
+
+                        nav > div a.nav-item.nav-link:hover,
+                        nav > div a.nav-item.nav-link:focus {
+                            border: none;
+                            /*background: #e74c3c;*/
+                            color: #000;
+                            border-radius: 0;
+                            transition: background 0.20s linear;
+                        }
+            </style>
+            <script>
+                function ajaxforimagesinprescription() {
+
+
+                    var alltitles = "";
+                    $(".thumb").each(function (index) {
+                        alltitles = alltitles + "/" + index + ": " + $(this).attr("title");
+                    });
+
+                    // Checking whether FormData is available in browser
+                    if (window.FormData !== undefined) {
+
+                        var fileUpload = $("#file").get(0);
+                        var files = fileUpload.files;
+
+                        // Create FormData object
+                        var fileData = new FormData();
+
+                        // Looping over all files and add it to FormData object
+                        for (var i = 0; i < files.length; i++) {
+                            fileData.append(files[i].name, files[i]);
+                        }
+                        //alert(alltitles);
+                        // Adding one more key to FormData object
+                        //fileData.append('username', 'Manas');
+                        //var coupon = $('#txtCouponCode').val();
+                        $.ajax({
+                            url: '../../Home/ajaxforimagesinprescription?alltitles=' + alltitles,
+                            type: "POST",
+                            contentType: false, // Not to set any content header
+                            processData: false, // Not to process data
+                            data: fileData,
+                            success: function (result) {
+
+                                $('#strrbind').html('');
+                                $('#strrbind').append(result);
+                            },
+                            error: function (err) {
+                                alert(err.statusText);
+                            }
+                        });
+                    }
+                    else {
+                        alert("FormData is not supported.");
+                    }
+                };
+
+
+
+                $('#list').on('click', '.remove_img_preview', function () {
+                    $(this).parent('span').remove();
+
+                    //this is not working...
+                    var i = array.indexOf($(this));
+                    if (i != -1) {
+                        array.splice(i, 1);
+                    }
+                    // tried this too:
+                    //$(this).parent('span').splice( 1, 1 );
+
+                    count--;
+                });
+
+                //popup
+                $('#popup-login').click(function () {
+
+                    //alert("hi");
+                    //$('#popup-login').show();
+                    //$('#so-login #popup-login').show().css({ 'opacity': '1', 'top': '0' });
+
+
+                })
+            </script>
+
+            <script>
+                //account creation and login pop up scripts
+                document.getElementById("create_account_button").addEventListener("click", create_account_function);//create account event handler
+                document.getElementById("login_button").addEventListener("click", login_ajax_function);//login account event handler
+
+                document.getElementById("login_button").onclick = function () { login_ajax_function() };
+                document.getElementById("create_account_button").onclick = function () { create_account_function() };
+
+                //login ajax call
+                function login_ajax_function() {
+                    var username = $("#username_txt").val().trim();
+                    var password = $("#password_txt").val().trim();
+
+                    if (username == "" || password == "") {
+                        alert("please fill the details");
+                    }
+                    else {
+                        $.ajax({
+                            url: '../../Home/login_ajax?username=' + username + "&password=" + password,
+                            type: "POST",
+                            success: function (result) {
+                                if (result == "login successful") {
+                                    location.reload(true);
+                                }
+                                else {
+                                    $('#loginerror').show();
+                                }
+                                //alert(result);
+                                //location.reload(true);
+                            },
+                        });
+                    }
+                };
+
+                //create an account ajax call
+                function create_account_function() {
+
+                    var FirstName = $("#FirstName").val().trim();
+                    var LastName = $("#LastName").val().trim();
+                    var MobileNumber = $("#MobileNumber").val().trim();
+                    var Email = $("#Email").val().trim();
+                    var CreatePassword = $("#CreatePassword").val().trim();
+
+                    if (FirstName == "" || LastName == "" || MobileNumber == "" || Email == "" || CreatePassword == "") {
+                        alert("please fill the details");
+                    }
+                    else {
+                        $.ajax({
+                            url: '../../Home/create_account_ajax?FirstName=' + FirstName + "&LastName=" + LastName + "&MobileNumber=" + MobileNumber + "&Email=" + Email + "&CreatePassword=" + CreatePassword,
+                            type: "POST",
+                            success: function (result) {
+                                alert(result);
+                                location.reload(true);
+                            },
+                        });
+                    }
+                };
+
+            </script>

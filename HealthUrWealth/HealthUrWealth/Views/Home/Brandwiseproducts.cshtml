@@ -1,0 +1,270 @@
+﻿@model IEnumerable<Utility.Product>
+
+@{
+    ViewBag.Title = "Brandwiseproducts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+
+<section id="breadcrumbs" class=" breadcrumbbg">
+
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>@Request.Url.AbsoluteUri.Split('=')[1]</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
+                        <li itemprop="itemlistelement" itemscope itemtype="http://schema.org/ListItem">
+                            <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="http://schema.org/ListItem">
+                            <span itemprop="item"><span itemprop="name">@Request.Url.AbsoluteUri.Split('=')[1]</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row">
+        <div class="sidebar-overlay"></div>
+        <div class="col-main col-lg-12 col-md-12">
+            <div id="shopify-section-collection-info" class="shopify-section">
+                <a href="javascript:void(0)" class="open-sidebar btn btn-secondary hidden-lg hidden-md hidden-sm hidden-xs"><i class="fa fa-filter"></i> Sidebar</a>
+
+
+                <div class="collection-main">
+
+                </div>
+            </div>
+            <div id="shopify-section-collection-template" class="shopify-section">
+                <style>
+                    .grid__item--collection-template .grid-view-item__image {
+                        max-height: 345px;
+                    }
+                </style>
+                <div data-section-id="collection-template" data-section-type="collection-template" class="products-collection">
+                    <div class="product-wrapper" id="Collection">
+                        <div class="products-listing products-grid grid row  grid--view-itemss">
+                            @foreach (var data in Model)
+                            {
+                                //try
+                                //{
+                                //    HttpWebRequest request = (HttpWebRequest)WebRequest.Create(data.ProductImgUrl.Replace("~", ImgUrl));
+                                //    request.Credentials = System.Net.CredentialCache.DefaultCredentials;
+                                //    HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+                                //}
+                                //catch (Exception ex)
+                                //{
+                                //    ImgUrl = ApiUrl;
+                                //}
+                                <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6  col-xs-6  mb-5 pb-4">
+                                    <div class="product-item" data-id="product-211334266908">
+                                        <div class="product-item-container grid-view-item   ">
+                                            <div class="left-block">
+                                                <div class="product-image-container product-image">
+                                                    <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@data.ProductName.Replace(" ","-")/@data.ProductId">
+                                                        <img class="img-responsive" src="@data.ProductImgUrl.Replace("~", ImgUrl)" alt="@data.ProductName" />
+                                                        <span class="second-img">
+                                                            <img class="img-responsive s-img" alt="CyberpowerPC Gamer" src="@data.ProductImgUrl.Replace("~", ImgUrl)">
+                                                        </span>
+                                                    </a>
+                                                    @if (data.Quantity == 0)
+                                                    {
+                                                        <div class="label-info">
+                                                            <span class="label-stock label label2  font-ct">Out Of Stock</span>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                @if (data.ProductDiscountPercentage != 0)
+                                                {
+                                                    <div class="box-label">
+                                                        <span class="label-product label-sale">
+                                                            <span class="hidden">Sale</span>
+                                                            @data.ProductDiscountPercentage %<br />
+                                                            Off
+                                                        </span>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="right-block">
+                                                <div class="caption">
+                                                    @if (data.ProductName.Length > 30)
+                                                    {
+                                                        <h4 class="title-product"><a class="product-name" title="@data.ProductName" href="@ApiUrl/product/@data.ProductName.Replace(" ","-")/@data.ProductId">@data.ProductName.Substring(0, 30)...</a></h4>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h4 class="title-product"><a class="product-name" title="@data.ProductName" href="@ApiUrl/product/@data.ProductName.Replace(" ","-")/@data.ProductId">@data.ProductName</a></h4>
+                                                    }
+                                                        <div class="price">
+                                                            <!-- snippet/product-price.liquid -->
+                                                            <span class="visually-hidden">Regular price</span>
+                                                            @if (data.ProductDiscountPercentage != 0)
+                                                            {
+                                                                <span class="price-old"> <span class='money'>@data.ProductOriginalCost</span> </span>
+                                                            }
+                                                            <span class="price-new"><span class='money'>&nbsp;Rs. @data.ProductCost</span></span>
+
+                                                        </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    Shopify.doNotTriggerClickOnThumb = false;
+
+    var selectCallbackQuickview = function (variant, selector) {
+        var productItem = jQuery('.quick-view .product-item');
+        addToCart = productItem.find('.add-to-cart-btn'),
+            productPrice = productItem.find('.price'),
+            comparePrice = productItem.find('.compare-price'),
+            totalPrice = productItem.find('.total-price span');
+
+        if (variant) {
+            if (variant.available) {
+                // We have a valid product variant, so enable the submit button
+                addToCart.removeClass('disabled').removeAttr('disabled').text('Add to cart');
+
+            } else {
+                // Variant is sold out, disable the submit button
+                addToCart.val(window.inventory_text.sold_out).addClass('disabled').attr('disabled', 'disabled');
+            }
+
+
+            productPrice.html(Shopify.formatMoney(variant.price, window.money_format));
+
+
+            var form = jQuery('#' + selector.domIdPrefix).closest('form');
+            for (var i = 0, length = variant.options.length; i < length; i++) {
+                var radioButton = form.find('.swatch[data-option-index="' + i + '"] :radio[value="' + variant.options[i] + '"]');
+                if (radioButton.size()) {
+                    radioButton.get(0).checked = true;
+                }
+            }
+
+
+            /*recaculate total price*/
+            //try pattern one before pattern 2
+            var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+            var unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+
+            if (!unitPriceTextMatch) {
+                regex = /([0-9]+[.|,][0-9]+)/g;
+                unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+            }
+
+            if (unitPriceTextMatch) {
+                var unitPriceText = unitPriceTextMatch[0];
+                var unitPrice = unitPriceText.replace(/[.|,]/g, '');
+                var quantity = parseInt(jQuery('.quick-view input[name=quantity]').val());
+                var totalPrice = unitPrice * quantity;
+
+                var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+                regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                if (!totalPriceText.match(regex)) {
+                    regex = /([0-9]+[.|,][0-9]+)/g;
+                }
+                totalPriceText = totalPriceText.match(regex)[0];
+
+                var regInput = new RegExp(unitPriceText, "g");
+                var totalPriceHtml = jQuery('.quick-view .price').html().replace(regInput, totalPriceText);
+                jQuery('.quick-view .total-price span.money').html(totalPriceHtml);
+            }
+            /*end of price calculation*/
+
+
+
+            Currency.convertAll(window.shop_currency, jQuery('select[name=currencies] option:selected').val(), 'span.money', 'money_format');
+
+
+            /*begin variant image*/
+            if (variant && variant.featured_image) {
+                var originalImage = jQuery(".quick-view .quickview-image img");
+                var newImage = variant.featured_image;
+                var element = originalImage[0];
+                Shopify.Image.switchImage(newImage, element, function (newImageSizedSrc, newImage, element) {
+                    newImageSizedSrc = newImageSizedSrc.replace(/\?(.*)/, "");
+                    jQuery('.quick-view .more-view-wrapper img').each(function () {
+                        var grandSize = jQuery(this).attr('src');
+                        grandSize = grandSize.replace('compact', 'grande');
+
+                        if (grandSize == newImageSizedSrc) {
+                            jQuery(this).parent().trigger('click');
+                            return false;
+                        }
+                    });
+                });
+            }
+            /*end of variant image*/
+
+        } else {
+            // The variant doesn't exist. Just a safegaurd for errors, but disable the submit button anyway
+            addToCart.text(window.inventory_text.unavailable).addClass('disabled').attr('disabled', 'disabled');
+        }
+    };
+</script>
+
+
+
+
+<script src="@ApiUrl/assets/js/owl.carousel.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    jQuery(document).ready(function ($) {
+        var currentAjaxRequest = null;
+        var searchForms = $('form[action="/search"]').css('position', 'relative').each(function () {
+            var input = $(this).find('input[name="q"]');
+            var offSet = input.position().top + input.innerHeight();
+            $('<ul class="box-results"></ul>').css({ 'position': 'absolute', 'left': '0px', 'top': offSet }).appendTo($(this)).hide();
+            input.attr('autocomplete', 'off').bind('keyup change', function () {
+                var term = $(this).val();
+                var form = $(this).closest('form');
+                var searchURL = '/search?type=product&q=' + term;
+                var resultsList = form.find('.box-results');
+                if (term.length >= 3 && term != $(this).attr('data-old-term')) {
+                    $(this).attr('data-old-term', term);
+                    if (currentAjaxRequest != null) currentAjaxRequest.abort();
+                    currentAjaxRequest = $.getJSON(searchURL + '&view=json', function (data) {
+                        resultsList.empty();
+                        if (data.results_count == 0) {
+                            resultsList.hide();
+                        } else {
+                            $.each(data.results, function (index, item) {
+                                var link = $('<a></a>').attr('href', item.url);
+                                link.append('<span class="thumbnail"><img src="' + item.thumbnail + '" /></span>');
+                                link.append('<span class="title_name">' + item.title + '</span>');
+                                link.wrap('<li></li>');
+                                resultsList.append(link.parent());
+                            });
+                            if (data.results_count > 5) {
+                                resultsList.append('<li class="a-center"><span class="btn btn-results"><a href="' + searchURL + '"> All Results (' + data.results_count + ')</a></span></li>');
+                            }
+                            resultsList.fadeIn(200);
+                        }
+                    });
+                }
+            });
+        });
+        $('body').bind('click', function () {
+            $('.box-results').hide();
+        });
+    })
+</script>

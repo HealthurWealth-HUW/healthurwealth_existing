@@ -1,0 +1,510 @@
+﻿@model List<Utility.Tbl_Diagnostictests>
+@{
+}
+
+
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Diagnostic Tests Packages</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="">
+                        <li itemprop="itemlistelement" itemscope itemtype="">
+                            <a href="../index.html" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                            <span itemprop="item"><span itemprop="name">Diagnostic Tests</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="shopify-section-template-about" class="shopify-section">
+    <div class="container page-about">
+
+        <!--<h2 class="page-title">About Us</h2>-->
+        <div class="row">
+            <img src="~/assets/images/book-test-banner2.png" alt="test banner" class="mb-5" />
+            <div class="welcome-about-us">
+                <div class="title-about-us">
+                    <h2 class="text-pink">Healthurwealth Diagnostic Tests</h2>
+                </div>
+                <div class="content-about-us">
+                    <div class="">
+                        With Healthurweath, you get a sample pick-up* by professional phlebotomists from your home or preferred location.
+                    </div>
+                </div>
+                <br />
+            </div>
+
+            <!-- checkup section  -->
+            <div class=" mb-5 pb-2">
+                <h3 class="font-weight-bold text-black font-25 mb-5 pb-2">
+                    Our Packages
+                    <span class="input pull-right col-lg-4 pr-0">
+                        <span class="h4 col-lg-2 pt-3">Search:</span>
+                        <div class="col-lg-10 pr-0">
+                            <input type="text" id="myInput" class="form-control" placeholder="Search by name" />
+                        </div>
+                    </span>
+                </h3>
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-lg-3 mb-5 pb-2 time-entry">
+                            <div class="box-test clearfix">
+                                <figure class="float-left">
+                                    <img src="~/assets/images/Health_Checkup.png" alt="Checkup image" class="img-responsive" width="60" />
+                                </figure>
+                                @*<div class="float-right">
+                                        <span class="label-stock label label2  font-ct">5% Discount</span>
+                                    </div>*@
+                                @if (item.DiagnosticTests.Split(':').FirstOrDefault().Length > 23)
+                                {
+                                    <h5 title="@item.DiagnosticTests.Split(':').FirstOrDefault()" class="font-weight-bold text-black pt-3 mb-2 font-14">@item.DiagnosticTests.Split(':').FirstOrDefault().Substring(0, 23)... <a href="javascript:;" onclick="Gettests(@item.DiagnosticId)" class="font-12 text-muted pl-3" data-toggle="modal" data-target="#tests">(View Details) <!--<small class="text-muted">(Includes 5 tests)</small>--></a></h5>
+                                }
+                                else
+                                {
+                                    <h5 class="font-weight-bold text-black pt-3 mb-2 font-14">@item.DiagnosticTests.Split(':').FirstOrDefault() <a href="javascript:;" onclick="Gettests(@item.DiagnosticId)" class="font-12 text-muted pl-3" data-toggle="modal" data-target="#tests">(View Details) <!--<small class="text-muted">(Includes 5 tests)</small>--></a></h5>
+
+                                }
+                                <p class="pt-4 pull-left"><span class="font-24 font-weight-bold text-black">&#8377;@item.Price</span> @*<small class="money font-13 text-muted"><strike>&#8377;2800</strike></small>*@</p>
+                                <div class="text-center pull-right pt-4">
+                                    @*<a href="../../Diagnostics?Code=@item.DiagnosticCode" class="btn btn-primary btn-sm btn-pink  pl-4 pr-4  text-capitalize text-center">&nbsp;&nbsp;Book now&nbsp;&nbsp;</a>*@
+                                    <a href="javascript:;" onclick="showpopup('@item.DiagnosticCode','@item.DiagnosticTests.Split(':').FirstOrDefault()','@item.Price')" class="btn btn-primary btn-sm btn-pink  pl-4 pr-4  text-capitalize text-center">&nbsp;&nbsp;Book now&nbsp;&nbsp;</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="tests" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+            </div>
+            <!-- checkup section ends  -->
+            <!-- terms -->
+
+            <h4 class="font-weight-bold text-black">Order Cancellation Policy</h4>
+            <p class="font-weight-bold">Cancellation Charges</p>
+            <ul>
+                <li class="pb-2"><i class="fa fa-angle-double-right text-pink font-weight-bold"></i> Any time after the transaction and before the phlebo's visit to the patient's home</li>
+                <li class="pb-2"><i class="fa fa-angle-double-right text-pink font-weight-bold"></i> 0 Cancellation Charges</li>
+                <li class="pb-2"><i class="fa fa-angle-double-right text-pink font-weight-bold"></i> Phlebo visits the patient premises but the booking is cancelled. Sample is not collected.</li>
+                <li class="pb-2"><i class="fa fa-angle-double-right text-pink font-weight-bold"></i> Rs. 300 After the sample is picked up</li>
+                <li class="pb-2"><i class="fa fa-angle-double-right text-pink font-weight-bold"></i> 100% (No Refund)</li>
+                <li class="pb-2">
+                    <i class="fa fa-angle-double-right text-pink font-weight-bold"></i>
+                    I. In case a request for refund reaches the company, amount paid will be credited into patient account/card for within a maximum of 10 (Business days) days from date of <br />
+                    &nbsp;&nbsp;&nbsp;II Cancellations received after the stated deadline will not be eligible for a refund.<br />
+                    &nbsp;&nbsp;&nbsp;III. Refund requests must include the name of the attendee and/or transaction number.
+                </li>
+            </ul>
+            <p>&nbsp;</p>
+            <h4 class="font-weight-bold text-black mb-2">Home collection charges</h4>
+            <p>Home collection charges may or may not be applicable as per the running offers and depending on the areas.</p>
+            <p>&nbsp;</p>
+            <!-- terms ends -->
+        </div>
+    </div>
+</div>
+
+<!-- submit details popup -->
+<div class="modal fade" id="diagnostic-form" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-22 pull-left">Place Order</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <hr class="mb-2 mt-2" />
+            <div class="pl-4 pt-3 pb-3 mb-5">
+                <div id="" class="corona-update row no-gutters">
+                    <div class="cu_info cu_confirmed pl-4 pr-5 mb-3">
+                        <div class="bg-light-blue border-dotted p-3 b-radius-5">
+                            <div class="row">
+                                <div class="col-lg-2">
+                                    <img src="~/assets/images/place-order.png" alt="order image" width="65" />
+                                </div>
+                                <div class="col-lg-10">
+                                    <p>Your selected package: <strong id="testtitle" class="text-primary"></strong></p>
+                                    <p>Cost: <span class="text-pink">&#8377;</span><span class="text-pink" id="price"></span></p>
+                                </div>
+                            </div>
+                            </div>
+                        <h5 class="pt-3 text-dark contact-soon-text pl-1">Please fill below details. Our team member will contact you soon.</h5>
+
+                        <form class="row diagnostic-f" id="form" action="../../DiagnosticTests" method="post">
+                            <div class="col-lg-6 mb-3">
+                                <label class="control-label mb-0 font-14">Name</label>
+                                <input type="text" required class="form-control" id="Name" name="Name" placeholder="Enter your Name" />
+                            </div>
+                            <div class="col-lg-6 mb-3">
+                                <label class="control-label mb-0 font-14">Mobile Number</label>
+                                <input type="text" required class="form-control" name="Mobile" id="Mobile" placeholder="Enter your Mobile Number" onkeypress='return event.charCode >= 48 && event.charCode <= 57' />
+                                <input type="hidden" required class="form-control input-lg" id="code" name="Code" placeholder="Mobile Number" />
+
+                            </div>
+                            <div class="col-lg-6 mb-3">
+                                <label class="control-label mb-0 font-14">Area/Locality</label>
+                                <input type="text" required class="form-control" name="area" id="area" placeholder="Enter your Area/Locality" />
+
+                            </div>
+                            <div class="col-lg-6 mb-3">
+                                <label class="control-label mb-0 font-14">Pincode</label>
+                                <input type="text" required onkeyup="checkpincode(this.value)" id="Pincode" class="form-control" name="Pincode" placeholder="Enter area Pincode" onkeypress='return event.charCode >= 48 && event.charCode <= 57' />
+                                <label id="errormessage" class="text-danger" hidden>Sorry! We are not giving service to above pincode</label>
+                            </div>
+                            <div class="col-lg-12 text-right">
+                                <input type="button" onclick="Postform()" value="Submit" id="s-button" class="btn btn-primary btn-sm btn-pink" />
+                            </div>
+                        </form>
+                        <div class="text-center mt-5 msg-wrap" style="display:none;">
+                            <h3 class="text-success font-weight-bold">Your Registration for the Covid19 Test Successful</h3>
+                            <p>Our representative will get in touch with you soon with further instructions.</p>
+                            <p><b>Stay Safe, Stay Healthy.</b></p>
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                </div>-->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- submit details poup ends -->
+
+<script>
+    function showpopup(code, title,price) {
+        $('#testtitle').html(title);
+        $('#diagnostic-form').modal('show');
+        $('#code').val(code);
+        $('#price').html(price);
+    }
+    function Postform() {
+        if ($('#Name').val() != '' && $('#Mobile').val() != '' && $('#Pincode').val() != '') {
+            //e.preventDefault();
+            //Show loading display here
+            var form = $("#form");
+            $.ajax({
+                url: '../Covid',
+                data: form.serialize(),
+                type: 'POST',
+                success: function (data) {
+                    //Show popup
+                    $('#diagnostic-form').modal('hide');
+                    alert('One of our agent will call you soon');
+                }
+            });
+        }
+        else {
+            alert('Please fill all the fields');
+        }
+    }
+    $(document).ready(function () {
+
+        $("#myInput").keyup(function () {
+            var search = $(this).val();
+            $(".time-entry").show();
+            if (search)
+                $(".time-entry").not(":contains(" + search + ")").hide();
+        });
+    });
+    function Gettests(id) {
+        $.ajax({
+            url: "../Home/Gettests?Id=" + id,
+            success: function (result) {
+                $("#tests").html(result);
+            }
+        });
+    }
+    //$(document).ready(function () {
+    //    $("#covid-19").modal('show');
+    //});
+</script>
+<script>
+    //function showsearchicon() {
+    //    $('#searchicontoshow').show();
+    //    $('#searchiconhide').hide();
+
+    //}
+    var pincodes = ["500001", "500002", "500003", "500004", "500005", "500006", "500007", "500008",
+        "500012", "500013", "500015", "500016", "500017", "500018", "500020", "500022",
+        "500023", "500024", "500025", "500026", "500027", "500028", "500029", "500030",
+        "500031", "500033", "500034", "500035", "500036", "500038", "500039", "500040",
+        "500041", "500044", "500045", "500048", "500051", "500052", "500053", "500057",
+        "500058", "500059", "500060", "500061", "500062", "500063", "500064", "500065",
+        "500066", "500067", "500068", "500069", "500070", "500071", "500073", "500074",
+        "500076", "500077", "500079", "500080", "500082", "500085", "500081", "500095",
+        "500005", "500008", "500018", "500019", "500030", "500032", "500033", "500046",
+        "500048", "500049", "500050", "500052", "500053", "500069", "500075", "500077",
+        "500081", "500084", "500085", "500089", "500091", "500104", "500107", "500323",
+        "501203", "501218", "501325", "501503", "501504", "502032", "509202", "509207",
+        "509216", "509217", "509228", "509320", "509321", "509328", "509357", "509358", "509408",
+        "500009", "500010", "500011", "500014", "500015", "500018", "500037", "500042",
+        "500043", "500054", "500055", "500065", "500067", "500072", "500078", "500085",
+        "500090", "500093", "500100", "500101", "501401", "500018", "500037", "500072",
+        "500011", "500096", "500009", "500018", "502032", "502300", "502319",
+        "500039", "500007", "500010", "500013", "500040", "500047", "500051", "500056",
+        "500062", "500076", "500078", "500083", "500087", "500088", "500092", "500094",
+        "500098", "501301", "500005", "500016", "500035", "500058", "500060", "500068", "500070", "500074",
+        "500079", "500097", "500102", "501218", "501359", "501501", "501505", "501506",
+        "501508", "501509", "501510", "501511", "501512", "509321", "509325", "509327",
+        "509358", "509360", "508101", "508105", "508111", "508112", "508113", "508115", "508116", "508117",
+        "508126", "508223", "508252", "508253", "508254", "508277", "508284", "508285",
+        "508286", "508279"]
+    function checkpincode(value) {
+        if (pincodes.includes(value)) {
+            $('#s-button').show();
+            $('#errormessage').hide();
+
+        }
+        else {
+
+            $('#s-button').hide();
+            $('#errormessage').show();
+        }
+    }
+    $(document).ready(function () {
+        $('.txtRelatedProducts').keyup(function (e) {
+            var code = e.keyCode || e.which;
+            var searchText = $('.txtRelatedProducts').val();
+            if (code == 13) {
+                window.location.href = 'https://www.healthurwealth.com/Home/Search?key=' + searchText;
+            }
+            else {
+                var previousLength = searchText.length;
+                if (searchText.length > 2) {
+                    if (searchText.length > previousLength) {
+
+                    }
+
+                    $.ajax({
+                        contentType: "application/json; charset=utf-8",
+                        url: 'https://www.healthurwealth.com/SearchAutoCompletList?searchText=' + searchText,
+                        type: 'get',
+                        dataType: 'json',
+                        async: true,
+                        success: function (data) {
+                            $('.autocomplete').show();
+                            $('.liAutocomplete').html(data.m_StringValue);
+                            $('#mblAutocomplete').html(data.m_StringValue);
+                            $('.search-drop').css({ 'z-index': '100', 'display':'block' });
+
+                        }
+                    });
+                }
+            }
+        });
+
+        $('#mblRelatedProducts').keyup(function (e) {
+            var code = e.keyCode || e.which;
+            var searchText = $('#mblRelatedProducts').val();
+            if (code == 13) {
+                window.location.href = 'https://www.healthurwealth.com/Home/Search?key=' + searchText;
+            }
+            else {
+                var previousLength = searchText.length;
+                if (searchText.length > 2) {
+                    if (searchText.length > previousLength) {
+
+                    }
+
+                    $.ajax({
+                        contentType: "application/json; charset=utf-8",
+                        url: '../../SearchAutoCompletList?searchText=' + searchText,
+                        type: 'get',
+                        dataType: 'json',
+                        async: true,
+                        success: function (data) {
+                            $('#mblAutocomplete').html(data.m_StringValue);
+
+                            $('#searchmblremove').css({ 'z-index': '1000', 'display': 'block' });
+                        }
+                    });
+                }
+            }
+        });
+    });
+    //function search() {
+    //    var searchText = $('.txtRelatedProducts').val();
+    //    if (searchText != "" && searchText != null && searchText != undefined) {
+    //        window.location.href = 'https://www.healthurwealth.com/Home/Search?key=' + searchText;
+    //    }
+    //}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-112607272-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-112607272-1');
+</script>
+
+<script>
+    //function isEmail(email) {
+    //    var regex = /^([a-zA-Z0-9_.+-])+\u0040(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+    //    alert(regex.test);
+    //    return regex.test(email);
+    //}
+</script>
+<script>
+    //$(document).ready(function () {
+    //    $('#txtPersonName').keyup(function () {
+    //        this.value = this.value.replace(/[^A-Za-z\.]/g, '');
+    //    });
+
+    //});
+</script>
+<script src="https://use.typekit.net/twi7eqn.js"></script>
+@*<script>try { Typekit.load({ async: false }); } catch (e) { }</script>*@
+<script>
+    //function loginbuttonfunction() {
+    //    //alert('hi');
+    //    var currentpageurl = window.location.href;
+    //    $.ajax({
+    //        url: 'https://www.healthurwealth.com/Home/storepreviousurl?url=' + currentpageurl,
+    //        type: 'get',
+    //        dataType: 'json',
+    //        contentType: "application/json; charset=utf-8",
+    //        success: function (data) {
+
+    //        }
+    //    });
+    //    window.location.href = "https://www.healthurwealth.com/Home/Logout";
+    //}
+    //login and register sections hide and show
+    $('#ca').click(function () {
+        $('#reg').show();
+        $('#log').hide();
+    })
+    $('#lo').click(function () {
+        $('#reg').hide();
+        $('#log').show();
+    })
+</script>
+<script>
+    //$(document).ready(function () {
+    //    $.ajax({
+    //        url: 'https://www.healthurwealth.com/Home/userwalletlayoutupdateajax',
+    //        type: 'get',
+    //        dataType: 'json',
+    //        contentType: "application/json; charset=utf-8",
+    //        success: function (data) {
+    //            $("#userwalletamountinlayout").html('&#8377;' + data);
+    //        }
+    //    });
+    //});
+
+    ////autocomplete hide script
+    //$(document).mouseup(function (e) {
+    //    var container = $(".autocomplete");
+    //    // if the target of the click isn't the container nor a descendant of the container
+    //    if (!container.is(e.target) && container.has(e.target).length === 0) {
+    //        container.hide();
+    //        $('.search-drop').css({ 'display': 'none' });
+    //        $('.search-mbl').css({ 'z-index': '0' });
+    //    }
+    //});
+</script>
+<!-- WhatsHelp.io widget -->
+<script type="text/javascript">
+
+</script>
+<!-- /WhatsHelp.io widget -->
+<style>
+    .carousel-images {
+        padding-top: 100px;
+    }
+
+    #covid-19 .modal-header {
+        padding: 15px;
+        border-bottom: 1px solid #e5e5e5;
+        position: absolute;
+        right: -6px;
+        z-index: 1000;
+        top: -9px;
+    }
+
+    #covid-19 .modal-body {
+        position: relative;
+        padding: 15px 0 35px;
+        background: #fff7b2;
+        min-height: auto;
+    }
+
+    #covid-19 .modal-dialog {
+        margin: 100px auto;
+    }
+
+    .box-test {
+        box-shadow: 0 2px 13px -4px rgba(0,0,0,0.3);
+        border: 1px solid #cecbcb;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+        .box-test .label.label-stock {
+            right: 15px;
+            left: auto;
+        }
+
+        .box-test .font-13 {
+            font-size: 13px;
+        }
+
+        .font-14 {
+            font-size: 14px;
+        }
+
+        .box-test .font-12 {
+            font-size: 12px;
+        }
+
+        .box-test .font-24 {
+            font-size: 21px;
+        }
+
+    .font-22 {
+        font-size: 22px;
+    }
+
+    .modal-header {
+        padding: 15px 15px 0;
+    }
+
+    ul.lists {
+        column-count: 2;
+    }
+
+     #tests {
+        top: 20%;
+    }
+    #diagnostic-form{
+        top: 15%;
+    }
+    .contact-soon-text {
+        font-size: 15px;
+        font-weight: 600;
+    }
+    .diagnostic-f {
+        box-shadow: 1px 2px 12px -2px rgba(0,0,0,0.2);
+        margin: 5px;
+        border-radius: 5px;
+        padding: 12px 0 14px;
+    }
+</style>

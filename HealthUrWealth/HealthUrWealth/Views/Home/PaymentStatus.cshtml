@@ -1,0 +1,433 @@
+﻿@model Utility.PaymentTransaction
+
+@{
+    ViewBag.Title = "PaymentStatus";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    Utility.User userData = (Utility.User)BAL.BalUtility.GetSession(Utility.Shared.Sessions.CustomerLogin);
+}
+
+<div class="main-content" id="MainContent">
+    <div class="loading"></div>
+
+    <section id="breadcrumbs" class=" breadcrumbbg">
+        <div class="breadcrumbwrapper">
+            <div class="container">
+                <div class="breadcrumbtitle">
+                    <h1>Payment Status</h1>
+                    <nav>
+                        <ol class="breadcrumb" itemscope itemtype="">
+                            <li itemprop="itemlistelement" itemscope itemtype="">
+                                <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
+                                    <span itemprop="name">Home</span>
+                                </a>
+                                <meta itemprop="position" content="1" />
+                            </li>
+
+                            <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                                <span itemprop="item"><span itemprop="name">Payment</span></span>
+                                <meta itemprop="position" content="2" />
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <div class="wraper-inner">
+            <div class="row">
+                @if (Model.TxnStatus == "SUCCESS" || Model.TxnStatus == "Pending")
+                {
+
+                    <!-- for success payment -->
+                    <div class="col-xs-12 text-center">
+                        <img src="../assets/images/success.png" class="img-responsive center-block" alt="success image" />
+                        <h3 class="text-success"><strong> Your Orderid <p style="color:lightseagreen">@Model.PaymentTransactionId</p> Has been Successfully Placed</strong></h3>
+                        @*<p>Your order will be dispature with in 3-5 working days.</p>*@
+                        <p>Thanks for your order your order will be delivered in 4-5 working days.</p>
+                        <div class="cart col-md-10 col-md-offset-1">
+                            <p>&nbsp;</p>
+                            <h4>Order Details</h4>
+                            <table>
+                                <thead class="cart__row cart__header">
+                                    <tr>
+                                        <th>Order Id</th>
+                                        <th colspan="2">Product</th>
+                                        <th>Price</th>
+                                        @if (Model.UserProductTransactions.FirstOrDefault().UserAddress.StateName == "Telangana")
+                                        {
+                                            <th>CGST</th>
+                                            <th>SGST</th>
+                                        }
+                                        else
+                                        {
+                                            <th>IGST</th>
+                                        }
+                                        @*<th>Quantity</th>*@
+                                        <th class="text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <input type="hidden" id="oId" value="@Model.UserProductTransactions.Select(x=>x.PaymentTransactionId).FirstOrDefault()" />
+                                    <input type="hidden" id="pId" value="@Model.TxnAmount" />
+                                    @foreach (Utility.UserProductTransaction txn in Model.UserProductTransactions)
+                                    {
+                                        <tr class="cart__row border-bottom line1 cart-flex border-top">
+                                            <td>
+                                                <strong class="text-blue">@txn.PaymentTransactionId</strong>
+                                            </td>
+                                            <td class="cart__image-wrapper cart-flex-item">
+                                                <a href="../../product/@txn.Product.ProductName.Replace(" ","-")/@txn.Product.ProductId">
+                                                    @if (txn.Product.ProductImgUrl != null)
+                                                    {
+                                                        <img class="cart__image" src="@txn.Product.ProductImgUrl.Replace("~/","../../")" alt="@txn.Product.ProductName">
+                                                    }
+                                                    else
+                                                    {
+                                                        <img class="cart__image" src="" alt="@txn.Product.ProductName">
+                                                    }
+                                                </a>
+                                            </td>
+                                            <td class="cart__meta small--text-left cart-flex-item">
+                                                <div class="list-view-item__title">
+                                                    <a href="../../product/@txn.Product.ProductName.Replace(" ","-")/@txn.Product.ProductId">
+                                                        @txn.Product.ProductName
+                                                    </a>
+                                                </div>
+                                            </td>
+                                            <td class="cart__price-wrapper cart-flex-item">
+                                                @if (txn.Product.GST != null)
+                                                {
+                                                    <span class="money">Rs. @(txn.Product.ProductCost-((txn.Product.ProductCost*txn.Product.GST)/100))</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="money">Rs. @(txn.Product.ProductCost)</span>
+
+                                                }
+                                            </td>
+                                            @if (Model.UserProductTransactions.FirstOrDefault().UserAddress.StateName == "Telangana")
+                                            {
+                                                <td class="cart__price-wrapper cart-flex-item">
+                                                    <span class="money">Rs. <label class="gst">@(((txn.ProductCost* txn.Product.GST)/100)/2)</label></span>
+
+                                                </td>
+                                                <td class="cart__price-wrapper cart-flex-item">
+                                                    <span class="money">Rs.<label class="gst"> @(((txn.ProductCost* txn.Product.GST)/100)/2)</label></span>
+
+                                                </td>
+                                            }
+                                            else
+                                            {
+                                                <td class="cart__price-wrapper cart-flex-item">
+                                                    <span class="money">Rs.<label class="gst"> @(((txn.ProductCost* txn.Product.GST)/100))</label></span>
+                                                </td>
+                                            }
+                                            @*<td class="money">@txn.Quantity</td>*@
+                                            <td class="text-right small--hide">
+                                                <div>
+                                                    <span class="money">Rs. @txn.ProductCost</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Grand Total</td>
+                                        <td>@Model.UserProductTransactions.Sum(x => x.ProductCost)</td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Total GST</td>
+                                        <td><label id="totalgst"></label></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td style="color:red">Shipping Charges</td>
+                                        @*@if (Model.TxnAmount != 1100 && Model.PaymentMode == "Cash On Delivery")
+                                            {*@
+                                        <td style="color:red">@Model.ShippingCharges.Value.ToString("0.00##")</td>
+                                        @*}
+                                            else
+                                            {
+                                                <td style="color:red">99.00</td>
+                                            }*@
+                                    </tr>
+                                    @*@if (Model.Has_Promo_Code == true)
+                                        {*@
+                                    @*<tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td style="color:green">Cashback Amount:</td>
+                                            <td style="color:green" id="cashbackamount"></td>
+                                        </tr>*@
+                                    @*}*@
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Total</td>
+                                        <td>@(Model.TxnAmount.Value.ToString("0.00##"))</td>
+                                    </tr>
+                                    @*<tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>Address</td>
+                                            <td>
+                                                <p>@Model.UserAddress.StreetAddress1</p>
+                                                <p>@Model.UserAddress.StreetAddress2</p>
+                                                <p>@Model.UserAddress.LandMark</p>
+                                                <p>@Model.UserAddress.City</p>
+                                                <p>@Model.UserAddress.StateName</p>
+                                                <p>@Model.UserAddress.PinCode</p>
+                                            </td>
+                                        </tr>*@
+                                    @*<tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td style="color:orange">Wallet Debit</td>
+                                            <td style="color:orange" id="walletdebit"></td>
+                                        </tr>*@
+                                    @*<tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>Grand Total</td>
+                                            <td id="grandtotaltag">@(Model.TxnAmount)</td>
+                                        </tr>*@
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-group clearfix">
+                            <a href="/" class="btn btn-primary"><i class="fa fa-home"></i> Home</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+
+                    <!-- for failure payment -->
+                    <div class="col-xs-12 text-center hide">
+                        <img src="../assets/images/failure.png" class="img-responsive center-block" alt="success image" />
+                        <h3 class="text-danger"><strong> Your Payment Unsuccessfull</strong></h3>
+                        <p>Please try after some time.</p>
+                        <div class="cart col-md-10 col-md-offset-1">
+                            <p>&nbsp;</p>
+                            <h4>Order Details</h4>
+                            <table>
+                                <thead class="cart__row cart__header">
+                                    <tr>
+                                        <th colspan="2">Product</th>
+                                        <th>Price</th>
+                                        <th class="text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (Utility.UserProductTransaction txn in Model.UserProductTransactions)
+                                    {
+                                        <tr class="cart__row border-bottom line1 cart-flex border-top">
+                                            <td class="cart__image-wrapper cart-flex-item">
+                                                <a href="product-details.html">
+                                                    <img class="cart__image" src="@txn.Product.ProductImgUrl" alt="Incididunt picanha">
+                                                </a>
+                                            </td>
+                                            <td class="cart__meta small--text-left cart-flex-item">
+                                                <div class="list-view-item__title">
+                                                    <a href="../../product/@txn.Product.ProductName.Replace(" ", "-")/@txn.Product.ProductId">
+                                                        @txn.Product.ProductName
+                                                    </a>
+                                                </div>
+                                            </td>
+                                            <td class="cart__price-wrapper cart-flex-item">
+                                                <span class="money">Rs. @txn.Product.ProductCost</span>
+                                            </td>
+                                            <td class="text-right small--hide">
+                                                <div>
+                                                    <span class="money">Rs. @txn.Product.ProductCost</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Grand Total</td>
+                                        <td>@Model.UserProductTransactions.Sum(x => x.ProductCost)</td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td style="color:red">Shipping Charges</td>
+                                        <td style="color:red">@Model.ShippingCharges.Value.ToString("0.00##")</td>
+                                    </tr>
+                                    @*@if (Model.Has_Promo_Code == true)
+                                        {*@
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td style="color:green">Cashback Amount:</td>
+                                        <td style="color:green" id="cashbackamount2"></td>
+                                    </tr>
+                                    @*}*@
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Total</td>
+                                        <td>@(Model.TxnAmount.Value.ToString("0.00##"))</td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td style="color:orange">Wallet Debit</td>
+                                        <td style="color:orange" id="walletdebit2"></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Total</td>
+                                        <td id="grandtotaltag">@(Model.TxnAmount.Value.ToString("0.00##"))</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-group clearfix">
+                            <a href="/" class="btn btn-primary"><i class="fa fa-home"></i> Home</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+        setInterval(function () { window.location.href ="../Home/Order_History?TxnId=@Model.PaymentTransactionId"; }, 6000);
+            history.pushState({ page: 1 }, "title 1", "#nbb");
+        window.onhashchange = function (event) {
+            window.location.hash = "nbb";
+        };
+    });
+
+    var info = getCookie('olhub');
+    if (info) {
+        delete_cookie('olhub')
+        callAjax('https://olhub.in/ConversionTracking?returnValue=' + info + '&OrderId=' + document.getElementById('oId').value + '&Amount=' + document.getElementById('pId').value, 'gallery.html');
+    }
+
+    function callAjax(url, callback) {
+        var xmlhttp;
+        // compatible with IE7+, Firefox, Chrome, Opera, Safari
+        xmlhttp = new XMLHttpRequest();
+        xmlhttp.onreadystatechange = function () {
+            if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+                callback(xmlhttp.responseText);
+            }
+        }
+        xmlhttp.open('GET', url, true);
+        xmlhttp.send();
+    }
+    $(document).ready(function () {
+        setTimeout(function () { $(".loading").hide(); }, 3000);
+
+        $.ajax({
+            contentType: "application/json; charset=utf-8",
+            url: '../../Home/WalletTransactionState',
+            type: 'post',
+            dataType: 'json',
+            success: function (data)
+            {
+                var cashbackval = data.cashbackamount;
+                //var walletdeb=
+                //alert(data.cashbackamount);
+                $("#cashbackamount").text(cashbackval);
+                $("#walletdebit").text(data.walletdebit);
+                $("#cashbackamount2").text(cashbackval);
+                $("#walletdebit2").text(data.walletdebit);
+                var grandtotal = $("#grandtotaltag").text();
+                $("#grandtotaltag").text(parseInt(grandtotal) - data.walletdebit);
+                var grandtotal2 = $("#grandtotaltag2").text();
+                //alert(grandtotal);
+                //alert(grandtotal2);
+                $("#grandtotaltag2").text(parseInt(grandtotal2) - data.walletdebit);
+                //if (data == "Success")
+                //{
+
+                //}
+                //else
+                //{
+
+                //}
+            }
+        })
+    });
+    function delete_cookie(name) {
+        var d = new Date();
+        d.setTime(d.getTime() + (-1 * 24 * 60 * 60 * 1000));
+        var expires = 'expires=' + d.toUTCString();
+        document.cookie = name + '=; Path=/; ' + expires + '';
+    }
+
+    function getCookie(cname) {
+        var name = cname + '=';
+        var decodedCookie = decodeURIComponent(document.cookie);
+        var ca = decodedCookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return '';
+    }
+    var sum = 0;
+    $('.gst').each(function () {
+        sum += parseFloat($(this).text());  // Or this.innerHTML, this.innerText
+    })
+    $('#gsttotal').text(sum);
+</script>
+<script>
+    // Warning before leaving the page (back button, or outgoinglink)
+    window.onbeforeunload = function () {
+        return "Do you really want to leave our brilliant application?";
+        //if we return nothing here (just calling return;) then there will be no pop-up question at all
+        //return;
+    };
+</script>
+<style>
+    .loading {
+        background: url(../../assets/images/loader.gif) 50% #fff;
+        position: fixed;
+        left: 0;
+        text-align: center;
+        width: 100%;
+        background-repeat: no-repeat;
+        height: 100%;
+        z-index: 100;
+        opacity: 0.5;
+    }
+
+    .cart tbody tr {
+        background: #fbfbfb;
+    }
+</style>

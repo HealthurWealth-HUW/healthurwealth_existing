@@ -1,0 +1,25 @@
+﻿@model Utility.Tbl_Diagnostictests
+    @{ 
+        string[] items = Model.DiagnosticTests.Split(',');
+    }
+<div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title font-22 pull-left" id="exampleModalLabel">@Model.DiagnosticTests.Split(':').FirstOrDefault() includes</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <hr class="mb-2 mt-2" />
+        <div class="pl-4 pt-3 pb-3 mb-5">
+            <ul class="lists">
+                @foreach(var item in items) {
+                <li class="pb-3"><i class="fa fa-medkit text-primary pr-2"></i>@item</li>
+                }
+            </ul>
+        </div>
+        <!--<div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+        </div>-->
+    </div>
+</div>

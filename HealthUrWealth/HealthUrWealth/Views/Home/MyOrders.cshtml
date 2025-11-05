@@ -1,0 +1,167 @@
+﻿
+@{
+    ViewBag.Title = "MyOrders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+}
+
+<script src="~/assets/js/scripts9c9b.js" defer="defer" id="sections-script" data-sections="ss-tools,ss-facebook-message,ss-category-cowdown"></script>
+<link rel="stylesheet" media="screen" href="~/assets/css/styles9c9b.css" />
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>My Orders</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="">
+                        <li itemprop="itemlistelement" itemscope itemtype="">
+                            <a href="../index.html" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                            <span itemprop="item"><span itemprop="name">Orders Details</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</section>
+<div id="shopify-section-cart-template" class="shopify-section">
+    <div class="container" data-section-id="cart-template" data-section-type="cart-template">
+        <div class="">
+            <div class="block block-title">
+            </div>
+            <div class="block-content row">
+                <div class="">
+
+                    <!--- if have no orders in account -->
+                    <div class="well block hide">
+                        <h3 class="block-title">Order History</h3>
+                        <p>You haven't placed any orders yet.</p>
+                    </div>
+                    <!-- width orders -->
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered table-striped table-info">
+                            <thead class=" bg-warning">
+                                <tr>
+                                    <th scope="col">Order ID</th>
+                                    <th scope="col">Products</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Payment Mode</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Order Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in ViewBag.UserOrders)
+                                {
+                                    <tr class="mb-3">
+
+
+                                        <td data-label="Order ID">@item.GetType().GetProperty("PaymentTransactionId").GetValue(item, null) </td>
+                                        <td data-label="Products">
+                                            @foreach (var data in item.GetType().GetProperty("products").GetValue(item, null))
+                                            {
+                                                <span class="text-mo">@data</span> <br /><br />
+                                            }
+                                        </td>
+                                        @if (item.GetType().GetProperty("TxnAmount").GetValue(item, null) == null)
+                                        {
+                                            <td data-label="Amount">Will be generated soon </td>
+                                        }
+                                        else
+                                        {
+                                            <td data-label="Amount">@item.GetType().GetProperty("TxnAmount").GetValue(item, null).ToString("0.##") </td>
+                                        }
+                                        <td data-label="Payment Mode">@item.GetType().GetProperty("PaymentMode").GetValue(item, null) </td>
+                                        <td data-label="Status">@item.GetType().GetProperty("TxnStatus").GetValue(item, null) </td>
+                                        <td data-label="Order Status" class="text-center">
+                                            <a class="button btn btn-pink" href="@ApiUrl/Home/Order_History?TxnId=@item.GetType().GetProperty("PaymentTransactionId").GetValue(item, null)"><span>View</span></a>
+                                            @if (item.GetType().GetProperty("Dispatched").GetValue(item, null) != true)
+                                            {
+                                                <a class="button btn btn-pink" href="@ApiUrl/Home/Userinfo?AddressId=@item.GetType().GetProperty("ShippingAddressId").GetValue(item, null)"><span>Edit Address</span></a>
+                                            }
+                                            else
+                                            {
+                                                <a class="button btn btn-pink" href="javascript:;"><span>Order Dispatched</span></a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="clearfix" id="quickview-template" style="display:none">
+    <div class="overlay"></div>
+    <div class="content clearfix">
+        <a href="javascript:void(0)" class="close-quickview"><i class="fa fa-remove"></i></a>
+        <div class="row">
+            <div class="qv-left product-img-box col-md-5">
+                <div class="quickview-image"></div>
+                <div class="more-view-wrapper">
+                    <ul class="product-photo-thumbs owl-carousel"></ul>
+                </div>
+            </div>
+            <div class="qv-right product-shop col-md-7">
+                <div class="product-item">
+                    <h2 class="product-title"><a>&nbsp;</a></h2>
+                    <div class="box-price">
+                        <span class="price price-new"></span>
+                        <span class="compare-price price-old"></span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-inventory">
+                            <label>Availability</label>
+                            <span></span>
+                        </p>
+                        <p class="product-type">
+                            <label>Product type</label>
+                            <span></span>
+                        </p>
+                        <p class="product-vendor">
+                            <label>Vendor</label>
+                            <span></span>
+                        </p>
+                    </div>
+                    <p class="product-description"></p>
+                    <div class="details clearfix">
+                        <form action="#" method="post" class="variants">
+                            <select name='id' style="display:none"></select>
+                            <div class="product-variants clearfix">
+
+                            </div>
+                            <div class="add-to-box clearfix">
+                                <div class="total-price">
+                                    <label>Subtotal</label><span class="money"></span>
+                                </div>
+                                <div class="wrap-qty">
+                                    <label>Qty:</label>
+                                    <div class="qty-set">
+                                        <input type="text" name="quantity" value="1" class="quantity">
+                                        <div class="inc button">+</div>
+                                        <div class="dec button">-</div>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" class="btn add-to-cart-btn" data-variants_id="">Add to cart</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p>&nbsp;</p>

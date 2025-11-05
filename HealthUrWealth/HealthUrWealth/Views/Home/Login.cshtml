@@ -1,0 +1,707 @@
+﻿
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+}
+
+
+<script src="~/assets/js/theme9c9b.js" defer="defer"></script>
+@*<link href="~/assets/css/style-config.scss.css" rel="stylesheet" type="text/css" media="all" />*@
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Login</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="">
+                        <li itemprop="itemlistelement" itemscope itemtype="">
+                            <a href="../../../Home/index" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                            <span itemprop="item"><span itemprop="name">Account</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+
+                    </ol>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</section>
+<div class="container">
+
+    <div class="wraper-inner">
+
+        @if (TempData["LoginMessage"] != null)
+        {
+            <div class="alert alert-danger fade in alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true" style="font-size:20px">×</span>
+                </button>
+                <strong>@TempData["LoginMessage"].ToString()</strong>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger fade in alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true" style="font-size:20px">×</span>
+                </button>
+                <strong>@TempData["Error"].ToString()</strong>
+            </div>
+        }
+
+        @*<h1 class="page-title">Customer Login/Sign Up</h1>*@
+        <div class="row">
+            <div class="col-xs-12 col-md-5 col-md-offset-3 col-sm-6">
+
+                <div class="formaccount p-5 m-5" style="background: #fff; box-shadow: 0 0 15px -7px rgba(0,0,0,0.5); border-radius: 10px; border: 1px solid #f1f1f1;">
+
+                    <div class="alert alert-success" id="resetSuccess" style="display:none;">
+                        We&#39;ve sent you an email with a link to update your password.
+                    </div>
+
+                    <div id="CustomerLoginForm" class="form-vertical block">
+                        <form method="post" action="login" id="customer_login" accept-charset="UTF-8">
+                            <input type="hidden" value="customer_login" name="form_type" /><input type="hidden" name="utf8" value="✓" />
+                            @*<h3 class="block-title">Login</h3>*@
+                            <div class="number-wrapper text-center">
+                                <img src="~/assets/images/login-screen.png" alt="login screen image" width="350" />
+                                <h3 class="pt-3 mt-0 mb-2 text-black font-weight-bold">Enter Your Mobile Number</h3>
+                                <p class="pt-0 small text-muted">We will send you a confirmation code</p>
+                                @*<label for="CustomerEmail" class="pt-4"><i class="fa fa-mobile fa-lg text-pink"></i> <strong>Mobile Number</strong></label>*@
+                                <div class="input-group mb-3 mt-5">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" id="basic-addon1">+91</span>
+                                    </div>
+                                    <input type="text" name="EmailId" id="txtUserName" class="mb-5 border-left-0 border-top-0 border-right-0 text-black" autocorrect="off" placeholder="Enter Mobile Number" autocapitalize="off" style="height:45px;" autofocus required onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="10" minlength="10" />
+                                </div>
+                                <input type="button" value="Request OTP" onclick="Getotp();" class="btn-pink btn-lg p-3 text-white otp-btn" />
+                            </div>
+                            <div class="otp-wrapper text-center">
+                                <img src="~/assets/images/verification-screen.png" alt="login screen image" width="350" />
+                                <h3 class="pt-3 mt-0 mb-2 text-black font-weight-bold">Enter Verification Code</h3>
+                                <p class="pt-0 small text-muted">We are automatically detecting a WhatsApp SMS send to your mobile number</p>
+                                <p></p>
+                                <label id="number" class="font-weight-bold text-black"></label>&nbsp;&nbsp;<a href="javascript:;" id="backto-number" title="Edit Mobile Number"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA/klEQVR4nO3YOwrCQBDG8Yni42oGe2uVCIJn8FIW4i1SaqcHiX9ZsqIsPlIIOyPza5Pim9nZzUPEOefcPwCGwAqYitHwOx62Yji8nSJ4H95GEUAJNHyme08Ayy9FVKIJMAYmHYvYhzEThTN/BdbJtUVSxCEUK4o37Kci1IUfx3FINWF8knsn2sJ/Oyqv6UpY6PyrlShFkw6df6Zu5j18Ft75XLzzuXjnc/HO54LxJ+yo44sZ8T494QNgY7LzATAAzibDP33qmQ3fB44mwwfAzHL4AqjfBL/EjT0SrWj/EKROwDxsbNGO9o/ZXR3HqSdW0B6fVVyJInce55xz8ms3qzlARR3K+GQAAAAASUVORK5CYII=" width="20" alt="icon" style=" background: #ff525b; padding: 4px; border-radius: 50%; font-size: 12px;" /></a>
+
+                                <input type="hidden" value="" name="PassCode" id="txtPwd" class="mt-3 border-left-0 border-right-0 border-top-0 text-left" style="height: 45px; padding-left: 15px; letter-spacing: 39px; border: 0; background-image: linear-gradient(to left, #b7b7b7 76%, rgba(255, 255, 255, 0) 0%); background-position: bottom; background-size: 50px 1px; background-repeat: repeat-x; background-position-x: 37px; width: 185px; overflow: hidden; margin: 0 auto 29px; color: #000; font-size: 20px; " onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="4" required />
+
+                                <div class="otp-input-fields">
+                                    <input type="number" class="otp__digit otp__field__1">
+                                    <input type="number" class="otp__digit otp__field__2">
+                                    <input type="number" class="otp__digit otp__field__3">
+                                    <input type="number" class="otp__digit otp__field__4">
+                                    <input type="number" class="otp__digit otp__field__5">
+                                    <input type="number" class="otp__digit otp__field__6">
+                                </div>
+
+                                @*<div class="result"><p id="_otp" class="_notok"></p></div>*@
+
+                                <div class="submit">
+                                    @*<p><a href="#recover" id="RecoverPassword">Forgot your password?</a></p>*@
+                                    <input type="submit" class="btn-block text-white btn-pink btn-lg p-3" value="Verify & Proceed" id="btnLogin" />
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    @*<div id="RecoverPasswordForm" class="hide">
+                            <div class="block">
+                                <h3 class="block-title">Reset your password</h3>
+                                <p>We will send you an email to reset your password.</p>
+                            </div>
+                            <div class="form-vertical">
+                                @using (Html.BeginForm("ForgotPassword", "Home", new { FormMethod.Post }))
+                                {
+                                    <input type="hidden" value="recover_customer_password" name="form_type" /><input type="hidden" name="utf8" value="✓" />
+                                    <label for="RecoverEmail">Email</label>
+                                    <input type="email" value="" name="EmailId" id="RecoverEmail" class="input-full" autocorrect="off" autocapitalize="off" required />
+                                    <div class="submit">
+                                        <p>
+                                            <input type="submit" class="btn btn-pink" value="Submit">
+                                        </p>
+                                        <button type="button" id="HideRecoverPasswordLink" class="text-link">Cancel</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>*@
+
+                    <p>&nbsp;</p>
+                </div>
+            </div>
+            @*<div class="col-xs-12 col-sm-6">
+                    <div class="formaccount formlogin block">
+                        <h3 class="block-title">Create Account</h3>
+                        <div class="formcontent">
+                            <div class="registerdescription">
+                                <p>Sign up for a free account at HealthurWealth. Registration is quick and easy. It allows you to be able to order from our shop. To start shopping click register.</p>
+                            </div>
+                            <div class="submit">
+                                <a class="btn btn-pink" href="../../Home/registration">
+                                    <i class="fa fa-user-plus" aria-hidden="true"></i><span> Create An Account</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+</div>
+<div class=""><p>&nbsp;</p><p>&nbsp;</p></div>
+
+
+<div class="model-popup">
+    <!--   Popup Cart -->
+    <div class="popup_cart bg_1 modal-pu pu-cart">
+        <div class="popup_content">
+            <div class="container a-center">
+                <div class="popup_inner">
+                    <a class="popup_close close-pu" href="#" title=""><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 37 40"><path d="M21.3 23l11-11c.8-.8.8-2 0-2.8-.8-.8-2-.8-2.8 0l-11 11-11-11c-.8-.8-2-.8-2.8 0-.8.8-.8 2 0 2.8l11 11-11 11c-.8.8-.8 2 0 2.8.4.4.9.6 1.4.6s1-.2 1.4-.6l11-11 11 11c.4.4.9.6 1.4.6s1-.2 1.4-.6c.8-.8.8-2 0-2.8l-11-11z" /></svg></a>
+                    <div class="product-image">
+                        <img alt="" src="/assets/images/ajax-loader.gif?9038102038869987593" style="max-width:100px; height:auto" />
+                    </div>
+                    <div class="product-info">
+                        <p class="product-name"></p>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="window.location='cart.html'">View Cart</button>
+                            <button class="btn btn-primary" onclick="window.location='login.html'">Check out</button>
+                        </div>
+                    </div>
+                    <div class="mesenger-noty"> <p class="success-message btn-cart">Added To Your Shopping Cart!</p></div>
+                </div>
+            </div>
+            <div class="popup_bg">&nbsp;</div>
+        </div>
+    </div>
+    <!--   Newleter -->
+    <!--   Loading Icon -->
+    <div class="ss-loading" style="display: none;"></div>
+</div>
+
+<div class="clearfix" id="quickview-template" style="display:none">
+    <div class="overlay"></div>
+    <div class="content clearfix">
+        <a href="javascript:void(0)" class="close-quickview"><i class="fa fa-remove"></i></a>
+        <div class="row">
+            <div class="qv-left product-img-box col-md-5">
+                <div class="quickview-image"></div>
+                <div class="more-view-wrapper">
+                    <ul class="product-photo-thumbs owl-carousel"></ul>
+                </div>
+            </div>
+            <div class="qv-right product-shop col-md-7">
+                <div class="product-item">
+                    <h2 class="product-title"><a>&nbsp;</a></h2>
+                    <div class="box-price">
+                        <span class="price price-new"></span>
+                        <span class="compare-price price-old"></span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-inventory">
+                            <label>Availability</label>
+                            <span></span>
+                        </p>
+                        <p class="product-type">
+                            <label>Product type</label>
+                            <span></span>
+                        </p>
+                        <p class="product-vendor">
+                            <label>Vendor</label>
+                            <span></span>
+                        </p>
+                    </div>
+                    <p class="product-description"></p>
+                    <div class="details clearfix">
+                        <form action="https://ss-etrostores.myshopify.com/cart/add" method="post" class="variants">
+                            <select name='id' style="display:none"></select>
+                            <div class="product-variants clearfix">
+
+                            </div>
+                            <div class="add-to-box clearfix">
+                                <div class="total-price">
+                                    <label>Subtotal</label><span class="money"></span>
+                                </div>
+                                <div class="wrap-qty">
+                                    <label>Qty:</label>
+                                    <div class="qty-set">
+                                        <input type="text" name="quantity" value="1" class="quantity">
+                                        <div class="inc button">+</div>
+                                        <div class="dec button">-</div>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" class="btn add-to-cart-btn" data-variants_id="">Add to cart</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+    @if (ViewBag.LoginMessage != null)
+        {
+            <div class="alert alert-danger fade in alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true" style="font-size:20px">×</span>
+                </button>
+        <strong>@ViewBag.LoginMessage</strong>
+    </div>
+        }
+
+
+    function Getotp() {
+        //$.ajax({
+        //    url: '../../Home/Getotp?emailid=' + $("#txtUserName").val(),
+        //    type: '',
+        //    success: function (data) {
+        //        alert("otp sent successfully");
+        //    }
+        //});
+
+        if ($('#txtUserName').val() != '' && $("#txtUserName").val().length === 10) {
+            $('.otp-wrapper').show();
+            $('.number-wrapper').hide();
+            $('#number').html($('#txtUserName').val());
+            $.ajax({
+                url: '../Home/Getotp?emailid=' + $("#txtUserName").val(),
+                type: 'post',
+                success: function (data) {
+                    alert("otp sent successfully");
+                }
+            });
+        }
+        else {
+
+            alert('Please enter 10 digit mobile number.');
+            $('.otp-wrapper').hide();
+        }
+    }
+
+</script>
+@*<script type="text/javascript">
+        Shopify.doNotTriggerClickOnThumb = false;
+
+        var selectCallbackQuickview = function (variant, selector) {
+            var productItem = jQuery('.quick-view .product-item');
+            addToCart = productItem.find('.add-to-cart-btn'),
+                productPrice = productItem.find('.price'),
+                comparePrice = productItem.find('.compare-price'),
+                totalPrice = productItem.find('.total-price span');
+
+            if (variant) {
+                if (variant.available) {
+                    // We have a valid product variant, so enable the submit button
+                    addToCart.removeClass('disabled').removeAttr('disabled').text('Add to cart');
+
+                } else {
+                    // Variant is sold out, disable the submit button
+                    addToCart.val(window.inventory_text.sold_out).addClass('disabled').attr('disabled', 'disabled');
+                }
+
+
+                productPrice.html(Shopify.formatMoney(variant.price, window.money_format));
+
+
+                var form = jQuery('#' + selector.domIdPrefix).closest('form');
+                for (var i = 0, length = variant.options.length; i < length; i++) {
+                    var radioButton = form.find('.swatch[data-option-index="' + i + '"] :radio[value="' + variant.options[i] + '"]');
+                    if (radioButton.size()) {
+                        radioButton.get(0).checked = true;
+                    }
+                }
+
+
+                /*recaculate total price*/
+                //try pattern one before pattern 2
+                var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                var unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+
+                if (!unitPriceTextMatch) {
+                    regex = /([0-9]+[.|,][0-9]+)/g;
+                    unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+                }
+
+                if (unitPriceTextMatch) {
+                    var unitPriceText = unitPriceTextMatch[0];
+                    var unitPrice = unitPriceText.replace(/[.|,]/g, '');
+                    var quantity = parseInt(jQuery('.quick-view input[name=quantity]').val());
+                    var totalPrice = unitPrice * quantity;
+
+                    var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+                    regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                    if (!totalPriceText.match(regex)) {
+                        regex = /([0-9]+[.|,][0-9]+)/g;
+                    }
+                    totalPriceText = totalPriceText.match(regex)[0];
+
+                    var regInput = new RegExp(unitPriceText, "g");
+                    var totalPriceHtml = jQuery('.quick-view .price').html().replace(regInput, totalPriceText);
+                    jQuery('.quick-view .total-price span.money').html(totalPriceHtml);
+                }
+                /*end of price calculation*/
+
+
+
+                Currency.convertAll(window.shop_currency, jQuery('select[name=currencies] option:selected').val(), 'span.money', 'money_format');
+
+
+                /*begin variant image*/
+                if (variant && variant.featured_image) {
+                    var originalImage = jQuery(".quick-view .quickview-image img");
+                    var newImage = variant.featured_image;
+                    var element = originalImage[0];
+                    Shopify.Image.switchImage(newImage, element, function (newImageSizedSrc, newImage, element) {
+                        newImageSizedSrc = newImageSizedSrc.replace(/\?(.*)/, "");
+                        jQuery('.quick-view .more-view-wrapper img').each(function () {
+                            var grandSize = jQuery(this).attr('src');
+                            grandSize = grandSize.replace('compact', 'grande');
+
+                            if (grandSize == newImageSizedSrc) {
+                                jQuery(this).parent().trigger('click');
+                                return false;
+                            }
+                        });
+                    });
+                }
+                /*end of variant image*/
+
+            } else {
+                // The variant doesn't exist. Just a safegaurd for errors, but disable the submit button anyway
+                addToCart.text(window.inventory_text.unavailable).addClass('disabled').attr('disabled', 'disabled');
+            }
+        };
+    </script>*@
+
+
+@*<script>
+        function createCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + value + expires + "; path=/";
+        }
+
+        function readCookie(name) {
+            var nameEQ = name + "=";
+            var ca = document.cookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function eraseCookie(name) {
+            createCookie(name, "", -1);
+        }
+
+        //jQuery(document).ready(function() {
+        Currency.format = 'money_format';
+        var shopCurrency = 'USD';
+        Currency.moneyFormats[shopCurrency].money_with_currency_format = "${{amount}}";
+        Currency.moneyFormats[shopCurrency].money_format = "${{amount}}";
+
+        //var cookieCurrency = Currency.cookie.read();
+        var cookieCurrency = readCookie('currency');
+
+        jQuery('span.money span.money').each(function () {
+            jQuery(this).parent('span.money').removeClass('money');
+        });
+
+        jQuery('span.money').each(function () {
+            jQuery(this).attr('data-currency-USD', jQuery(this).html());
+        });
+
+        var currencySwitcher = jQuery('select[name=currencies]');
+        // When the page loads.
+        if (cookieCurrency == null || cookieCurrency == shopCurrency) {
+            Currency.currentCurrency = shopCurrency;
+        }
+        else {
+            Currency.currentCurrency = cookieCurrency;
+            currencySwitcher.val(cookieCurrency);
+            Currency.convertAll(shopCurrency, cookieCurrency);
+        }
+
+        currencySwitcher.change(function () {
+            eraseCookie('currency');
+            var newCurrency = jQuery(this).val();
+            createCookie('currency', newCurrency, 30);
+            Currency.convertAll(Currency.currentCurrency, newCurrency);
+        });
+
+        $('body').on('ajaxCart.afterCartLoad', function (cart) {
+            Currency.convertAll(shopCurrency, jQuery('select[name=currencies]').val());
+        });
+
+        var original_selectCallback = window.selectCallback;
+        var selectCallback = function (variant, selector) {
+            original_selectCallback(variant, selector);
+            Currency.convertAll(shopCurrency, jQuery('select[name=currencies]').val());
+        };
+
+    </script>*@
+
+@*<script type="text/javascript">
+        jQuery(document).ready(function ($) {
+            var currentAjaxRequest = null;
+            var searchForms = $('form[action="/search"]').css('position', 'relative').each(function () {
+                var input = $(this).find('input[name="q"]');
+                var offSet = input.position().top + input.innerHeight();
+                $('<ul class="box-results"></ul>').css({ 'position': 'absolute', 'left': '0px', 'top': offSet }).appendTo($(this)).hide();
+                input.attr('autocomplete', 'off').bind('keyup change', function () {
+                    var term = $(this).val();
+                    var form = $(this).closest('form');
+                    var searchURL = '/search?type=product&q=' + term;
+                    var resultsList = form.find('.box-results');
+                    if (term.length >= 3 && term != $(this).attr('data-old-term')) {
+                        $(this).attr('data-old-term', term);
+                        if (currentAjaxRequest != null) currentAjaxRequest.abort();
+                        currentAjaxRequest = $.getJSON(searchURL + '&view=json', function (data) {
+                            resultsList.empty();
+                            if (data.results_count == 0) {
+                                resultsList.hide();
+                            } else {
+                                $.each(data.results, function (index, item) {
+                                    var link = $('<a></a>').attr('href', item.url);
+                                    link.append('<span class="thumbnail"><img src="' + item.thumbnail + '" /></span>');
+                                    link.append('<span class="title_name">' + item.title + '</span>');
+                                    link.wrap('<li></li>');
+                                    resultsList.append(link.parent());
+                                });
+                                if (data.results_count > 5) {
+                                    resultsList.append('<li class="a-center"><span class="btn btn-results"><a href="' + searchURL + '"> All Results (' + data.results_count + ')</a></span></li>');
+                                }
+                                resultsList.fadeIn(200);
+                            }
+                        });
+                    }
+                });
+            });
+            $('body').bind('click', function () {
+                $('.box-results').hide();
+            });
+        })
+
+        function userLogin() {
+            var val = "index";
+            var cartJson = { 'EmailId': $("#txtUserName").val(), 'PassCode': $("#txtPwd").val(), 'ReturnUrl': val };
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../Home/Login',
+                type: 'post',
+                dataType: "json",
+                data: JSON.stringify(cartJson),
+                success: function (data) {
+                    alert(data);
+                },
+                error:
+                {
+                    //Show error message
+                }
+            });
+        }
+
+
+        function forgotPassword() {
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../Home/ForgotPassword',
+                type: 'post',
+                dataType: "json",
+                data: JSON.stringify(cartJson),
+                success: function (data) {
+                    if (data.Status == "Success") {
+                        window.location.href = "@ApiUrl";
+                    }
+                    if (data.Status == "NoData") {
+                        alert(data.Message);
+                    }
+                    if (data.Status == "Fail") {
+                        alert(data.Message);
+                    }
+                },
+                error:
+                {
+                    //Show error message
+                }
+            });
+        }
+    </script>*@
+
+
+<script>
+
+    $('.otp-wrapper').hide();
+    $('.number-wrapper').show();
+    $("#btnLogin").click(function () {
+        if ($('#txtPwd').val() == '') {
+            alert('Please enter OTP.');
+        }
+    });
+
+    $("#backto-number").click(function () {
+        $('.number-wrapper').show();
+        $('.otp-wrapper').hide();
+    });
+
+
+
+    var otp_inputs = document.querySelectorAll(".otp__digit")
+    var mykey = "0123456789".split("")
+    otp_inputs.forEach((_) => {
+        _.addEventListener("keyup", handle_next_input)
+    })
+    function handle_next_input(event) {
+        let current = event.target
+        let index = parseInt(current.classList[1].split("__")[2])
+        current.value = event.key
+
+        if (event.keyCode == 8 && index > 1) {
+            current.previousElementSibling.focus()
+        }
+        if (index < 6 && mykey.indexOf("" + event.key + "") != -1) {
+            var next = current.nextElementSibling;
+            next.focus()
+        }
+        //alert();
+        var _finalKey = ""
+        for (let { value } of otp_inputs) {
+            _finalKey += value
+        }
+        $('#txtPwd').val(_finalKey);
+        //if (_finalKey.length == 6) {
+        //    //document.querySelector("#_otp").classList.replace("_notok", "_ok")
+        //   /* document.querySelector("#_otp").innerText = _finalKey*/
+        //} else {
+        //    document.querySelector("#_otp").classList.replace("_ok", "_notok")
+        //    document.querySelector("#_otp").innerText = _finalKey
+        //}
+    }
+
+
+
+</script>
+<style>
+    .input-group {
+        display: flex;
+        flex-wrap: wrap;
+        -webkit-box-align: stretch;
+        -ms-flex-align: stretch;
+        align-items: stretch;
+    }
+
+    .input-group-prepend {
+        display: flex;
+        margin-right: -1px;
+    }
+
+    .input-group-text {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        padding: 0.375rem 0.75rem 0;
+        margin-bottom: 0;
+        height: 45px;
+        min-width: 32px;
+        font-weight: 400;
+        line-height: 0;
+        color: #495057;
+        text-align: center;
+        white-space: nowrap;
+        /*background-color: #f7f8f8;*/
+        border-bottom: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+
+    .input-group #txtUserName {
+        position: relative;
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        width: 1%;
+        margin-bottom: 0;
+    }
+
+    .border-top-0 {
+        border-top: 0;
+    }
+
+    .border-left-0 {
+        border-left: 0;
+    }
+
+    .border-right-0 {
+        border-right: 0;
+    }
+
+    .otp-box {
+        height: 55px;
+        border-radius: 7px;
+        box-shadow: 0 0 11px -7px rgba(0,0,0,0.5) !important;
+    }
+
+    .otp-wrap {
+        display: flex;
+        gap: 17px 25px;
+        align-items: unset;
+        margin: 20px auto 10px;
+        text-align: center;
+    }
+
+
+    .otp-input-fields {
+        margin: 25px auto 10px;
+        background-color: white;
+        max-width: 400px;
+        width: auto;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .otp-input-fields input {
+            height: 45px;
+            width: 50px;
+            background-color: transparent;
+            border-radius: 4px;
+            text-align: center;
+            outline: none;
+            box-shadow: 0 0 7px -4px rgba(0,0,0,0.5) !important;
+            font-size: 20px;
+            color: #000;
+            border: 1px solid #d4d3d3;
+        }
+
+            .otp-input-fields input::-webkit-outer-spin-button, .otp-input-fields input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            .otp-input-fields input[type=number] {
+                -moz-appearance: textfield;
+            }
+
+            .otp-input-fields input:focus {
+                border-width: 2px;
+                border-color: #21bec6;
+                font-size: 20px;
+            }
+</style>

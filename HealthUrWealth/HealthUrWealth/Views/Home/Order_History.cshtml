@@ -1,0 +1,409 @@
+﻿@using DAL;
+@model IEnumerable<Utility.UserProductTransaction>
+@{
+    ViewBag.Title = "Order_History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+    db_Zon_HuwEntities context = new db_Zon_HuwEntities();
+    long paymentid = Model.FirstOrDefault().PaymentTransactionId;
+    var paymenttransactiondata = context.PaymentTransactions.Where(x => x.PaymentTransactionId == paymentid).FirstOrDefault();
+}
+<input type="hidden" value="@paymenttransactiondata.TxnStatus" id="transactionmessage" />
+<div class="main-content" id="MainContent">
+    <section id="breadcrumbs" class=" breadcrumbbg">
+        <div class="breadcrumbwrapper">
+            <div class="container">
+                <div class="breadcrumbtitle">
+                    <h1>Order History</h1>
+                    <nav>
+                        <ol class="breadcrumb" itemscope itemtype="">
+                            <li itemprop="itemlistelement" itemscope itemtype="">
+                                <a href="../../../Home/index" title="Back to the frontpage" itemprop="item">
+                                    <span itemprop="name">Home</span>
+                                </a>
+                                <meta itemprop="position" content="1" />
+                            </li>
+
+                            <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                                <span itemprop="item"><span itemprop="name">Order Details</span></span>
+                                <meta itemprop="position" content="2" />
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div id="shopify-section-cart-template" class="shopify-section">
+        <div class="container" data-section-id="cart-template" data-section-type="cart-template">
+            <div class="row">
+                <!-- if no items are in cart it shows the text-->
+                <div class="empty-page-content hide">
+                    <h2 class="page-title">Your cart</h2>
+                    <div class="">
+                        <p class="alert alert-warning">Your cart is currently empty.</p>
+                        <div class="cookie-message">
+                            <p>Enable cookies to use the shopping cart</p>
+                        </div>
+                        <a href="../../Home/index" class="btn btn--has-icon-after cart__continue-btn">Continue shopping<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon--wide icon-arrow-right" viewBox="0 0 20 8"><path d="M15.186.445c.865.944 1.614 1.662 2.246 2.154.631.491 1.227.857 1.787 1.098v.44a9.933 9.933 0 0 0-1.875 1.196c-.606.485-1.328 1.196-2.168 2.134h-.752c.612-1.309 1.253-2.315 1.924-3.018H.77v-.986h15.577c-.495-.632-.84-1.1-1.035-1.406-.196-.306-.486-.843-.87-1.612h.743z" fill="#000" fill-rule="evenodd" /></svg></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12 text-center-xs">
+                    <h4>
+                        <span class="text-pink"> <strong> Order ID:</strong></span> <span class="text-blue"> @Model.FirstOrDefault().PaymentTransactionId</span>
+                    </h4>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-12 text-right  text-center-xs">
+                    <h4>
+                        <span class="text-pink"> <strong>Order Date: </strong></span> <span class="text-blue"> @Model.FirstOrDefault().CreatedOn</span>
+                    </h4>
+                </div>
+                @if (paymenttransactiondata.ShipmentId != null && paymenttransactiondata.Delivered != true)
+                {
+                    if (paymenttransactiondata.CourierName == "Delhivery")
+                    {
+                        <div class="col-md-6 col-sm-6 col-xs-12 text-center-xs">
+                            <a target="_blank" class="btn btn-blue text-left" href="https://www.delhivery.com/track/#/package/@paymenttransactiondata.ShipmentId"><i class="fa fa-train"></i> Track your order</a>
+                        </div>
+                    }
+                    else if (paymenttransactiondata.CourierName == "Blue Dart")
+                    {
+                        <div class="col-md-6 col-sm-6 col-xs-12 text-center-xs">
+                            <a target="_blank" class="btn btn-blue text-left" href="https://parcelsapp.com/en/tracking/@paymenttransactiondata.ShipmentId"><i class="fa fa-train"></i> Track your order</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-6 col-sm-6 col-xs-12 text-center-xs">
+                            <a target="_blank" class="btn btn-blue text-left" href="https://parcelsapp.com/en/tracking/@paymenttransactiondata.ShipmentId"><i class="fa fa-train"></i> Track your order</a>
+                        </div>
+                    }
+                }
+                <div class="clearfix">
+                    <form action="/cart" method="post" novalidate class="col-xs-12 table-responsive">
+                        <div class="table-responsive">
+                            <table hidden class="table" id="isprescription">
+                                <thead class="bg-gray">
+                                    <tr>
+                                        <th class="text-center">Product</th>
+                                        <th class="text-center">Name</th>
+                                        <th class="text-center">Quantity</th>
+                                        <th class="text-center">Price</th>
+                                        @*@if (Model.FirstOrDefault().UserAddress.StateName == "Telangana")
+                                            {
+                                                <th>CGST</th>
+                                                <th>SGST</th>
+                                            }
+                                            else
+                                            {
+                                                <th>IGST</th>
+                                            }*@
+                                        <th class="text-center">GST</th>
+                                        <th class="text-center font-weight-bold">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (Utility.UserProductTransaction product in Model.ToList())
+                                    {
+                                        <tr class="bg-white">
+                                            <td data-label="Product" class="text-center">
+                                                <a href="@product.Product.ProductImgUrl.Replace("~", ImgUrl)" alt="Universal Whey Protein Chocolate 10">
+                                                    <img class="cart__image" src="@product.Product.ProductImgUrl.Replace("~", ImgUrl)" alt="Universal Whey Protein Chocolate 10">
+                                                </a>
+                                            </td>
+                                            <td data-label="Name" class="">
+                                                <div class="list-view-item__title">
+                                                    <a href="@ApiUrl/product/@product.Product.ProductName.Replace(" ", "-")/@product.Product.ProductId">
+                                                        @product.Product.ProductName
+                                                    </a>
+                                                </div>
+                                            </td>
+
+                                            <td data-label="Quantity" class="text-center">
+                                                @product.Quantity
+                                            </td>
+                                            <td data-label="Price" class="text-center">
+                                                @if (product.Product.GST != null)
+                                                {
+                                                    <span class="money"><i class="fa fa-rupee"></i> @String.Format("{0:0.00}", (product.Product.ProductCost - ((((product.Product.ProductCost) - (((product.Product.ProductCost) * (100 / (100 + product.Product.GST)))))))))</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="money"><i class="fa fa-rupee"></i>@(product.Product.ProductCost)</span>
+
+                                                }
+                                            </td>
+                                            @if (Model.FirstOrDefault().UserAddress.StateName == "Telangana")
+                                            {
+                                                <td data-label="Price" class="cart__price-wrapper cart-flex-item text-center">
+                                                    <span class="money ">CGST: <i class="fa fa-rupee"></i>  <label class="gst">@String.Format("{0:0.00}", ((((product.ProductCost) - (((product.ProductCost) * (100 / (100 + product.Product.GST))))) / 2)))</label></span>
+                                                    <span class="money ">SGST: <i class="fa fa-rupee"></i> <label class="gst"> @String.Format("{0:0.00}", ((((product.ProductCost) - (((product.ProductCost) * (100 / (100 + product.Product.GST))))) / 2)))</label></span>
+
+                                                </td>
+                                                @*<td class="cart__price-wrapper cart-flex-item">
+                                                        <span class="money ">Rs.<label class="gst"> @String.Format("{0:0.00}", ((((product.ProductCost) - (((product.ProductCost) * (100 / (100 + product.Product.GST))))) / 2)))</label></span>
+
+                                                    </td>*@
+                                            }
+                                            else
+                                            {
+                                                <td data-label="IGST" class="cart__price-wrapper cart-flex-item text-center">
+                                                    <span class="money ">IGST: <i class="fa fa-rupee"></i>  <label class="gst">@String.Format("{0:0.00}", ((((product.ProductCost) - (((product.ProductCost) * (100 / (100 + product.Product.GST))))))))</label></span>
+                                                </td>
+                                            }
+                                            <td data-label="Amount" class="text-center">
+                                                <div>
+                                                    <i class="money" id="pcost_1771"></i>
+                                                    <span class="money" id="Pspan_1771"><i class="fa fa-rupee"></i>  @product.ProductCost.ToString("0.##").00</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr class="bg-white">
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+                                        <td class="text-center hidden-xs"><strong> Shipping Charges</strong></td>
+                                        @*@if (Model.Sum(x => x.PaymentTransaction.TxnAmount) != 1100 && Model.Where(y => y.PaymentTransaction.PaymentMode == "Cash On Delivery") != null)
+                                            {*@
+                                        <td data-label="Shipping Charges" class="text-center"><i class="fa fa-rupee"></i> @Convert.ToDecimal(Model.FirstOrDefault().PaymentTransaction.ShippingCharges).ToString("#,##0").00</td>
+
+                                        @*}
+                                            else
+                                            {
+                                                <td class="text-center"><i class="fa fa-rupee"></i>99.00</td>
+
+                                            }*@
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+
+                                        <td class="hidden-xs"></td>
+                                        <td class="text-center hidden-xs"><strong>Totat GST</strong></td>
+                                        <td data-label="Totat GST" class="text-center"><i class="fa fa-rupee"></i> <label id="gsttotal"></label></td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+
+                                        <td class="hidden-xs"></td>
+                                        <td class="text-center hidden-xs"><strong>Coupon</strong></td>
+                                        <td data-label="Coupon" class="text-center"><i class="fa fa-rupee"></i> -(@Convert.ToDecimal(Model.FirstOrDefault().PaymentTransaction.Promo_Code_Amount).ToString("#,##0").00)</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+                                        <td class="hidden-xs"></td>
+
+                                        <td class="hidden-xs"></td>
+                                        <td class="text-center font-weight-bold hidden-xs">Total</td>
+                                        <td data-label="Total" class="text-center font-weight-bold h4">
+                                            <i class="fa fa-rupee"></i> @Convert.ToDecimal(Model.FirstOrDefault().PaymentTransaction.TxnAmount).ToString("#,##0").00
+                                            <small class="text-muted">(Inclusive of all taxes.)</small>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="clearfix shipping-div">
+                    <div class="col-md-5">
+                        <h4 class="text-pink"><strong> Billing Address</strong></h4>
+                        <hr />
+                        <p>@Model.FirstOrDefault().UserAddress.StreetAddress1</p>
+                        <p>@Model.FirstOrDefault().UserAddress.StreetAddress2</p>
+                        <p>@Model.FirstOrDefault().UserAddress.LandMark</p>
+                        <p>@Model.FirstOrDefault().UserAddress.City</p>
+                        <p>@Model.FirstOrDefault().UserAddress.StateName</p>
+                        <p>@Model.FirstOrDefault().UserAddress.PinCode</p>
+                    </div>
+                    <div class="col-md-2">&nbsp;</div>
+                    <div class="col-md-5">
+                        <h4 class="text-pink"><strong> Shipping Address</strong></h4>
+                        <hr />
+                        <p>@Model.FirstOrDefault().UserAddress.StreetAddress1</p>
+                        <p>@Model.FirstOrDefault().UserAddress.StreetAddress2</p>
+                        <p>@Model.FirstOrDefault().UserAddress.LandMark</p>
+                        <p>@Model.FirstOrDefault().UserAddress.City</p>
+                        <p>@Model.FirstOrDefault().UserAddress.StateName</p>
+                        <p>@Model.FirstOrDefault().UserAddress.PinCode</p>
+                    </div>
+                </div>
+                <div class="table-responsive col-md-12 clearfix pt20 pb10">
+                    <table class="table">
+                        <thead class="bg-gray">
+                            <tr>
+                                <th>Order Date</th>
+                                <th>Order Status</th>
+                                <th>Transaction Status</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-top bg-white">
+                                <td data-label="Order Date">@Model.FirstOrDefault().CreatedOn</td>
+
+
+                                @if (Model.FirstOrDefault().PaymentTransaction.Delivered == true)
+                                {
+                                    <td data-label="Order Status"><span class="text-success font-weight-bold">Delivered</span></td>
+                                }
+                                else if (Model.FirstOrDefault().PaymentTransaction.Dispatched == true)
+                                {
+                                    <td data-label="Order Status"><span class="text-warning font-weight-bold">Dispatched</span></td>
+                                }
+                                else if (Model.FirstOrDefault().PaymentTransaction.Pickup == true)
+                                {
+                                    <td data-label="Order Status"><span class="text-warning font-weight-bold">Waiting for Pickup</span></td>
+                                }
+                                else if (Model.FirstOrDefault().PaymentTransaction.Authorized == true)
+                                {
+                                    <td data-label="Order Status"><span class="text-warning font-weight-bold">Ready to Ship</span></td>
+                                }
+                                else
+                                {
+                                    <td data-label="Order Status"><span class="text-info font-weight-bold">Pending</span></td>
+                                }
+
+                                @if (Model.FirstOrDefault().PaymentTransaction.TxnStatus == "SUCCESS")
+                                {
+                                    <td data-label="Transaction Status">
+                                        <span class="text-success"><strong>Success</strong></span>
+                                        <span class="text-danger hide"><strong>Failure</strong></span>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td data-label="Transaction Status">
+                                        <span class="text-success hide"><strong>Success</strong></span>
+                                        <span class="text-danger"><strong>Failure</strong></span>
+                                    </td>
+                                }
+
+                                <td data-label="Message">@Model.FirstOrDefault().PaymentTransaction.TxnMessage</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                @*<div class="col-xs-12 text-center pb25">
+                        <a href="javascript:;" class="btn btn-primary">Track Order</a>
+                        <a href="javascript:;" class="btn btn-primary bg-blue">Continue</a>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="model-popup">
+    <!--   Popup Cart -->
+    <div class="popup_cart bg_1 modal-pu pu-cart">
+        <div class="popup_content">
+            <div class="container a-center">
+                <div class="popup_inner">
+                    <a class="popup_close close-pu" href="#" title=""><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 37 40"><path d="M21.3 23l11-11c.8-.8.8-2 0-2.8-.8-.8-2-.8-2.8 0l-11 11-11-11c-.8-.8-2-.8-2.8 0-.8.8-.8 2 0 2.8l11 11-11 11c-.8.8-.8 2 0 2.8.4.4.9.6 1.4.6s1-.2 1.4-.6l11-11 11 11c.4.4.9.6 1.4.6s1-.2 1.4-.6c.8-.8.8-2 0-2.8l-11-11z" /></svg></a>
+                    <div class="product-image">
+                        <img alt="" src="/assets/images/ajax-loader.gif?9038102038869987593" style="max-width:100px; height:auto" />
+                    </div>
+                    <div class="product-info">
+                        <p class="product-name"></p>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="window.location='cart.html'">View Cart</button>
+                            <button class="btn btn-primary" onclick="window.location='account/login3024.html'">Check out</button>
+                        </div>
+                    </div>
+                    <div class="mesenger-noty"> <p class="success-message btn-cart">Added To Your Shopping Cart!</p></div>
+                </div>
+            </div>
+            <div class="popup_bg">&nbsp;</div>
+        </div>
+    </div>
+    <!--   Newleter -->
+    <!--   Loading Icon -->
+    <div class="ss-loading" style="display: none;"></div>
+</div>
+<div class="clearfix" id="quickview-template" style="display:none">
+    <div class="overlay"></div>
+    <div class="content clearfix">
+        <a href="javascript:void(0)" class="close-quickview"><i class="fa fa-remove"></i></a>
+        <div class="row">
+            <div class="qv-left product-img-box col-md-5">
+                <div class="quickview-image"></div>
+                <div class="more-view-wrapper">
+                    <ul class="product-photo-thumbs owl-carousel"></ul>
+                </div>
+            </div>
+            <div class="qv-right product-shop col-md-7">
+                <div class="product-item">
+                    <h2 class="product-title"><a>&nbsp;</a></h2>
+                    <div class="box-price">
+                        <span class="price price-new"></span>
+                        <span class="compare-price price-old"></span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-inventory">
+                            <label>Availability</label>
+                            <span></span>
+                        </p>
+                        <p class="product-type">
+                            <label>Product type</label>
+                            <span></span>
+                        </p>
+                        <p class="product-vendor">
+                            <label>Vendor</label>
+                            <span></span>
+                        </p>
+                    </div>
+                    <p class="product-description"></p>
+                    <div class="details clearfix">
+                        <form action="#" method="post" class="variants">
+                            <select name='id' style="display:none"></select>
+                            <div class="product-variants clearfix">
+
+                            </div>
+                            <div class="add-to-box clearfix">
+                                <div class="total-price">
+                                    <label>Subtotal</label><span class="money"></span>
+                                </div>
+                                <div class="wrap-qty">
+                                    <label>Qty:</label>
+                                    <div class="qty-set">
+                                        <input type="text" name="quantity" value="1" class="quantity">
+                                        <div class="inc button">+</div>
+                                        <div class="dec button">-</div>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" class="btn add-to-cart-btn" data-variants_id="">Add to cart</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        if ($('#transactionmessage').val() == 'prescription_pending') {
+            $('#isprescription').hide();
+        }
+        else {
+            $('#isprescription').show();
+        }
+    })
+    var sum = 0;
+    $('.gst').each(function () {
+        sum += parseFloat($(this).text());  // Or this.innerHTML, this.innerText
+    })
+    $('#gsttotal').text(sum);
+</script>

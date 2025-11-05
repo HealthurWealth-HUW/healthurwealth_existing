@@ -1,0 +1,1089 @@
+﻿@model IEnumerable<Utility.UserProductTransaction>
+
+@{
+    ViewBag.Title = "Cart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+<div class="main-content" id="MainContent">
+    <section id="breadcrumbs" class=" breadcrumbbg">
+        <div class="breadcrumbwrapper">
+            <div class="container">
+                <div class="breadcrumbtitle">
+                    <h1>Cart</h1>
+                    <nav>
+                        <ol class="breadcrumb">
+                            <li>
+                                <a href="/">
+                                    <span>Home</span>
+                                </a>
+                            </li>
+                            <li class="active">
+                                <span><span>Cart Details</span></span>
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="shopify-section-cart-template" class="shopify-section">
+        <div class="container" data-section-id="cart-template" data-section-type="cart-template">
+            @*removed for _cart*@
+           
+            <div id="divcontent">
+                @Html.Partial("~/Views/Shared/_Cart.cshtml", Model)
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+
+<!-- top products -->
+<div id="shopify-section-1510113846214" class="shopify-section home-section clearfix mb-5 pb-5">
+    <div class="featured product wrap-products-slider products-list widget-product-carousel">
+        <div class="container">
+            <div class="inner-line products-listing grid">
+                <div class="row product-layout">
+                    <div class="mt-5">
+                        <h2 class="text-black">
+                            <span class="animation">
+                                Top Products
+                            </span>
+                            <a href="@ApiUrl/Daily-Care/General-Health/2/5" class="pull-right text-blue"><small style="font-size:80%;font-weight:600;color:#18bbc4;-webkit-text-fill-color:inherit;">View all <i class="fa fa-angle-double-right"></i></small></a>
+                        </h2>
+                        <hr class="row-before">
+                        <div class="wrap style2">
+                            <div class="home-title">
+                                <img class="img-responsive" alt="" src="https://cdn.shopify.com/s/files/1/2435/7365/files/asdasdasd_ad40f17b-316a-4fd1-bc5e-96a1c4465b8a_grande.png?v=1510115087" />
+                                <h2>featured</h2>
+                            </div>
+
+                            <div class="ss-carousel ss-owl banner-carousel">
+                                <div class="owl-carousel"
+                                     data-nav="false"
+                                     data-margin="5"
+                                     data-autoplay="true"
+                                     data-autospeed="3333"
+                                     data-speed="3333"
+                                     data-column1="4"
+                                     data-column2="1"
+                                     data-column3="1"
+                                     data-column4="2"
+                                     data-column5="2">
+                                    @foreach (var item in ViewBag.featuredProducts)
+                                    {
+                                        <div>
+                                            <div class="item product-item">
+
+                                                <div class="product-item" data-id="product-211334266908">
+                                                    <div class="product-item-container grid-view-item   ">
+                                                        <div class="left-block">
+                                                            <div class="product-image-container product-image">
+                                                                <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">
+                                                                    <img class="img-responsive" src="@item.ProductImgUrl.Replace("~", ImgUrl)" alt="@item.ProductName" />
+                                                                    <span class="second-img">
+                                                                        <img class="img-responsive s-img" alt="@item.ProductName" src="@item.ProductImgUrl.Replace("~", ImgUrl)">
+                                                                    </span>
+                                                                </a>
+                                                            </div>
+                                                            @if (item.ProductDiscountPercentage != 0)
+                                                            {
+                                                                <div class="box-label">
+                                                                    <span class="label-product label-sale">
+                                                                        <span class="">Save<br /></span>
+                                                                        @item.ProductDiscountPercentage %
+                                                                    </span>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                        <div class="right-block">
+                                                            <div class="caption">
+                                                                @if (item.ProductName.Length > 30)
+                                                                {
+                                                                    <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName.Substring(0, 30)...</a></h4>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName</a></h4>
+                                                                }
+                                                            <div class="price">
+                                                                <span class="visually-hidden">Regular price</span>
+                                                                <span class="price-new"><span class='money'>Rs. @item.ProductCost</span></span>
+                                                                @if (item.ProductDiscountPercentage != 0)
+                                                                {
+                                                                    <span class="price-old"> <span class='money'>Rs. @item.ProductOriginalCost</span> </span>
+                                                                }
+                                                            </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="clearfix" id="quickview-template" style="display:none">
+    <div class="overlay"></div>
+    <div class="content clearfix">
+        <a href="javascript:void(0)" class="close-quickview"><i class="fa fa-remove"></i></a>
+        <div class="row">
+            <div class="qv-left product-img-box col-md-5">
+                <div class="quickview-image"></div>
+                <div class="more-view-wrapper">
+                    <ul class="product-photo-thumbs owl-carousel"></ul>
+                </div>
+            </div>
+            <div class="qv-right product-shop col-md-7">
+                <div class="product-item">
+                    <h2 class="product-title"><a>&nbsp;</a></h2>
+                    <div class="box-price">
+                        <span class="price price-new"></span>
+                        <span class="compare-price price-old"></span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-inventory">
+                            <label>Availability</label>
+                            <span></span>
+                        </p>
+                        <p class="product-type">
+                            <label>Product type</label>
+                            <span></span>
+                        </p>
+                        <p class="product-vendor">
+                            <label>Vendor</label>
+                            <span></span>
+                        </p>
+                    </div>
+                    <p class="product-description"></p>
+                    <div class="details clearfix">
+                        <form action="#" method="post" class="variants">
+                            <select name='id' style="display:none"></select>
+                            <div class="product-variants clearfix">
+
+                            </div>
+                            <div class="add-to-box clearfix">
+                                <div class="total-price">
+                                    <label>Subtotal</label><span class="money"></span>
+                                </div>
+                                <div class="wrap-qty">
+                                    <label>Qty:</label>
+                                    <div class="qty-set">
+                                        <input type="text" name="quantity" value="1" class="quantity">
+                                        <div class="inc button">+</div>
+                                        <div class="dec button">-</div>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" class="btn add-to-cart-btn" data-variants_id="">Add to cart</button>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*------------------------------------------------------------------------------old code here----------------------------------------------------------------------------*@
+<!-- coupon code hidden div -->
+@*<div class="overlay">
+    <div class="coupon-section">
+        <a href="javascript:;" class="close-btn">x</a>
+        <div class="" id="strbind">*@
+@*<div class="box">*@
+
+@*@{var urlsss = Request.QueryString[];
+        List<Utility.CBC_Data_Tree> imagess =new List<Utility.CBC_Data_Tree>();
+        Utility.CBC_Data_Tree image = imagess.Where(x => x.Prod_ID == ).FirstOrDefault();
+    }
+        @foreach ()
+        {*@
+@*<div class="radio">
+        <label>
+            <input type="radio" name="optradio" id="cash">
+            <h4> Pro21</h4>
+        </label>
+
+    </div>*@
+@*<div class="ml20">
+            <span>Minimum cart value should be more than Rs.249</span><br />
+            <a href="javascript:;" class="text-pink terms"><small>*Terms & Conditions</small></a>
+            <div class="toolti" id="tip">
+                <div class="arrow"></div>
+                <div class="toolti-inner">
+                    *Users need to apply promocode MALLRECHG150 to avail cashback worth Rs.150 on Mobile Recharge.
+
+                    *Users will be eligible for cashback worth Rs.150 as per following terms and conditions.
+
+                    *1) Mobile Recharge - Use unique code to get cashback worth Rs.50 on next 3 Mobile Recharge/Bill Payments.(Min Transaction of Rs.100), valid for 2 months.
+
+                    *Unique promo codes will be shared on registered Mobile Number & Email ID once the product is shipped.
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+@*</div>
+        </div>
+    </div>*@
+@*--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*@
+<!-- coupon code hidden div -->
+<div class="overlay">
+    <div class="coupon-section">
+        <a href="javascript:;" class="close-btn">x</a>
+        <h3><i class="fa fa-certificate text-pink"></i> Apply Offer</h3>
+        <div class="" id="strbind">
+            @*<div class="box">
+                    <p class="text-pink" style="display:none;">In order to avail the benefits of this promotional / offer code, please Login/Sign Up.</p>
+                    <div class="radio">
+                        <label>
+                            <input type="radio" name="optradio" id="cash">
+                            <h4> Pro21</h4>
+                        </label>
+                        <a href="javascript:;" class="text-pink terms pull-right" onclick='termsandconditions()'><small>*T&C Apply</small></a>
+                    </div>
+                    <div class="ml20">
+                        <span>Minimum cart value should be more than Rs.249</span><br />
+                        <div class="toolti" id="tip">
+                            <div class="arrow"></div>
+                            <div class="toolti-inner">
+                                *Users need to apply promocode MALLRECHG150 to avail cashback worth Rs.150 on Mobile Recharge.
+
+                                *Users will be eligible for cashback worth Rs.150 as per following terms and conditions.
+
+                                *1) Mobile Recharge - Use unique code to get cashback worth Rs.50 on next 3 Mobile Recharge/Bill Payments.(Min Transaction of Rs.100), valid for 2 months.
+
+                                *Unique promo codes will be shared on registered Mobile Number & Email ID once the product is shipped.
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+</div>
+<span id="viewbagdata" hidden>@ViewBag.prscis</span>
+<!-- coupon code hidden div -->
+<!-- script for upload button -->
+<script src="~/assets/js/bootstrap-filestyle.min.js"></script>
+
+<!-- link and script for popup gallery -->
+<link href="~/assets/css/magnific-popup.css" rel="stylesheet" />
+<script src="~/assets/js/jquery.magnific-popup.js"></script>
+
+
+<script type="text/javascript">
+    //popup gallery
+    $(document).ready(function () {
+        $('.popup-gallery').magnificPopup({
+            delegate: 'a',
+            type: 'image',
+            tLoading: 'Loading image #%curr%...',
+            mainClass: 'mfp-img-mobile',
+            gallery: {
+                enabled: true,
+                navigateByImgClick: true,
+                preload: [0, 1] // Will preload 0 - before current, and 1 after the current image
+            }
+        });
+    });
+
+
+
+    Shopify.doNotTriggerClickOnThumb = false;
+
+    var selectCallbackQuickview = function (variant, selector) {
+        var productItem = jQuery('.quick-view .product-item');
+        addToCart = productItem.find('.add-to-cart-btn'),
+            productPrice = productItem.find('.price'),
+            comparePrice = productItem.find('.compare-price'),
+            totalPrice = productItem.find('.total-price span');
+
+        if (variant) {
+            if (variant.available) {
+                // We have a valid product variant, so enable the submit button
+                addToCart.removeClass('disabled').removeAttr('disabled').text('Add to cart');
+
+            } else {
+                // Variant is sold out, disable the submit button
+                addToCart.val(window.inventory_text.sold_out).addClass('disabled').attr('disabled', 'disabled');
+            }
+
+
+            productPrice.html(Shopify.formatMoney(variant.price, window.money_format));
+
+
+            var form = jQuery('#' + selector.domIdPrefix).closest('form');
+            for (var i = 0, length = variant.options.length; i < length; i++) {
+                var radioButton = form.find('.swatch[data-option-index="' + i + '"] :radio[value="' + variant.options[i] + '"]');
+                if (radioButton.size()) {
+                    radioButton.get(0).checked = true;
+                }
+            }
+
+
+            /*recaculate total price*/
+            //try pattern one before pattern 2
+            var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+            var unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+
+            if (!unitPriceTextMatch) {
+                regex = /([0-9]+[.|,][0-9]+)/g;
+                unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+            }
+
+            if (unitPriceTextMatch) {
+                var unitPriceText = unitPriceTextMatch[0];
+                var unitPrice = unitPriceText.replace(/[.|,]/g, '');
+                var quantity = parseInt(jQuery('.quick-view input[name=quantity]').val());
+                var totalPrice = unitPrice * quantity;
+
+                var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+                regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                if (!totalPriceText.match(regex)) {
+                    regex = /([0-9]+[.|,][0-9]+)/g;
+                }
+                totalPriceText = totalPriceText.match(regex)[0];
+
+                var regInput = new RegExp(unitPriceText, "g");
+                var totalPriceHtml = jQuery('.quick-view .price').html().replace(regInput, totalPriceText);
+                jQuery('.quick-view .total-price span.money').html(totalPriceHtml);
+            }
+            /*end of price calculation*/
+            Currency.convertAll(window.shop_currency, jQuery('select[name=currencies] option:selected').val(), 'span.money', 'money_format');
+
+            /*begin variant image*/
+            if (variant && variant.featured_image) {
+                var originalImage = jQuery(".quick-view .quickview-image img");
+                var newImage = variant.featured_image;
+                var element = originalImage[0];
+                Shopify.Image.switchImage(newImage, element, function (newImageSizedSrc, newImage, element) {
+                    newImageSizedSrc = newImageSizedSrc.replace(/\?(.*)/, "");
+                    jQuery('.quick-view .more-view-wrapper img').each(function () {
+                        var grandSize = jQuery(this).attr('src');
+                        grandSize = grandSize.replace('compact', 'grande');
+
+                        if (grandSize == newImageSizedSrc) {
+                            jQuery(this).parent().trigger('click');
+                            return false;
+                        }
+                    });
+                });
+            }
+            /*end of variant image*/
+
+        } else {
+            // The variant doesn't exist. Just a safegaurd for errors, but disable the submit button anyway
+            addToCart.text(window.inventory_text.unavailable).addClass('disabled').attr('disabled', 'disabled');
+        }
+    };
+</script>
+<script src="~/assets/js/owl.carousel.min9c9b.js" type="text/javascript"></script>
+<script type="text/javascript">
+    jQuery(document).ready(function ($) {
+        var currentAjaxRequest = null;
+        var searchForms = $('form[action="/search"]').css('position', 'relative').each(function () {
+            var input = $(this).find('input[name="q"]');
+            var offSet = input.position().top + input.innerHeight();
+            $('<ul class="box-results"></ul>').css({ 'position': 'absolute', 'left': '0px', 'top': offSet }).appendTo($(this)).hide();
+            input.attr('autocomplete', 'off').bind('keyup change', function () {
+                var term = $(this).val();
+                var form = $(this).closest('form');
+                var searchURL = '/search?type=product&q=' + term;
+                var resultsList = form.find('.box-results');
+                if (term.length >= 3 && term != $(this).attr('data-old-term')) {
+                    $(this).attr('data-old-term', term);
+                    if (currentAjaxRequest != null) currentAjaxRequest.abort();
+                    currentAjaxRequest = $.getJSON(searchURL + '&view=json', function (data) {
+                        resultsList.empty();
+                        if (data.results_count == 0) {
+                            resultsList.hide();
+                        } else {
+                            $.each(data.results, function (index, item) {
+                                var link = $('<a></a>').attr('href', item.url);
+                                link.append('<span class="thumbnail"><img src="' + item.thumbnail + '" /></span>');
+                                link.append('<span class="title_name">' + item.title + '</span>');
+                                link.wrap('<li></li>');
+                                resultsList.append(link.parent());
+                            });
+                            if (data.results_count > 5) {
+                                resultsList.append('<li class="a-center"><span class="btn btn-results"><a href="' + searchURL + '"> All Results (' + data.results_count + ')</a></span></li>');
+                            }
+                            resultsList.fadeIn(200);
+                        }
+                    });
+                }
+            });
+        });
+        $('body').bind('click', function () {
+            $('.box-results').hide();
+        });
+    })
+</script>
+<script>
+    function RemoveProduct(dis) {
+        $.ajax({
+            url: '../../Home/RemoveProductFromCartAjax?ProductId=' + dis,
+            type: 'GET',
+            success: function (data) {
+
+                $('#divcontent').empty();
+                $('#divcontent').append(data);
+                GetImagefromsession();
+                //window.location.href = "../../Home/Cart";
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+    }
+</script>
+<script>
+    function removecashbackcoup() {
+        window.location.href = "../../Home/Cart";
+    }
+</script>
+<script>
+    function Addcoupondata(dis) {
+
+        $.ajax({
+            url: '../../Home/Addcoupondata?dis=' + dis,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                $('#strbind').html('');
+
+                $('#strbind').append(data);
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+    }
+</script>
+<script>
+    var selectedcoupon = "";
+    var productid = ""
+    $(document).ready(function () {
+        $(".cashbacktextboxes").focusin(function () {
+            $(this).css("background-color", "#FFFFCC");
+            //selectedcoupon = $(this).attr('id');
+
+            //$("#checkboxidselected").text() = selectedcoupon;
+            //alert(selectedcoupon);
+            //alert('in');
+        });
+        $(".cashbacktextboxes").focusout(function () {
+            $(this).css("background-color", "#FFFFFF");
+            selectedcoupon = $(this).val();
+            productid = $(this).attr('id');
+            $("#testing1").val(selectedcoupon);
+            $("#testing2").val(productid);
+            CashbackCoups(selectedcoupon, productid);
+            //alert(selectedcoupon);
+            //alert('out');
+        });
+    });
+    function CashbackCoups(selectedcoupon, productid) {
+        //var coupon = $('#txtCouponCode').val();
+        //foreach(Utility.UserProductTransaction cart in Model)
+        //{
+
+        //}
+        //alert('jjjj');
+        $.ajax({
+            url: '../../Home/CashbackCoups?selectedcoupon=' + selectedcoupon + '&productid=' + productid,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                //alert(data);
+                //alert(productid);
+                if (data != 0 && data.warningmsg == "") {
+                    $("#offer_" + productid).show();
+                    $("#label_" + productid).show();
+                    $("#addoffer_" + productid).hide();
+                    $(".cashbacktextboxes").show();
+                    $("#label_" + productid).text("Cashback amount: Rs." + data.cashbackamountt + " >");
+
+                }
+                else {
+                    alert(data.warningmsg);
+                    $(".cashbacktextboxes").hide();
+                }
+
+                //window.location.href = "../../Home/Cart";
+            },
+            error: function (x, y, z) {
+                alert('invalid coupon');
+            }
+        });
+    }
+</script>
+
+<script>
+    function Applycashback(cashback, id) {
+        //alert(cashback);
+        //alert(id);
+        var productid = id;
+        $("#" + productid).val(cashback);
+        $('.coupon-section, .overlay').hide();
+        $("#" + productid).focusin();
+        $("#" + productid).focusout();
+    }
+    //function Applycashback() {
+    //$('input:radio').click(function () {
+    //    console.log($(this).attr('name'));
+    //    //}); $(document).ready(function() {
+    //    $("input:radio").change(function () {
+    //        var name1 = this.name;
+    //        var val1 = this.value;
+    //        alert(name1 + val1);
+    //    });
+    //});
+
+</script>
+
+<script>
+   
+    //stabilize_for_addtocarttwiceissue
+    //$(document).ready(function () {
+    //    $("#stabilize_for_addtocarttwiceissue").click();
+    //});
+    //function addtocarttwiceissue(Id, Quantity, Cost) {
+    //    $.ajax({
+    //        url: '../../Home/addtocarttwiceissueajax?change=-1&ProductId=' + Id + '&Quantity=' + Quantity,
+    //        type: 'GET',
+    //        dataType: 'json',
+    //        success: function (data) {
+    //            window.location.href = "../../Home/Cart";
+    //        },
+    //        error: function (x, y, z) {
+
+    //        }
+    //    });
+    //}
+   
+</script>
+
+<script>
+    var id1 = "";
+    function updatePricing(id, qt, cost) {
+
+
+        id1 = id
+
+        //try pattern one before pattern 2
+        var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+        var unitPriceTextMatch = jQuery('.product .price').text().match(regex);
+
+        if (!unitPriceTextMatch) {
+            regex = /([0-9]+[.|,][0-9]+)/g;
+            unitPriceTextMatch = jQuery('.product .price').text().match(regex);
+        }
+
+        if (unitPriceTextMatch) {
+            var unitPriceText = unitPriceTextMatch[0];
+            var unitPrice = $('#hdnProductCost').val();
+            var quantity = parseInt(jQuery('#qty').val());
+            var totalPrice = unitPrice * quantity;
+
+            var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+            regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+            if (!totalPriceText.match(regex)) {
+                regex = /([0-9]+[.|,][0-9]+)/g;
+            }
+            totalPriceText = totalPriceText.match(regex)[0];
+
+            var regInput = new RegExp(unitPriceText, "g");
+            var totalPriceHtml = jQuery('.product .price').html().replace(regInput, totalPriceText);
+
+            jQuery('.product .total-price span.money').html(totalPriceHtml);
+        }
+
+        //alert(id);
+        //alert(qt);
+        var i = cost;
+        var q = $('#qty_' + id).val();
+        var val = qt;
+        // alert(val);
+
+        if (val >= parseInt(q)) {
+            var price = i * parseInt(q);
+            $('#Pspan_' + id).hide();
+            $('#pcost_' + id).text(price);
+        }
+        else {
+            $('#qty_' + id).val(parseInt(q) - 1);
+            $('#divIncrease_' + id).hide();
+        }
+
+    }
+    jQuery('#qty_' + id1).on('change', updatePricing);
+
+    function updatePricing1(id, qt, cost) {
+        //alert();
+        //try pattern one before pattern 2
+        var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+        var unitPriceTextMatch = jQuery('.product .price').text().match(regex);
+
+        if (!unitPriceTextMatch) {
+            regex = /([0-9]+[.|,][0-9]+)/g;
+            unitPriceTextMatch = jQuery('.product .price').text().match(regex);
+        }
+
+        if (unitPriceTextMatch) {
+            var unitPriceText = unitPriceTextMatch[0];
+            var unitPrice = $('#hdnProductCost').val();
+            var quantity = parseInt(jQuery('#qty').val());
+            var totalPrice = unitPrice * quantity;
+
+            var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+            regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+            if (!totalPriceText.match(regex)) {
+                regex = /([0-9]+[.|,][0-9]+)/g;
+            }
+            totalPriceText = totalPriceText.match(regex)[0];
+
+            var regInput = new RegExp(unitPriceText, "g");
+            var totalPriceHtml = jQuery('.product .price').html().replace(regInput, totalPriceText);
+
+            jQuery('.product .total-price span.money').html(totalPriceHtml);
+        }
+
+        //alert(id);
+        //alert(qt);
+        var i = cost;
+        var q = $('#qty_' + id).val();
+        var val = qt;
+        //alert(val);
+
+        $('#divIncrease_' + id).show();
+        if (parseInt(q) != 0) {
+            var price = i * parseInt(q);
+            //alert(q);
+            $('#Pspan_' + id).hide();
+            $('#pcost_' + id).text(price);
+        }
+    }
+    jQuery('#qty_' + id1).on('change', updatePricing1);
+</script>
+<script>
+    function termsandconditions() {
+        if ($("#termsandconditions").is(":visible")) {
+            $("#termsandconditions").hide();
+        }
+        else {
+            $("#termsandconditions").show();
+        }
+    }
+</script>
+<script>
+    function AddCouponCode() {
+        var coupon = $('#txtCouponCode').val();
+        $.ajax({
+            url: '../../Home/AddCouponCode?CouponCode=' + coupon,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                confirm(data);
+                window.location.href = "../../Home/Cart";
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+    }
+    $(document).ready(function () {
+        //alert('fd');
+        GetImagefromsession();
+
+
+    });
+    $('#files').change(function () {
+        ajaxforimages();
+
+        $('#beforevalidate').hide();
+        $('#aftervalidate').show();
+
+    });
+    /*$('#files').change(function ()*/
+    function ajaxforimages() {
+
+        // Checking whether FormData is available in browser
+        if (window.FormData !== undefined) {
+
+            var fileUpload = $("#files").get(0);
+            var files = fileUpload.files;
+
+            // Create FormData object
+            var fileData = new FormData();
+
+            // Looping over all files and add it to FormData object
+            for (var i = 0; i < files.length; i++) {
+                fileData.append(files[i].name, files[i]);
+            }
+
+            // Adding one more key to FormData object
+            //fileData.append('username', 'Manas');
+            //var coupon = $('#txtCouponCode').val();
+
+            $.ajax({
+                url: '../../Home/Cartss',
+                type: "POST",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: fileData,
+                success: function (result) {
+
+                    $('#strrbind').html('');
+                    $('#strrbind').append(result);
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+        else {
+            alert("FormData is not supported.");
+        }
+    };
+
+
+
+    $('#list').on('click', '.remove_img_preview', function () {
+        $(this).parent('span').remove();
+
+        //this is not working...
+        var i = array.indexOf($(this));
+        if (i != -1) {
+            array.splice(i, 1);
+        }
+        // tried this too:
+        //$(this).parent('span').splice( 1, 1 );
+
+        count--;
+    });
+
+    function RemoveImage() {
+        $('#beforevalidate').show();
+        $('#aftervalidate').hide();
+        $.ajax({
+            url: '../../Home/RemoveImages',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                confirm(data);
+
+                //window.location.href = "../../Home/Cart";
+            },
+            error: function (x, y, z) {
+
+            }
+
+
+        });
+        GetImagefromsession();
+    }
+    function IncreaseQuantity(Id, Quantity, Cost) {
+        $.ajax({
+            url: '../../Home/UpdateProductCartQtyajax?change=1&ProductId=' + Id + '&Quantity=' + Quantity,
+            type: 'GET',
+            success: function (data) {
+                //window.location.href = "../../Home/Cart";
+                $('#divcontent').empty();
+                $('#divcontent').append(data);
+                GetImagefromsession();
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+    }
+    function DecreaseQuantity(Id, Quantity, Cost) {
+        $.ajax({
+            url: '../../Home/UpdateProductCartQtyajax?change=-1&ProductId=' + Id + '&Quantity=' + Quantity,
+            type: 'GET',
+            success: function (data) {
+                $('#divcontent').empty();
+                $('#divcontent').append(data);
+                GetImagefromsession();
+                //window.location.href = "../../Home/Cart";
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+    }
+    function GetImagefromsession() {
+        var i = $('#viewbagdata').text();
+        var o = $('#validateforimageexist').text();
+        if (i == "True") {
+            //alert(o);
+            if (o == 0) {
+                $('#beforevalidate').show();
+                $('#aftervalidate').hide();
+            }
+            else {
+                $('#beforevalidate').hide();
+                $('#aftervalidate').show();
+            }
+        }
+        else {
+            $('#beforevalidate').hide();
+            $('#aftervalidate').show();
+        }
+        $.ajax({
+            url: '../../Home/GetImagefromsession',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                //confirm(data);
+                $('#strrbind').html('');
+                $('#strrbind').append(data);
+                //window.location.href = "../../Home/Cart";
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+    }
+
+    function validate() {
+        alert('Please Upload Prescription')
+    }
+    function RemoveoneImage(Image) {
+
+        //window.location.href = "../../Home/Removeoneimage?Imgvalue=" + rimg;
+
+        $.ajax({
+            url: '../../Home/Removeoneimage?Imgvalue=' + Image,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                //confirm(data);
+                //window.location.href = "../../Home/Cart";
+
+            },
+            error: function (x, y, z) {
+
+            }
+        });
+        GetImagefromsession();
+    }
+</script>
+
+<!-- coupon script -->
+<script type="text/javascript">
+    $('.coupon-section, .overlay').hide();
+    $(document).ready(function () {
+        $('.btn-coupon').click(function () {
+            //alert('hi');
+            $('.overlay, .coupon-section').show();
+            $('body').css({ 'overflow': 'hidden' });
+            var id = $(this).attr("data-internalid");
+            Addcoupondata(id);
+        });
+
+        //close section
+        $('.close-btn').click(function () {
+            $('.overlay, .coupon-section').hide();
+            $('body').css({ 'overflow': 'auto' });
+        });
+
+        $('.terms').click(function () {
+
+            $('.toolti').slideToggle();
+        });
+        $('.toolti').hide();
+
+    });
+</script>
+<script type="text/javascript">
+    function onclicks(id) {
+        //alert('hi');
+        $('.overlay, .coupon-section').show();
+        $('body').css({ 'overflow': 'hidden' });
+        //var id = $(this).attr("data-internalid");
+        Addcoupondata(id);
+    };
+
+    //close section
+    $('.close-btn').click(function () {
+        $('.overlay, .coupon-section').hide();
+        $('body').css({ 'overflow': 'auto' });
+    });
+
+    $('.terms').click(function () {
+
+        $('.toolti').slideToggle();
+    });
+    $('.toolti').hide();
+
+
+</script>
+<script>
+    $(document).ready(function () {
+        var old_url = $(location).attr("href");
+        var newurl = old_url.substring(0, old_url.indexOf('?'));
+        var x = old_url.includes('?');
+        if (old_url.includes('?')) {
+            history.pushState(null, '', '/home/cart');
+        }
+    });
+</script>
+<style>
+    .overlay {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        background: rgba(0,0,0,.4);
+        font-weight: 400;
+        overflow-y: auto;
+    }
+
+        .overlay::-webkit-scrollbar {
+            display: none;
+        }
+
+    .thumb {
+        width: 100px;
+        height: 85px;
+        margin: 0.2em -0.7em 10px 0;
+        transition: transform .2s;
+        z-index: 1000;
+    }
+
+    .remove_img_preview {
+        position: relative;
+        top: -35px;
+        right: 5px;
+        background: black;
+        color: white;
+        border-radius: 50px;
+        font-size: 0.9em;
+        padding: 0 5px 0;
+        text-align: center;
+        cursor: pointer;
+    }
+
+        .remove_img_preview:before {
+            content: "×";
+        }
+
+    button.mfp-close, button.mfp-arrow {
+        background: transparent !important;
+    }
+
+    .group-span-filestyle label.btn {
+        padding-top: 10px;
+    }
+
+    .imgup {
+        position: relative;
+        display: inline-block;
+        width: 120px;
+        margin: 12px 0 10px 15px;
+    }
+
+        .imgup img {
+            width: 100%;
+            height: 80px;
+            transition: transform .2s;
+        }
+
+        .imgup .btn {
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            padding: 2px 8px;
+            border-radius: 50%;
+        }
+
+    .btn-red {
+        background: #f7515b;
+    }
+
+    .mfp-close {
+        display: none !important;
+    }
+    /*.zoom:hover {
+                            transform: scale(1.5);
+                        }*/
+    .toolti {
+        display: none;
+    }
+
+    .toolti-inner {
+        padding: .25rem .5rem;
+        color: #000;
+        background-color: #fff;
+        border-radius: .25rem;
+    }
+
+    .toolti .arrow {
+        position: absolute;
+        display: block;
+        width: .8rem;
+        height: .4rem;
+        left: 46px;
+        bottom: 0;
+    }
+
+        .toolti .arrow::before {
+            position: absolute;
+            content: "";
+            border-color: transparent;
+            border-style: solid;
+            bottom: 20px;
+            /*border-width: .4rem .4rem 0;
+                                border-top-color: #000;*/
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 5px solid #f1f1f1;
+        }
+
+    .toolti {
+        position: relative;
+        z-index: 1070;
+        display: block;
+        margin: 0;
+        top: 5px;
+        left: 0;
+        border: 1px solid #f1f1f1;
+        border-radius: 5px;
+        font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: left;
+        text-align: start;
+        text-decoration: none;
+        text-shadow: none;
+        text-transform: none;
+        letter-spacing: normal;
+        word-break: normal;
+        word-spacing: normal;
+        white-space: normal;
+        line-break: auto;
+        font-size: 11px;
+        word-wrap: break-word;
+        /*opacity: 0;*/
+    }
+</style>

@@ -1,0 +1,591 @@
+﻿@{
+    ViewBag.Title = "Mmh";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+}
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Order Medicines</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope itemtype="">
+                        <li itemprop="itemlistelement" itemscope itemtype="">
+                            <a href="../index.html" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope itemtype="">
+                            <span itemprop="item"><span itemprop="name">Order Medicines</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="main-content login-17" id="MainContent">
+    <div class="container">
+        <div class="wraper-inner">
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="col-lg-8 col-xs-12 row login-box-6">
+                        <div class="col-lg-5 col-md-12 col-sm-12 col-pad-0 bg-img align-self-center none-992">
+                            <a href="javascript:;">
+                                <img src="/assets/images/mm-logo.png" class="logo" alt="logo">
+                            </a>
+                            <p class="mb-4">A leading pharmacy wholesale and retail medical shop.</p>
+                            <!-- <a href="javascript:;" class="btn-outline">View More</a>
+                             <ul class="social-list clearfix">
+                                 <li><a href="https://www.facebook.com/pages/MukeshMedicalHall/167204543310819" target=_blank"><i class="fa fa-facebook"></i></a></li>
+                                 <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+
+                                 <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                             </ul>-->
+                            <h5 class="font-weight-bold text-white  font-14">
+                                <img src="/assets/images/offer-icon.png" alt="offer icon" class="img-resonsive"> Get upto 20% off on medicines
+                            </h5>
+                        </div>
+                        <div class="col-lg-7 col-md-12 col-sm-12 col-pad-0 align-self-center">
+                            <form action="../../Home/Mmh" method="post" enctype="multipart/form-data">
+                                <div class="login-inner-form">
+                                    <div class="details">
+                                        <h3 class="title">Order Medicines</h3>
+
+                                        <!-- step 1-->
+
+                                        <div class="step1">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" required name="Name" id="Name" placeholder="Full Name" />
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" required name="Mobile" id="Mobile" maxlength="10" onkeyup="Getaddress(this)" placeholder="Mobile Number" onkeypress="return (event.charCode !=8 && event.charCode ==0 || ( event.charCode == 46 || (event.charCode >= 48 && event.charCode <= 57)))" />
+                                            </div>
+                                            <div class="form-group error text-left font-14" style="display:none;">
+                                                <span style="color:red;">You entered Name/Mobile Number are incorrect/invalid.</span>
+                                            </div>
+                                            <div class="form-group">
+                                                <button type="button" class="btn-md btn-theme btn-block con1">Continue</button>
+                                            </div>
+                                        </div>
+                                        <!-- step 1 ends -->
+                                        <!-- step 2-->
+                                        <div class="step2">
+                                            <p>&nbsp;</p>
+
+                                            <div class="form-group row">
+                                                <div class="col-lg-6 mb-3">
+                                                    <a href="javascript:;" class="btn-md btn-danger btn-block con2"><i class="fa fa-upload"></i>&nbsp; Upload Prescription</a>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <a href="javascript:;" class="btn-md btn-theme btn-block b-all con3"><i class="fa fa-pencil-square-o"></i> No Prescription?</a>
+                                                </div>
+                                            </div>
+                                            <div class="form-group"  id="trackorderbutton" style="display:none;">
+                                                <a href="javascript:;" class="btn-md bg-white-smoke btn-block b-all con4"><i class="fa fa-file"></i> Track Your Orders</a>
+                                            </div>
+                                            <div class="form-group">
+                                            </div>
+
+                                        </div>
+                                        <!-- step 2 ends -->
+                                        <!-- step 3-->
+                                        <div class="step3">
+                                            <div class="form-group" id="upload">
+                                                <div class="custom-file mb-3">
+                                                    <input type="file" multiple class="custom-file-input" id="customFile" name="file" accept="image/x-png,image/gif,image/jpeg">
+                                                    <label class="custom-file-label font-14" for="customFile">Upload Prescription</label>
+                                                </div>
+                                                <div class="gallery"></div>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" required name="PatientName" id="" placeholder="Patient Name" />
+                                            </div>
+                                            <div class="form-group" id="enter">
+                                                <textarea name="Orderitems" class="form-control" rows="2" id="orderitems" placeholder="Ordered Items"></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <textarea type="text" class="form-control" placeholder="Address" rows="4" name="Address" id="Address"></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="text" name="Locality" required class="form-control" placeholder="Locality" />
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="number" class="form-control" required name="Pincode" id="Pincode" placeholder="Pincode" />
+                                            </div>
+                                            <div class="form-group text-left font-14">
+                                                <p>Delivery Type</p>
+                                                <label class="radio-inline"><input type="radio" required name="Deliverytype" value="Pickup">Pickup</label>
+                                                <label class="radio-inline"><input type="radio" required name="Deliverytype" value="Delhiver">Deliver</label>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <button type="button" class="btn-md btn-gray btn-block conb2"><i class="fa fa-chevron-left"></i> Back</button>&nbsp;&nbsp;
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <button type="submit" class="btn-md btn-theme btn-block">Submit</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- step 3 ends -->
+                                        <!-- step 4-->
+                                        <!-- step 4 ends -->
+                                        <!-- step 5-->
+                                        <div class="step5">
+                                            <div id="trackpage"></div>
+                                            <div class="form-group">
+                                                <button type="submit" class="btn-gray conb4 text-center btn-lg"><i class="fa fa-chevron-left"></i> Back</button>
+                                            </div>
+                                        </div>
+                                        <!-- step 5 ends -->
+                                        <!--   <div class="step4">
+                                          <div class="form-group">
+                                                  <input type="text" name="Locality" class="form-control" placeholder="Locality" />
+                                              </div>
+                                              <div class="form-group">
+                                                  <input type="number" class="form-control" name="Pincode" id="Pincode" placeholder="Pincode" />
+                                              </div>
+                                              <div class="form-group text-left font-14">
+                                                  <p>Delivery Type</p>
+                                                  <label class="radio-inline"><input type="radio" name="Deliverytype" value="Pickup">Pickup</label>
+                                                  <label class="radio-inline"><input type="radio" name="Deliverytype" value="Delhiver">Deliver</label>
+                                              </div>
+                                               <button type="submit" class="btn-md btn-theme btn-block">Submit</button>
+                                          </div> -->
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<form action="../../Home/Mmh" method="post" enctype="multipart/form-data">
+    <label>Name</label>
+    <input type="text" required name="Name" />
+    <label>Mobile</label>
+    <input type="number" required name="Mobile" onkeyup="Getaddress(this)" />
+    <label>Orderitems</label>
+    <textarea name="Orderitems"></textarea>
+    <label>Prescription</label>
+    <input type="file" name="file" />
+    <label>PatientName</label>
+    <input type="text" name="PatientName" id="" />
+    <label>Address</label>
+    <input type="text" name="Address" id="Address" />
+    <label>Locality</label>
+    <input type="text" name="Locality" />
+    <label>Pincode</label>
+    <input type="number" name="Pincode" id="Pincode" />
+
+    <label>Deliverytype</label>
+    <label>Pickup</label>
+    <input type="radio" required name="Deliverytype" value="Pickup" />
+    <label>Delhiver</label>
+    <input type="radio" required name="Deliverytype" value="Delhiver" />
+    <input type="submit" value="Submit" />
+</form>*@
+<script>
+    function Getaddress(number) {
+        $.ajax({
+            type: "GET",
+            url: '../../Home/getaddress?Mobile=' + number.value,
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                $('#Pincode').val(data.Item2);
+                $('#Address').val(data.Item1);
+            },
+            error: function () {
+            }
+        }); $.ajax({
+            type: "GET",
+            url: '../../Home/Getorders?Mobile=' + number.value,
+            success: function (datas) {
+                $('#trackpage').html(datas);
+                //$('#Address').val(data.Item1);
+                //trackpage
+            },
+            error: function () {
+            }
+        });
+    }
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.step2,.step3,.step4, .step5').hide();
+
+        $('.con1').click(function () {
+
+            if ($('#Name').val() != "" && $('#Mobile').val() != "") {
+                if ($('#Mobile').val().length < 10) {
+                    $('.error').show();
+                }
+                else {
+                    $('.step2').show();
+                    $('.step1, .step3, .step4, .step5').hide();
+                    $('.none-992').show();
+                    $('.col-sm-12.align-self-center').css({ 'width': '' });
+                    $('.login-17 .login-inner-form .details').css({ 'padding': '40px 45px 30px 0' });
+                }
+            }
+            else {
+                if ($('#Name').val() == "" || $('#Mobile').val() == "") {
+                    $('.error').show();
+                }
+            }
+        });
+
+        $('.con2').click(function () {
+            $('#upload').show(); $('#enter').hide();
+            $('#customFile').prop('required', true);
+            $('#orderitems').prop('required', false);
+            $('.step3').show();
+            $('.step1, .step2, .step4, .step5').hide();
+            $('.none-992').show();
+            $('.col-sm-12.align-self-center').css({ 'width': '' });
+            $('.login-17 .login-inner-form .details').css({ 'padding': '40px 45px 30px 0' });
+        });
+
+        $('.conb2').click(function () {
+            $('.step2').show();
+            $('.step1, .step3, .step4, .step5').hide();
+            $('.none-992').show();
+            $('.col-sm-12.align-self-center').css({ 'width': '' });
+            $('.login-17 .login-inner-form .details').css({ 'padding': '40px 45px 30px 0' });
+        });
+        $('.conb3').click(function () {
+            $('.step2').show();
+            $('.step1, .step3, .step4, .step5').hide();
+            $('.none-992').show();
+            $('.col-sm-12.align-self-center').css({ 'width': 'auto' });
+            $('.login-17 .login-inner-form .details').css({ 'padding': '40px 45px 30px 0' });
+        });
+        $('.conb4').click(function () {
+            $('.step2').show();
+            $('.step1, .step3, .step4, .step5').hide();
+            $('.none-992').show();
+            $('.col-sm-12.align-self-center').css({ 'width': '' });
+            $('.login-17 .login-inner-form .details').css({ 'padding': '40px 45px 30px 0' });
+        });
+        $('.con3').click(function () {
+            $('#upload').hide(); $('#enter').show();
+            $('#customFile').prop('required', false);
+            $('#orderitems').prop('required', true);
+            $('.step3').show();
+            $('.step1, .step2, .step4, .step5').hide();
+            $('.none-992').show();
+            $('.col-sm-12.align-self-center').css({ 'width': '' });
+            $('.login-17 .login-inner-form .details').css({ 'padding': '40px 45px 30px 0' });
+
+            //$('.step4').show();
+            //$('.step1, .step2, .step3, .step5').hide();
+        });
+        $('.con4').click(function () {
+            $('.step5').show();
+            $('.step1, .step2, .step3, .step4').hide();
+            $('.none-992').hide();
+            $('.col-sm-12.align-self-center').css({ 'width': '100%' });
+            $('.login-17 .login-inner-form .details').css({ 'padding':'40px 0px 30px 0'});
+        });
+    });
+</script>
+<script>
+    // Add the following code if you want the name of the file appear on select
+    $(".custom-file-input").on("change", function () {
+        var fileName = $(this).val().split("\\").pop();
+        $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+    });
+</script>
+<script>
+    $(function () {
+        // Multiple images preview in browser
+        var imagesPreview = function (input, placeToInsertImagePreview) {
+
+            if (input.files) {
+                var filesAmount = input.files.length;
+
+                for (i = 0; i < filesAmount; i++) {
+                    var reader = new FileReader();
+
+                    reader.onload = function (event) {
+                        $($.parseHTML('<img>')).attr('src', event.target.result).appendTo(placeToInsertImagePreview);
+                    }
+
+                    reader.readAsDataURL(input.files[i]);
+                }
+            }
+
+        };
+
+        $('#customFile').on('change', function () {
+            imagesPreview(this, 'div.gallery');
+        });
+    });
+</script>
+<style>
+    /**** style for new box ****/
+    .carousel-images {
+        padding-top: 100px;
+    }
+
+    #covid-19 .modal-header {
+        padding: 15px;
+        border-bottom: 1px solid #e5e5e5;
+        position: absolute;
+        right: -6px;
+        z-index: 1000;
+        top: -9px;
+    }
+
+    #covid-19 .modal-body {
+        position: relative;
+        padding: 15px 0 35px;
+        background: #fff7b2;
+        min-height: auto;
+    }
+
+    #covid-19 .modal-dialog {
+        margin: 100px auto;
+    }
+
+    /**** style for new box ****/
+    .login-box-6 {
+        margin: 20px 150px 75px 200px;
+        /* max-width: 700px; */
+        border-radius: 10px;
+        box-shadow: 0 0 35px rgba(0, 0, 0, 0.1);
+        background: #fff;
+    }
+
+    .login-17 .bg-img {
+        background-size: cover;
+        /*width: 100%;*/
+        bottom: 0;
+        border-radius: 10px;
+        padding: 80px 30px;
+        background: #0f3f6f;
+        margin: 30px 0;
+        left: -60px;
+        z-index: 999;
+    }
+
+    .align-self-center {
+        -ms-flex-item-align: center !important;
+        align-self: center !important;
+    }
+
+    /*.login-17 .col-pad-0 {
+        padding: 0;
+    }*/
+
+    .login-17 .bg-img .logo {
+        /*height: 30px;*/
+        margin-bottom: 20px;
+    }
+
+    .login-17 .bg-img p {
+        font-size: 15px;
+        color: #e8e8e8;
+        margin-bottom: 30px;
+    }
+
+    .login-17 .btn-outline {
+        border-radius: 3px;
+        padding: 6px 30px 6px 30px;
+        color: #fff;
+        background: #1b548c;
+        letter-spacing: 1px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .login-17 .bg-img .social-list {
+        padding: 0;
+        margin: 35px 0 0;
+    }
+
+        .login-17 .bg-img .social-list li {
+            display: inline-block;
+            font-size: 16px;
+        }
+
+            .login-17 .bg-img .social-list li a {
+                margin: 0 5px;
+                font-size: 20px;
+                color: #1b548c;
+                border-radius: 3px;
+                display: inline-block;
+            }
+
+    .login-17 .login-inner-form {
+        color: #717171;
+        text-align: center;
+    }
+
+        .login-17 .login-inner-form .details {
+            padding: 40px 45px 30px 0;
+        }
+
+        .login-17 .login-inner-form h3 {
+            margin: 0 0 25px;
+            font-size: 22px;
+            font-weight: 400;
+            color: #717171;
+        }
+
+    .form-check {
+        position: relative;
+        display: block;
+        margin-bottom: .5rem;
+    }
+
+    .login-17 .login-inner-form .form-check {
+        float: left;
+        margin-bottom: 0;
+    }
+
+    .login-17 .login-inner-form .checkbox a {
+        font-size: 14px;
+        color: #717171;
+        float: right;
+    }
+
+    .login-17 .login-inner-form .btn-md {
+        cursor: pointer;
+        padding: 10px 0px 8px 5px;
+        /*letter-spacing: 1px; */
+        font-size: 14px;
+        font-weight: 400;
+        height: 45px;
+        border-radius: 3px;
+        <!-- text-transform: uppercase; -->
+    }
+
+    .login-17 .login-inner-form .btn-theme {
+        background: #1b548c;
+        border: none;
+        color: #fff;
+    }
+
+        .login-17 .login-inner-form .btn-theme:hover {
+            background: #194c7d;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.1);
+        }
+
+    .custom-file {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        height: calc(1.5em + .75rem + 2px);
+        margin-bottom: 0;
+    }
+
+    .custom-file-input {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: calc(1.5em + .75rem + 2px);
+        margin: 0;
+        opacity: 0;
+    }
+
+    .custom-file-label {
+        text-align: left;
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1;
+        height: calc(1.8em + .75rem + 2px);
+        padding: .375rem .75rem;
+        font-weight: 400;
+        line-height: 1.9;
+        color: #495057;
+        background-color: #fff;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+    }
+
+        .custom-file-label::after {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 3;
+            display: block;
+            height: calc(1.8em + .75rem);
+            padding: .375rem .75rem;
+            line-height: 1.9;
+            color: #495057;
+            content: "Browse";
+            background-color: #e9ecef;
+            border-left: inherit;
+            border-radius: 0 .25rem .25rem 0;
+        }
+
+    .custom-file-input:lang(en) ~ .custom-file-label::after {
+        content: "Browse";
+    }
+
+    .btn-gray {
+        background: #868585;
+        color: #fff;
+        border: none;
+    }
+
+    .bg-light-gray {
+        background: #f7f7f7;
+        color: #fff;
+    }
+
+    .bg-white-smoke {
+        background: #f0f0f0;
+        color: #134f70;
+    }
+
+    .bg-gray-50 {
+        background: #464646 !important;
+    }
+
+    .font-bold {
+        font-weight: bold;
+    }
+
+    .round-box {
+        position: relative;
+        text-align: center;
+        margin-top: -65px;
+        margin-bottom: 8px;
+    }
+
+        .round-box img {
+            padding: 13px 18px;
+            background: #fff;
+            border-radius: 65%;
+        }
+
+    .box-padd {
+        position: relative;
+    }
+
+    .font-14 {
+        font-size: 14px;
+    }
+    .gallery{
+        margin-bottom:10px;
+    }
+    .gallery img {
+        float: left;
+        width: 33%;
+        height: 120px;
+        object-fit: contain;
+        padding-right: 10px;
+    }
+</style>

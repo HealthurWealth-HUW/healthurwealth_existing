@@ -1,0 +1,126 @@
+﻿@model IEnumerable<Utility.Product>
+
+@{
+    ViewBag.Title = "NewArrivals";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>New Arrivals</h1>
+                <nav>
+                    <ol class="breadcrumb">
+                        <li>
+                            <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
+                                <span>Home</span>
+                            </a>
+
+                        </li>
+                        <li class="active">
+                            <span><span></span>New Arrivals</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</section>
+<div class="container mb-5">
+    <div class="row">
+        <div class="sidebar-overlay"></div>
+        <div class="col-main col-lg-12 col-md-12">
+            <div id="shopify-section-collection-info" class="shopify-section">
+                <a href="javascript:void(0)" class="open-sidebar hidden-lg hidden-md hidden-sm hidden-xs"><i class="fa fa-bars"></i> Sidebar</a>
+                <div class="collection-main">
+                </div>
+            </div>
+            <div id="shopify-section-collection-template" class="shopify-section">
+                <style>
+                    .grid__item--collection-template .grid-view-item__image {
+                        max-height: 345px;
+                    }
+                </style>
+                <div data-section-id="collection-template" data-section-type="collection-template" class="products-collection">
+                    <div class="product-wrapper" id="Collection">
+                        <div class="products-listing products-grid grid row  grid--view-itemss">
+                            @foreach (var data in Model)
+                            {
+                                <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-6 mb-5 pb-4">
+                                    <div class="product-item" data-id="product-211334266908">
+                                        <div class="product-item-container grid-view-item   ">
+                                            <div class="left-block">
+                                                <div class="product-image-container product-image">
+                                                    <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@data.ProductName.Replace(" ","-")/@data.ProductId">
+                                                        @if (data.ProductImgUrl != "")
+                                                        {
+                                                            <img class="img-responsive" src="@data.ProductImgUrl.Replace("~", ImgUrl)" alt="@data.ProductName" />
+                                                            <span class="second-img">
+                                                                <img class="img-responsive s-img" alt="product image" src="@data.ProductImgUrl.Replace("~", ImgUrl)" />
+                                                            </span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <img class="img-responsive" src="/assets/images/medicine-dummy.png" alt="@data.ProductName" style="height:auto;" />
+                                                            <span class="second-img">
+                                                                <img class="img-responsive s-img" alt="@data.ProductName" src="/assets/images/medicine-dummy.png" />
+                                                            </span>
+                                                        }
+                                                    </a>
+                                                    @if (data.Quantity == 0)
+                                                    {
+                                                        <div class="label-info">
+                                                            <span class="label-stock label label2  font-ct">Out Of Stock</span>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                @if (data.ProductDiscountPercentage != 0)
+                                                {
+                                                    <div class="box-label">
+                                                        <span class="label-product label-sale">
+                                                            <span class="hidden">Sale</span>
+                                                            @data.ProductDiscountPercentage %
+                                                            Off
+                                                        </span>
+                                                    </div>
+                                                }
+
+                                            </div>
+                                            <div class="right-block">
+                                                <div class="caption">
+                                                    @if (data.ProductName.Length > 30)
+                                                    {
+                                                        <h4 class="title-product"><a class="product-name" title="@data.ProductName" href="@ApiUrl/product/@data.ProductName.Replace(" ","-")/@data.ProductId">@data.ProductName.Substring(0, 30)...</a></h4>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h4 class="title-product"><a class="product-name" title="@data.ProductName" href="@ApiUrl/product/@data.ProductName.Replace(" ","-")/@data.ProductId">@data.ProductName</a></h4>
+                                                    }
+                                                        <div class="price">
+                                                            <!-- snippet/product-price.liquid -->
+                                                            <span class="visually-hidden">Regular price</span>
+                                                            @if (data.ProductDiscountPercentage != 0)
+                                                            {
+                                                                <span class="price-old"> <span class='money'>@data.ProductOriginalCost</span> </span>
+                                                            }
+                                                            <span class="price-new"><span class='money'>&nbsp;Rs. @data.ProductCost</span></span>
+
+                                                        </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

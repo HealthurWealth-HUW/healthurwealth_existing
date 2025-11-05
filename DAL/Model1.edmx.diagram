@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e2fa86652abe4791a004076b0bdaca68" Name="Diagram1" ZoomLevel="73">
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.AddressType" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.BusinessType" Width="1.5" PointX="3" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Cashback_Coupons" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Cashback_Coups_Transactions" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.CashBackTable" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Category" Width="1.5" PointX="3" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.CBC_Data_Tree" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.CheckOutPaymentTransaction" Width="1.5" PointX="9.75" PointY="62" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.CheckOutUserProductTransaction" Width="1.5" PointX="12" PointY="31.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Configuration" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Content" Width="1.5" PointX="6.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Country" Width="1.5" PointX="10.5" PointY="53.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.def_accesss" Width="1.5" PointX="2.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.FeaturesCategory" Width="1.5" PointX="5.25" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.FeaturesSubCategory" Width="1.5" PointX="7.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Medicines_tbl" Width="1.5" PointX="4.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.NoftifyMe" Width="1.5" PointX="9.75" PointY="24" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.OfflineSale" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.PaymentTransaction" Width="1.5" PointX="12.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.PendingCashBackTable" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.PinCodesInformation" Width="1.5" PointX="14.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Prescription_Upload_tbl" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Processed_By_Info" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.ProductFeature" Width="1.5" PointX="9.75" PointY="19.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.ProductInventory" Width="1.5" PointX="15" PointY="35.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.ProductReview" Width="1.5" PointX="12.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Product" Width="1.5" PointX="7.5" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.ProductsGallery" Width="1.5" PointX="9.75" PointY="38.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.ProductSpecification" Width="1.5" PointX="12.75" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.RelatedProduct" Width="1.5" PointX="9.75" PointY="46.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Remitting_Excel_Data" Width="1.5" PointX="16.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Role" Width="1.5" PointX="8.25" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Routine_Customers_Table" Width="1.5" PointX="6.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.SpecificationType" Width="1.5" PointX="10.5" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.State" Width="1.5" PointX="10.5" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.SubCategory" Width="1.5" PointX="5.25" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.SubProduct" Width="1.5" PointX="9.75" PointY="49.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.SuperCategory" Width="1.5" PointX="0.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.TaxesConfiguration" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.tbl_accesspages" Width="1.5" PointX="14.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_CheckoutOrderComments" Width="1.5" PointX="12" PointY="66.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Coupon_Info" Width="1.5" PointX="16.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.tbl_Loghistory" Width="1.5" PointX="16.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Presecription_Info" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.UserAddress" Width="1.5" PointX="12.75" PointY="54.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.UserProductTransaction" Width="1.5" PointX="15" PointY="26.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.UserProductTransactionSpecification" Width="1.5" PointX="17.25" PointY="24.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.User" Width="1.5" PointX="10.5" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.dbo_Newsletter" Width="1.5" PointX="2.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Action" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_AWB" Width="1.5" PointX="4.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Need_Help" Width="1.5" PointX="17.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Need_Help_Comments" Width="1.5" PointX="18.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Offered_Products" Width="1.5" PointX="18.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_OrderComments" Width="1.5" PointX="15" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Promo_Codes" Width="1.5" PointX="10.5" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Page1" Width="1.5" PointX="18.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.PincodeInfo" Width="1.5" PointX="18.75" PointY="18.75" IsExpanded="true" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_FeaturesCategories_BusinessTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_Categories_SuperCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_SubCategories_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutPaymentTransactions_Tbl_Promo_Codes" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutPaymentTransactions_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutUserProductTransactions_CheckOutPaymentTransactions" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_Tbl_CheckoutOrderComments_CheckOutPaymentTransactions" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutUserProductTransactions_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutUserProductTransactions_SubProducts" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutUserProductTransactions_UserAddresses" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutUserProductTransactions_UserAddresses1" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_CheckOutUserProductTransactions_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_States_Countries" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserAddresses_Countries" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_FeaturesSubCategories_FeaturesCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductFeatures_ProductSubCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_NoftifyMe_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_PaymentTransactions_Tbl_Promo_Codes" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_PaymentTransactions_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_Tbl_OrderComments_PaymentTransactions" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactions_PaymentTransactions" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductFeatures_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductInventory_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductInventory_SubProducts" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductReviews_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductReviews_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_Products_SubCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductsGallery_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductSpecifications_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_RelatedProducts_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_RelatedProducts_RelatedProducts" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_SubProducts_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactions_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_ProductSpecifications_SpecificationTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactionSpecifications_ProductSpecifications" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserAddresses_States" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactions_SubProducts" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactions_UserAddresses" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactions_UserAddresses1" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactions_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="db_Zon_Huw1Model.FK_UserProductTransactionSpecifications_UserProductTransactions" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Prescriptionorders" Width="1.5" PointX="21.375" PointY="0.75" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Covid" Width="1.5" PointX="20.375" PointY="7.75" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Outofstock" Width="1.5" PointX="21.375" PointY="10.75" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Diagnostictests" Width="1.5" PointX="21.375" PointY="13.75" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_AdditionalInfo" Width="1.5" PointX="21.375" PointY="17.75" />
+        <EntityTypeShape EntityType="db_Zon_Huw1Model.Tbl_Margpayload" Width="1.5" PointX="19.375" PointY="21.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "CategoriesList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Categories List</h1>
+                <nav>
+                    <ol class="breadcrumb">
+                        <li><a href="@ApiUrl" title="Back to the frontpage" itemprop="item"><span>Home</span></a></li>
+                        <li class="active">
+                            <span>Categories List</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="container mb-5 pb-5">
+    <div class="row">
+        <div class="sidebar-overlay"></div>
+        <div class="col-main">
+            <div id="shopify-section-collection-template" class="shopify-section">
+                <style>
+                    .grid__item--collection-template .grid-view-item__image {
+                        max-height: 345px;
+                    }
+                </style>
+                <div data-section-id="collection-template" data-section-type="collection-template" class="products-collection">
+                    <div class="product-wrapper" id="Collection">
+                        <div class="products-listing products-grid row  grid--view-itemss">
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-12 mb-5 pb-4">
+                                <div class="img-wrap" onclick="window.location.href='@ApiUrl/Beautify-Me/1'">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/Beauty.png" alt="image" />
+                                            <a href="@ApiUrl/Beautify-Me/1">Beauty</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-12 mb-5 pb-4">
+                                <div class="img-wrap" onclick="window.location.href='@ApiUrl/Health-Devices/3'">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/HealthDevices.png" alt="image" />
+                                            <a href="@ApiUrl/Health-Devices/3">Health <br />Devices</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-12 mb-5 pb-4">
+                                <div class="img-wrap" onclick="window.location.href='@ApiUrl/Mom-and-Baby/6'">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/MomBaby.png" alt="image" />
+                                            <a href="@ApiUrl/Mom-and-Baby/6">Mom & Baby</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-12 mb-5 pb-4">
+                                <div class="img-wrap" onclick="window.location.href='@ApiUrl/Fitness/4'">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/Fitness.png" alt="image" />
+                                            <a href="@ApiUrl/Fitness/4">Fitness</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-12 mb-5 pb-4">
+                                <div class="img-wrap" onclick="window.location.href='@ApiUrl/Daily-Care/2'">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/DailyCare.png" alt="image" />
+                                            <a href="@ApiUrl/Daily-Care/2">Daily Care</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-layout grid__item grid__item--collection-template col-md-3 col-sm-3 col-xxs-6 col-xs-12 mb-5 pb-4">
+                                <div class="img-wrap">
+                                    <div class="banner-style-2-img mb-res">
+                                        <div class="banner-style-2-dec">
+                                            <img src="~/assets/images/slides/Medicine.png" alt="image" />
+                                            @*<a href="@ApiUrl/Medicines/10">Medicine</a>*@
+                                            <a href="javascript:;">Medicine</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .img-wrap img:hover {
+    transform: scale(1);
+    filter: blur(0);
+     border-bottom: transparent; 
+}
+    .img-wrap{
+        cursor:pointer;
+    }
+</style>

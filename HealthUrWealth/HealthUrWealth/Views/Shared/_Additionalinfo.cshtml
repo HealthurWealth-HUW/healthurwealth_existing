@@ -1,0 +1,77 @@
+﻿@model Utility.Tbl_AdditionalInfo
+@{
+    Layout = null;
+}
+@if (Model != null)
+{
+    <table class="coc-decription-table">
+        <tbody>
+
+            @if (Model.Manufacturer_Details != null || Model.Manufacturer_Details.Replace(" ", "") != "" || Model.Manufacturer_Details.ToUpper() != "N/A")
+            {
+                <tr>
+                    <td class="coc-label1">Name & Address of Manufacturer / Importer / Packer</td>
+                    <td class="coc-label2">:</td>
+                    <td class="coc-label3">@Model.Manufacturer_Details</td>
+                </tr>
+            }
+            @if (Model.Country_Of_Origin != null || Model.Country_Of_Origin != "" || Model.Country_Of_Origin.ToUpper() != "N/A")
+            {
+                <tr>
+                    <td class="coc-label1">Country Of Origin</td>
+                    <td class="coc-label2">:</td>
+                    <td class="coc-label3">@Model.Country_Of_Origin</td>
+                </tr>
+            }
+            @if (Model.Manufacturer_Date != null)
+            {
+                <tr>
+                    <td class="coc-label1"> Manufacturer Date</td>
+                    <td class="coc-label2">:</td>
+                    <td class="coc-label3">@Model.Manufacturer_Date.Value.ToString("dd/MMM/yyyy")</td>
+                </tr>
+            }
+            @if (Model.Best_Before_Date != null || Model.Best_Before_Date != 0)
+            {
+                <tr>
+                    <td class="coc-label1">Best Before Date </td>
+                    <td class="coc-label2">:</td>
+                    <td class="coc-label3">@Model.Best_Before_Date Months</td>
+                </tr>
+            }
+
+            @if (Model.GTIN != null || Model.GTIN != "" || Model.GTIN.ToUpper() != "N/A")
+            {
+                <tr>
+                    <td class="coc-label1">GTIN / UPC / EAN / JAN / ISBN</td>
+                    <td class="coc-label2">:</td>
+                    <td class="coc-label3">@Model.GTIN</td>
+                </tr>
+            }
+
+            @*<tr>
+            <td class="coc-label1">Manufacturer / Importer / Packer</td>
+            <td class="coc-label2">:</td>
+            <td class="coc-label3">N/A</td>
+        </tr>*@
+
+            @if (Model.Marketerdetails != null || Model.Marketerdetails.Replace(" ", "") != "" || Model.Marketerdetails.ToUpper() != "N/A")
+            {
+                <tr>
+                    <td class="coc-label1">Name & Address of Marketed By</td>
+                    <td class="coc-label2">:</td>
+                    <td class="coc-label3">@Model.Marketerdetails</td>
+                </tr>
+            }
+            <tr>
+                <td class="coc-label1">Disclaimer</td>
+                <td class="coc-label2">:</td>
+                <td class="coc-label3">Price inclusive of all taxes shall be applicable only to deliveries in India.</td>
+            </tr>
+        </tbody>
+    </table>
+}
+else
+{
+    <label>No data</label>
+}

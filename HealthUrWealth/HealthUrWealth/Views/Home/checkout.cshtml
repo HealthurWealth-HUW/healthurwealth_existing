@@ -1,0 +1,2371 @@
+﻿
+
+@model IEnumerable<Utility.UserProductTransaction>
+
+@{
+    /**/
+
+    /**/
+
+    ViewBag.Title = "checkout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+}
+
+<link rel="stylesheet" media="all" href="/assets/css/v2-ltr-edge.css" />
+
+<script src="assets/js/checkout.js"></script>
+<meta id="google-autocomplete-sandbox-url" name="google-autocomplete-sandbox-url" content="https://checkout.shopify.com/24357365/sandbox/google_autocomplete?locale=en" />
+@*<link href="/assets/css/style-sections.scss.css" rel="stylesheet" type="text/css" media="all" />*@
+<script src="asssets/js/countries.js"></script>
+
+@*
+    <script type="text/javascript">
+        function preventBack() { window.history.forward(); }
+        setTimeout("preventBack()", 0);
+        window.onunload = function () { null };
+    </script>*@
+<script type="text/javascript">
+    if (window.opener) {
+        window.opener.postMessage(JSON.stringify({ "current_checkout_page": "\/checkout\/contact_information" }), "*");
+    }
+
+    if (typeof Shopify == 'undefined') { Shopify = {}; }
+    Shopify.Checkout = {};
+    Shopify.Checkout.geolocatedAddress = { "lat": 17.44999999999999, "lng": 78.5 };
+    Shopify.Checkout.locale = "en";
+    Shopify.Checkout.token = "fd42e7b6ebcc1c8d8e6a2f4ad30f0649";
+    Shopify.Checkout.page = "show";
+    Shopify.Checkout.step = "contact_information";
+    Shopify.Checkout.apiHost = "ss-etrostores.myshopify.com";
+    Shopify.Checkout.rememberMeHost = "pay.shopify.com";
+    Shopify.Checkout.rememberMeAccessToken = "Ui94ZjYwdmpzR3I0aWFlci9vaE43MGlYamJ1VmtpRy9UZ2NQRGlXRFNZZ1JhV1ZxMCtENVRRdFZsNG1TS1pHNS0tRWgyNDIyUWdjMEJhQlpyeEpob1NwQT09--98f2c33ac022d1e567a958de53cae05353fa522e";
+    Shopify.Checkout.AddressFormat = { "N_p_c_sc_a": [["company"], ["last_name", "first_name"], ["zip"], ["country"], ["province", "city"], ["address1", "address2"], ["phone"]], "N_p_c_c_a": [["company"], ["last_name", "first_name"], ["zip"], ["country"], ["city"], ["address1", "address2"], ["phone"]], "n_a_c_csp": [["first_name", "last_name"], ["company"], ["address1", "address2"], ["city"], ["country", "province", "zip"], ["phone"]], "n_a_a_c_csp": [["first_name", "last_name"], ["company"], ["address1"], ["address2"], ["city"], ["country", "province", "zip"], ["phone"]], "n_a_c_cs": [["first_name", "last_name"], ["company"], ["address1", "address2"], ["city"], ["country", "province"], ["phone"]], "n_a_c_cp": [["first_name", "last_name"], ["company"], ["address1", "address2"], ["city"], ["country", "zip"], ["phone"]], "n_a_c_c": [["first_name", "last_name"], ["company"], ["address1", "address2"], ["city"], ["country"], ["phone"]] };
+
+    var thankYouStep = false;
+    var rememberMeCookie = false;
+    var rememberMeEnabled = false;
+
+    if (thankYouStep) {
+        Shopify.Checkout.OrderStatus = OrderStatusPageApi.prototype;
+    }
+
+    if (rememberMeCookie && rememberMeEnabled) {
+        Shopify.Checkout.rememberMeCookieIsHere = true;
+    }
+</script>
+<script type="text/javascript">
+    Shopify.clientAttributesCollectionEventName =
+        "client_attributes_checkout";
+    var DF_CHECKOUT_TOKEN = "fd42e7b6ebcc1c8d8e6a2f4ad30f0649";
+</script>
+
+<div class="loading" style="display: none;"></div>
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>Checkout</h1>
+                <nav>
+                    <ol class="breadcrumb">
+                        <li>
+                            <a href="../../../Home/index" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+
+                        <li>
+                            <span itemprop="item"><span itemprop="name">Cart</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+
+                        <li>
+                            <span itemprop="item"><span itemprop="name">Customer information </span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+
+                        <li>
+                            <span itemprop="item"><span itemprop="name">Shipping method </span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                        <li class="active">
+                            <span itemprop="item"><span itemprop="name">Payment method</span></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+
+                    </ol>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+</section>
+<form id="form1"></form>
+@*<div class="banner" data-header>
+        <div class="wrap">
+            <a href="index" class="logo logo--left">
+                <h1 class="logo__text">Health ur Wealth</h1>
+            </a>
+        </div>
+    </div>*@
+
+<button class="order-summary-toggle order-summary-toggle--show hide" data-drawer-toggle="[data-order-summary]">
+    <div class="wrap">
+        <div class="order-summary-toggle__inner">
+            <div class="order-summary-toggle__icon-wrapper">
+                <svg width="20" height="19" xmlns="http://www.w3.org/2000/svg" class="order-summary-toggle__icon">
+                    <path d="M17.178 13.088H5.453c-.454 0-.91-.364-.91-.818L3.727 1.818H0V0h4.544c.455 0 .91.364.91.818l.09 1.272h13.45c.274 0 .547.09.73.364.18.182.27.454.18.727l-1.817 9.18c-.09.455-.455.728-.91.728zM6.27 11.27h10.09l1.454-7.362H5.634l.637 7.362zm.092 7.715c1.004 0 1.818-.813 1.818-1.817s-.814-1.818-1.818-1.818-1.818.814-1.818 1.818.814 1.817 1.818 1.817zm9.18 0c1.004 0 1.817-.813 1.817-1.817s-.814-1.818-1.818-1.818-1.818.814-1.818 1.818.814 1.817 1.818 1.817z" />
+                </svg>
+            </div>
+            <div class="order-summary-toggle__text order-summary-toggle__text--show">
+                <span>Show order summary</span>
+                <svg width="11" height="6" xmlns="http://www.w3.org/2000/svg" class="order-summary-toggle__dropdown" fill="#000"><path d="M.504 1.813l4.358 3.845.496.438.496-.438 4.642-4.096L9.504.438 4.862 4.534h.992L1.496.69.504 1.812z" /></svg>
+            </div>
+            <div class="order-summary-toggle__text order-summary-toggle__text--hide">
+                <span>Hide order summary</span>
+                <svg width="11" height="7" xmlns="http://www.w3.org/2000/svg" class="order-summary-toggle__dropdown" fill="#000"><path d="M6.138.876L5.642.438l-.496.438L.504 4.972l.992 1.124L6.138 2l-.496.436 3.862 3.408.992-1.122L6.138.876z" /></svg>
+            </div>
+            <div class="order-summary-toggle__total-recap total-recap" data-order-summary-section="toggle-total-recap">
+                <span class="total-recap__final-price" data-checkout-payment-due-target="6600">$66.00</span>
+            </div>
+        </div>
+    </div>
+</button>
+
+
+<div class="content mb40" data-content>
+    <div class="container mobi-container" style="padding:0;">
+        @if (TempData["RegStatus"] != null)
+        {
+            <div class="alert alert-danger fade in alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true" style="font-size:20px">×</span>
+                </button>
+                <strong>@TempData["RegStatus"]</strong>
+            </div>
+        }
+
+        <div class="alert alert-danger fade in alert-dismissible" id="show" hidden="hidden">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true" style="font-size:20px">×</span>
+            </button>
+            <strong><label id="lblError"></label></strong>
+            <strong><label id="lblError1"></label></strong>
+            <strong><label id="lblError2"></label></strong>
+            <strong><label id="lblError3"></label></strong>
+            <strong><label id="lblError4"></label></strong>
+            <strong><label id="lblError5"></label></strong>
+        </div>
+        <div class="">
+            @{
+                Utility.User userData = (Utility.User)BAL.BalUtility.GetSession(Utility.Shared.Sessions.CustomerLogin);
+
+                if (userData != null)
+                {
+                    <div class="main col-md-7" role="main">
+                        <div class="main__content pb-0">
+                            <div class="step" data-step="contact_information">
+                                <input name="utf8" type="hidden" value="&#x2713;" />
+                                <input type="hidden" name="_method" value="patch" />
+                                <input type="hidden" name="authenticity_token" value="PVoCEURk+7NGxie+Zd+uW5gX+XJdUj4VUZoOFK2SGX83nbnOVQ2abpT1zw4HyU9hh+AEU84UwABDCHHueo4vYw==" />
+                                <input type="hidden" name="previous_step" id="previous_step" value="contact_information" />
+                                <input type="hidden" name="step" value="shipping_method" />
+                                <div class="step__sections">
+                                    <div class="section section--contact-information">
+                                        <div class="section__header">
+                                            <div class="layout-flex layout-flex--tight-vertical layout-flex--loose-horizontal layout-flex--wrap">
+                                                <h2 class="section__title layout-flex__item layout-flex__item--stretch">Customer information</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--if  logged in-->
+                                    <div>
+                                        <div class="logged-in-customer-information__avatar-wrapper">
+                                            <div class="logged-in-customer-information__avatar gravatar"><img src="~/assets/images/user-icon.png" alt="User icon" class="img-responsive" /></div>
+                                        </div>
+                                        <p class="logged-in-customer-information__paragraph">
+                                            <span class="page-main__emphasis">@userData.FirstName @userData.LastName</span>
+                                            <span data-rtl-ensure>(@userData.EmailId)</span>
+                                            <br>
+                                            <a href="@ApiUrl/Home/Logout" class="text-muted"><i class="fa fa-sign-out"></i> Log out</a>
+                                        </p>
+                                    </div>
+                                    <!--if  logged in ends-->
+                                    <div>
+                                        <div class="section__header clearfix pt25">
+                                            <h2 class="section__title">
+                                                Personal Details
+                                            </h2>
+                                        </div>
+                                        @{
+                                            BAL.AddressRepository repo = new BAL.AddressRepository();
+                                            Utility.UserAddress userAddress = repo.UserAddress(userData.UserId);
+                                            Utility.User User = repo.User(userData.UserId);
+                                            if (userAddress != null)
+                                            {
+                                                @*<form action="UpdateAddress" method="post">
+                                                *@
+                                                <div class="section__content">
+                                                    <div class="fieldset">
+                                                        <input type="hidden" id="userId" value="@userData.UserId" name="userId" />
+                                                        <div class="field--half field field--optional col-md-6 col-xs-12" data-address-field="first_name">
+                                                            <label class="field__label">First name</label>
+                                                            <div class="field__input-wrapper">
+                                                                @if (userData.FirstName != "")
+                                                                {
+                                                                    <input placeholder="First name" class="field__input" size="30" type="text" value="@userData.FirstName" readonly name="First_name" id="checkout_shipping_address_first_name" />
+
+                                                                }
+                                                                else
+                                                                {
+                                                                    <input placeholder="First name" class="field__input" size="30" type="text" value="@userData.FirstName" name="First_name" id="checkout_shipping_address_first_name" />
+                                                                    <div class="toolti" id="tfirstname">
+                                                                        <div class="arrow"></div>
+                                                                        <div class="toolti-inner">
+                                                                            Please fill this field
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--half field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label">Last name</label>
+                                                            <div class="field__input-wrapper">
+                                                                @if (userData.LastName != "")
+                                                                {
+                                                                    <input placeholder="Last name" class="field__input" size="30" type="text" value="@userData.LastName" readonly name="Last_name" id="checkout_shipping_address_last_name" />
+                                                                }
+                                                                else
+                                                                {
+                                                                    <input placeholder="Last name" class="field__input" size="30" type="text" value="@userData.LastName" name="Last_name" id="checkout_shipping_address_last_name" />
+                                                                    <div class="toolti" id="tlastname">
+                                                                        <div class="arrow"></div>
+                                                                        <div class="toolti-inner">
+                                                                            Please fill this field
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--half field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label">Email</label>
+                                                            <div class="field__input-wrapper">
+                                                                @if (userData.EmailId != "")
+                                                                {
+                                                                    <input placeholder="Email" class="field__input" size="30" type="email" value="@userData.EmailId" readonly name="" id="checkout_shipping_address_EmailId" />
+                                                                }
+                                                                else
+                                                                {
+                                                                    <input placeholder="Email" class="field__input" size="30" type="email" value="@userData.EmailId" name="" id="checkout_shipping_address_EmailId" />
+                                                                    <div class="toolti" id="temail">
+                                                                        <div class="arrow"></div>
+                                                                        <div class="toolti-inner">
+                                                                            Please fill this field
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--half field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label">Mobile Number</label>
+                                                            <div class="field__input-wrapper">
+                                                                @if (userData.MobileNo != 0)
+                                                                {
+                                                                    <input placeholder="Mobile Number" class="field__input" size="30" type="text" value="@userData.MobileNo" readonly name="" id="checkout_shipping_address_MobileNo" />
+                                                                }
+                                                                else
+                                                                {
+                                                                    <input placeholder="Mobile Number" class="field__input" size="30" type="text" value="@userData.MobileNo" name="" id="checkout_shipping_address_MobileNo" />
+                                                                    <div class="toolti" id="tmobile">
+                                                                        <div class="arrow"></div>
+                                                                        <div class="toolti-inner">
+                                                                            Please fill this field
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--two-thirds field field--required col-md-12 col-sm-12 col-xs-12">
+                                                            <div class="section__header pt15">
+                                                                <h2 class="section__title">
+                                                                    Shipping Address
+                                                                </h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--two-thirds field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> Plot/Flat No.</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Plot/Flat No." value="@userAddress.StreetAddress1" class="field__input" size="30" type="text" name="StreetAddress1" id="StreetAddress1" />
+                                                                <div class="toolti" id="tstreet1">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="field--third field field--optional col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> Street Address</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Street Address" value="@userAddress.StreetAddress2" class="field__input" size="30" type="text" name="StreetAddress2" id="StreetAddress2" />
+                                                                <div class="toolti" id="tstreet2">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-xs-12 clearfix"></div>
+                                                        <div class="field--third field field--optional col-md-6 col-xs-12">
+                                                            <label class="field__label">LandMark</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="LandMark" value="@userAddress.LandMark" class="field__input" size="30" type="text" name="LandMark" id="LandMark" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> City</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="City" value="@userAddress.City" class="field__input" size="30" type="text" name="City" id="City" />
+                                                                <div class="toolti" id="tcity">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-12 clearfix"></div>
+                                                        <div class="field--three-eights field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> State</label>
+                                                            <div class="field__input-wrapper field__input-wrapper--select">
+                                                                <select size="1" class="field__input field__input--select" name="StateId" id="StateId">
+                                                                    @foreach (Utility.State sta in ViewBag.States)
+                                                                    {
+                                                                        if (sta.StateId == userAddress.StateId)
+                                                                        {
+                                                                            <option data-code="KH" value="@sta.StateId" selected>@sta.StateName</option>
+                                                                        }
+                                                                        <option data-code="KH" value="@sta.StateId">@sta.StateName</option>
+                                                                    }
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="field--three-eights field field--required col-md-6 col-xs-12" hidden="hidden">
+                                                            <label class="field__label">Country</label>
+                                                            <div class="field__input-wrapper field__input-wrapper--select">
+                                                                <input placeholder="Country" value="India" readonly class="field__input" type="text" name="Country" id="Country" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--quarter field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> Pincode</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Ex:110011" value="@userAddress.PinCode" class="field__input field__input--zip" size="30" type="number" name="PinCode" id="PinCode" />
+                                                                <div class="toolti" id="tpincode">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-12 clearfix"></div>
+                                                        <div class="field--two-thirds field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"> Alternate Mobile Number</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Alternate Contact Number" onchange="updatealternatenymber()" class="field__input" maxlength="10" size="30" type="text" value="@User.AlternateContactNumber" name="AlternateContactNumber" id="AlternateContactNumber" />
+                                                                <div class="toolti" id="tstreet1">
+                                                                    <div class="arrow"></div>
+                                                                    @*<div class="toolti-inner">
+                                                                            Please fill this field
+                                                                        </div>*@
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @*<div class="text-center pt20">
+                                                            <input type="submit" class="btn btn-primary" value="Update" />
+                                                        </div>
+                                                    </form>*@
+                                            }
+                                            else
+                                            {
+                                                @*<form action="AddAddress" method="post">
+                                                *@
+                                                <div class="section__content">
+                                                    <div class="fieldset">
+                                                        <input type="hidden" id="userId" value="@userData.UserId" name="userId" />
+                                                        <div class="field--half field field--optional col-md-6 col-xs-12" data-address-field="first_name">
+                                                            <label class="field__label">First name</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="First name" class="field__input" size="30" type="text" value="@userData.FirstName" name="First_name" id="checkout_shipping_address_first_name" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--half field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label">Last name</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Last name" class="field__input" size="30" type="text" value="@userData.LastName" name="Last_name" id="checkout_shipping_address_last_name" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--half field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label">Email</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Email" class="field__input" size="30" type="email" value="@userData.EmailId" readonly name="" id="checkout_shipping_address_last_name" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--half field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label">Mobile Number</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Mobile Number" class="field__input" size="30" type="text" value="@userData.MobileNo" readonly name="" id="checkout_shipping_address_last_name" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--two-thirds field field--required col-md-12">
+                                                            <div class="section__header pt15">
+                                                                <h2 class="section__title">
+                                                                    Shipping Address
+                                                                </h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--two-thirds field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> Plot/Flat No.</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Plot/Flat No." class="field__input" size="30" type="text" name="StreetAddress1" id="StreetAddress1" />
+                                                                <div class="toolti" id="tstreet1">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--third field field--optional col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> Street Address</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Street Address" class="field__input" size="30" type="text" name="StreetAddress2" id="StreetAddress2" />
+                                                                <div class="toolti" id="tstreet2">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-12 clearfix"></div>
+                                                        <div class="field--third field field--optional col-md-6 col-xs-12">
+                                                            <label class="field__label">LandMark</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="LandMark" class="field__input" size="30" type="text" name="LandMark" id="LandMark" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> City</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="City" class="field__input" size="30" type="text" name="City" id="City" />
+                                                                <div class="toolti" id="tcity">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-12 clearfix"></div>
+                                                        <div class="field--three-eights field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> State</label>
+                                                            <div class="field__input-wrapper field__input-wrapper--select">
+                                                                <select size="1" class="field__input field__input--select" name="StateId" id="StateId">
+                                                                    @foreach (Utility.State sta in ViewBag.States)
+                                                                    {
+                                                                        <option data-code="KH" value="@sta.StateId">@sta.StateName</option>
+                                                                    }
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--three-eights field field--required col-md-6 col-xs-12" hidden="hidden">
+                                                            <label class="field__label">Country</label>
+                                                            <div class="field__input-wrapper field__input-wrapper--select">
+                                                                <input placeholder="Ex:India" value="India" readonly class="field__input" type="text" name="Country" id="Country" />
+                                                                <div class="toolti">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="field--quarter field field--required col-md-6 col-xs-12">
+                                                            <label class="field__label"><span class="text-danger">*</span> Pincode</label>
+                                                            <div class="field__input-wrapper">
+                                                                <input placeholder="Ex:110011" class="field__input field__input--zip" size="30" type="number" name="PinCode" id="PinCode" />
+                                                                <div class="toolti" id="tpincode">
+                                                                    <div class="arrow"></div>
+                                                                    <div class="toolti-inner">
+                                                                        Please fill this field
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @*<div class="col-md-12 text-center">
+                                                            <input type="submit" class="btn btn-primary pull-right" value="Submit" />
+                                                        </div>
+                                                    </form>*@
+                                            }
+                                        }
+                                    </div>
+                                    <div id="partial-icon-symbols" data-tg-refresh="partial-icon-symbols" data-tg-refresh-always="true" style="display: none;"><svg xmlns="http://www.w3.org/2000/svg"><symbol id="powered-by-google"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 15"><path fill="#a8a8a8" d="M4.025 3.572c1.612 0 2.655 1.283 2.655 3.27 0 1.974-1.05 3.27-2.655 3.27-.902 0-1.63-.393-1.974-1.06H1.96v3.057H.95V3.682h.96v1.054h.094c.404-.726 1.16-1.166 2.02-1.166zm-.24 5.63c1.16 0 1.852-.884 1.852-2.36 0-1.477-.692-2.362-1.846-2.362-1.14 0-1.86.91-1.86 2.362 0 1.447.72 2.36 1.856 2.36zm7.072.91c-1.798 0-2.912-1.243-2.912-3.27 0-2.033 1.114-3.27 2.912-3.27 1.8 0 2.913 1.237 2.913 3.27 0 2.027-1.114 3.27-2.913 3.27zm0-.91c1.196 0 1.87-.866 1.87-2.36 0-1.5-.674-2.362-1.87-2.362-1.195 0-1.87.862-1.87 2.362 0 1.494.675 2.36 1.87 2.36zm12.206-5.518H22.05l-1.244 5.05h-.094L19.3 3.684h-.966l-1.412 5.05h-.094l-1.242-5.05h-1.02L16.336 10h1.02l1.406-4.887h.093L20.268 10h1.025l1.77-6.316zm3.632.78c-1.008 0-1.71.737-1.787 1.856h3.48c-.023-1.12-.69-1.857-1.693-1.857zm1.664 3.9h1.006c-.305 1.085-1.277 1.747-2.66 1.747-1.752 0-2.848-1.263-2.848-3.26 0-1.988 1.113-3.277 2.847-3.277 1.705 0 2.742 1.213 2.742 3.176v.386h-4.542v.047c.053 1.248.75 2.04 1.822 2.04.815 0 1.366-.3 1.63-.857zM31.03 10h1.01V6.086c0-.89.696-1.535 1.657-1.535.2 0 .563.037.645.06V3.6c-.13-.018-.34-.03-.504-.03-.838 0-1.565.434-1.752 1.05h-.094v-.938h-.96V10zm6.915-5.537c-1.008 0-1.71.738-1.787 1.857h3.48c-.023-1.12-.69-1.857-1.693-1.857zm1.664 3.902h1.006c-.304 1.084-1.277 1.746-2.66 1.746-1.752 0-2.848-1.263-2.848-3.26 0-1.988 1.113-3.277 2.847-3.277 1.705 0 2.742 1.213 2.742 3.176v.386h-4.542v.047c.053 1.248.75 2.04 1.822 2.04.815 0 1.366-.3 1.63-.857zm5.01 1.746c-1.62 0-2.656-1.28-2.656-3.267 0-1.98 1.05-3.27 2.654-3.27.878 0 1.622.416 1.98 1.108h.087V1.177h1.008V10h-.96V8.992h-.094c-.4.703-1.15 1.12-2.02 1.12zm.233-5.63c-1.15 0-1.846.89-1.846 2.363 0 1.476.69 2.36 1.846 2.36 1.148 0 1.857-.9 1.857-2.36 0-1.447-.714-2.362-1.856-2.362zm7.875-3.116h1.024v3.123c.23-.3.506-.53.826-.688.32-.16.668-.238 1.043-.238.78 0 1.416.27 1.9.806.49.537.73 1.33.73 2.376 0 .992-.24 1.817-.72 2.473-.48.656-1.145.984-1.997.984-.476 0-.88-.115-1.207-.345-.195-.137-.404-.356-.627-.657V10h-.97V1.363zm4.02 7.225c.284-.454.426-1.05.426-1.794 0-.66-.142-1.207-.425-1.64-.283-.434-.7-.65-1.25-.65-.48 0-.9.177-1.264.532-.36.356-.542.942-.542 1.758 0 .59.075 1.068.223 1.435.277.693.795 1.04 1.553 1.04.57 0 .998-.228 1.28-.68zm6.654-4.864h1.166c-.148.402-.478 1.32-.99 2.754-.383 1.077-.703 1.956-.96 2.635-.61 1.602-1.04 2.578-1.29 2.93-.25.35-.68.527-1.29.527-.147 0-.262-.006-.342-.017-.08-.012-.178-.034-.296-.065v-.96c.184.05.317.08.4.093.08.012.153.018.216.018.195 0 .338-.03.43-.095.092-.065.17-.144.232-.237.02-.032.09-.192.21-.48.122-.29.21-.505.264-.645l-2.32-6.457h1.195l1.68 5.11 1.694-5.11z" /><path d="M73.994 5.282V6.87h3.814c-.117.89-.416 1.54-.87 1.998-.557.555-1.427 1.16-2.944 1.16-2.35 0-4.184-1.882-4.184-4.217 0-2.333 1.835-4.216 4.184-4.216 1.264 0 2.192.497 2.873 1.135l1.122-1.117C77.04.697 75.77 0 73.992 0c-3.218 0-5.923 2.606-5.923 5.805 0 3.2 2.706 5.804 5.924 5.804 1.738 0 3.048-.57 4.073-1.627 1.05-1.045 1.382-2.522 1.382-3.71 0-.366-.028-.708-.087-.992h-5.37zm10.222-1.29c-2.082 0-3.78 1.574-3.78 3.748 0 2.154 1.698 3.747 3.78 3.747S87.998 9.9 87.998 7.74c0-2.174-1.7-3.748-3.782-3.748zm0 6.018c-1.14 0-2.127-.935-2.127-2.27 0-1.348.984-2.27 2.125-2.27 1.142 0 2.128.922 2.128 2.27 0 1.335-.986 2.27-2.128 2.27zm18.54-5.18h-.06c-.37-.438-1.083-.838-1.985-.838-1.88 0-3.52 1.632-3.52 3.748 0 2.102 1.64 3.747 3.52 3.747.904 0 1.617-.4 1.987-.852h.06v.523c0 1.432-.773 2.2-2.012 2.2-1.012 0-1.64-.723-1.9-1.336l-1.44.593c.414.994 1.51 2.213 3.34 2.213 1.94 0 3.58-1.135 3.58-3.902v-6.74h-1.57v.645zm-1.9 5.18c-1.144 0-2.013-.968-2.013-2.27 0-1.323.87-2.27 2.01-2.27 1.13 0 2.012.967 2.012 2.282.006 1.31-.882 2.258-2.01 2.258zM92.65 3.992c-2.084 0-3.783 1.574-3.783 3.748 0 2.154 1.7 3.747 3.782 3.747 2.08 0 3.78-1.587 3.78-3.747 0-2.174-1.7-3.748-3.78-3.748zm0 6.018c-1.143 0-2.13-.935-2.13-2.27 0-1.348.987-2.27 2.13-2.27 1.14 0 2.126.922 2.126 2.27 0 1.335-.986 2.27-2.127 2.27zM105.622.155h1.628v11.332h-1.628m6.655-1.477c-.843 0-1.44-.38-1.83-1.135l5.04-2.07-.168-.426c-.313-.84-1.273-2.39-3.226-2.39-1.94 0-3.554 1.517-3.554 3.75 0 2.1 1.596 3.746 3.737 3.746 1.725 0 2.724-1.05 3.14-1.658l-1.285-.852c-.428.62-1.012 1.032-1.855 1.032zm-.117-4.612c.668 0 1.24.342 1.427.826l-3.405 1.4c0-1.574 1.122-2.226 1.978-2.226z" fill="#999" /></svg></symbol><symbol id="close-circle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" /><path d="M10.864 5.136l-5.786 5.786m0-5.786l5.786 5.786" stroke="#FFF" stroke-width="2" stroke-linecap="round" /></svg></symbol><symbol id="caret-down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 3h10L5 8" fill-rule="nonzero" /></svg></symbol></svg></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="main col-md-7" role="main">
+                        <div class="main__content">
+                            <div class="step" data-step="contact_information">
+                                <div class="step__sections">
+                                    <div class="section section--contact-information">
+                                        @*<div class="section__header">
+                                                <div class="layout-flex layout-flex--tight-vertical layout-flex--loose-horizontal layout-flex--wrap">
+                                                    <h2 class="section__title layout-flex__item layout-flex__item--stretch">Login</h2>
+                                                </div>
+                                                <p class="pt-3 small text-muted"> Login to continue with your order.</p>
+                                            </div>*@
+                                        <div class="section__content" data-section="customer-information" data-shopify-pay-validate-on-load="false">
+                                            @if (ViewBag.LoginMessage != null)
+                                            {
+                                                <div class="alert alert-danger fade in alert-dismissible">
+                                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                                        <span aria-hidden="true" style="font-size:20px">×</span>
+                                                    </button>
+                                                    <strong>@ViewBag.LoginMessage</strong>
+                                                </div>
+                                            }
+                                            @if (ViewBag.Error != null)
+                                            {
+                                                <div class="alert alert-danger fade in alert-dismissible">
+                                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                                        <span aria-hidden="true" style="font-size:20px">×</span>
+                                                    </button>
+                                                    <strong>@ViewBag.Error</strong>
+                                                </div>
+                                            }
+                                            <div class="logged-in-customer-information">
+                                                <!--if not logged in -->
+                                                <div class="col-xs-12 row no-padding">
+                                                    @using (Html.BeginForm("Login", "Home", new { FormMethod.Post }))
+                                                    {
+                                                        <input type="hidden" value="1" name="Redirectvalue" />
+                                                        <div class="number-wrapper text-center col-md-7 col-md-offset-3">
+                                                            <img src="~/assets/images/login-screen.png" alt="login screen image" width="350" />
+                                                            <h2 class="pt-3 mt-0 mb-2 text-black font-weight-bold">Enter Your Mobile Number</h2>
+                                                            <p class="pt-0 small text-muted">We will send you a confirmation code</p>
+                                                            @*<label for="CustomerEmail" class="pt-4"><i class="fa fa-mobile fa-lg text-pink"></i> <strong>Mobile Number</strong></label>*@
+                                                            <div class="input-group mb-3 mt-5">
+                                                                <div class="input-group-prepend">
+                                                                    <span class="input-group-text" id="basic-addon1">+91</span>
+                                                                </div>
+                                                                <input type="text" name="EmailId" id="txtUserName" class="mb-5 border-left-0 border-top-0 border-right-0 text-black" autocorrect="off" placeholder="Enter Mobile Number" autocapitalize="off" style="height: 45px; border-bottom: 1px solid #cac8c8;" autofocus required onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="10" />
+                                                            </div>
+                                                            <input type="button" value="Request OTP" onclick="Getotp();" class="btn-pink btn-lg p-3 text-white otp-btn btn-block" />
+                                                        </div>
+                                                        <div class="otp-wrapper text-center col-md-7 col-md-offset-3">
+                                                            <img src="~/assets/images/verification-screen.png" alt="login screen image" width="350" />
+                                                            <h2 class="pt-3 mt-0 mb-2 text-black font-weight-bold">Enter Verification Code</h2>
+                                                            <p class="pt-0 small text-muted">We are automatically detecting a WhatsApp SMS send to your mobile number</p>
+                                                            <p></p>
+                                                            <label id="number" class="font-weight-bold text-black"></label>&nbsp;&nbsp;<a href="javascript:;" id="backto-number" title="Edit Mobile Number"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA/klEQVR4nO3YOwrCQBDG8Yni42oGe2uVCIJn8FIW4i1SaqcHiX9ZsqIsPlIIOyPza5Pim9nZzUPEOefcPwCGwAqYitHwOx62Yji8nSJ4H95GEUAJNHyme08Ayy9FVKIJMAYmHYvYhzEThTN/BdbJtUVSxCEUK4o37Kci1IUfx3FINWF8knsn2sJ/Oyqv6UpY6PyrlShFkw6df6Zu5j18Ft75XLzzuXjnc/HO54LxJ+yo44sZ8T494QNgY7LzATAAzibDP33qmQ3fB44mwwfAzHL4AqjfBL/EjT0SrWj/EKROwDxsbNGO9o/ZXR3HqSdW0B6fVVyJInce55xz8ms3qzlARR3K+GQAAAAASUVORK5CYII=" width="20" alt="icon" style=" background: #ff525b; padding: 4px; border-radius: 50%; font-size: 12px;" /></a>
+                                                            <input type="hidden" value="" name="PassCode" id="txtPwd" class="mt-3 border-left-0 border-right-0 border-top-0 text-left" style="height: 45px; padding-left: 15px; letter-spacing: 39px; border: 0; background-image: linear-gradient(to left, #b7b7b7 76%, rgba(255, 255, 255, 0) 0%); background-position: bottom; background-size: 50px 1px; background-repeat: repeat-x; background-position-x: 37px; width: 185px; overflow: hidden; margin: 0 auto 29px; color: #000; font-size: 20px; " onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="4" required />
+                                                            <div class="otp-input-fields">
+                                                                <input type="number" class="otp__digit otp__field__1">
+                                                                <input type="number" class="otp__digit otp__field__2">
+                                                                <input type="number" class="otp__digit otp__field__3">
+                                                                <input type="number" class="otp__digit otp__field__4">
+                                                                <input type="number" class="otp__digit otp__field__5">
+                                                                <input type="number" class="otp__digit otp__field__6">
+                                                            </div>
+                                                            <div class="submit">
+                                                                @*<p><a href="#recover" id="RecoverPassword">Forgot your password?</a></p>*@
+                                                                <input type="submit" class="btn-block text-white btn-pink btn-lg p-3" value="Verify & Proceed" id="loginbuttonincheckoutpage" />
+                                                            </div>
+                                                        </div>
+
+
+
+                                                        @*<div class="field--half field field--required col-md-5 col-xs-12 form-group">
+                        <div class="field__input-wrapper">
+                            <input placeholder="User Name/Mobile Number" class="field__input" type="text" name="EmailId" id="txtUserName">
+                        </div>
+                    </div>
+                    <input type="button" onclick="Getotp()" value="Get Otp" class="btn-primary" />
+                    <div class="field--half field field--required  col-md-5 col-xs-12 form-group">
+                        <div class="field__input-wrapper">
+                            <input placeholder="Otp" class="field__input" type="password" name="PassCode" id="txtPwd">
+                        </div>
+                    </div>
+                    <div class="col-xs-12 clearfix"></div>
+                    <div class="pt8 xsmt10 field--half field field--required  col-md-5 col-xs-12 form-group">
+                        <input type="submit" class="btn btn-primary pull-right btn-sm" value="Login" id="loginbuttonincheckoutpage">
+                    </div>*@
+
+                                                    }
+                                                    @*<div class="col-xs-12 pl-3 pt-3"><h4>Don't have an account <a href="javascript:;" id="new" data-target="popup" data-popup="#popup-new" class="text-pink"><strong> Click here to signup.</strong> </a> </h4></div>*@
+                                                    <!-- new user or guest user popup for details fill -->
+                                                    <div id="so-groups">
+                                                        <div class="popup popup-new popup-hidden" id="popup-new">
+                                                            <div class="popup-screen">
+                                                                <div class="popup-position">
+                                                                    <div class="popup-container popup-small">
+                                                                        <div class="popup-header">
+                                                                            <span>Registration form</span>
+                                                                            <a class="popup-close" data-target="popup-close" data-popup-close="#popup-cod">&times;</a>
+                                                                        </div>
+                                                                        <div class="popup-content">
+                                                                            <div class="nav-secondary">
+                                                                                @using (Html.BeginForm("Registration", "Home", new { FormMethod.Post }))
+                                                                                {
+                                                                                    <input type="hidden" value="1" name="Redirectvalue" />
+                                                                                    <div class="form-group field--half field field--required col-xs-12">
+                                                                                        <div class="field__input-wrapper">
+                                                                                            <input placeholder="First Name" required class="field__input" type="text" value="" name="FirstName" id="FirstName" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="form-group field--half field field--required col-xs-12">
+                                                                                        <div class="field__input-wrapper">
+                                                                                            <input placeholder="Last Name" required class="field__input" type="text" value="" name="LastName" id="LastName" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="form-group field--half field field--required col-xs-12">
+                                                                                        <div class="field__input-wrapper">
+                                                                                            <input placeholder="Mobile Number" required class="field__input" type="text" value="" minlength="10" maxlength="10" name="MobileNo" id="MobileNumber" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="form-group field--half field field--required col-xs-12">
+                                                                                        <div class="field__input-wrapper">
+                                                                                            <input placeholder="Alternate Mobile Number" class="field__input" type="text" value="" minlength="10" maxlength="10" name="AlternateContactNumber" id="AlternateContactNumber" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="form-group field--half field field--required col-xs-12">
+                                                                                        <div class="field__input-wrapper">
+                                                                                            <input placeholder="Email" class="field__input" type="email" required value="" name="EmailId" id="Email" autocorrect="off" autocapitalize="off" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="field--half field field--required col-xs-12">
+                                                                                        <div class="field__input-wrapper">
+                                                                                            <input placeholder="Password" class="field__input" required type="hidden" value="0" name="PassCode" id="CreatePassword" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="form-group field--half field field--required text-center col-xs-12">
+                                                                                        <input type="submit" value="Register" class="btn btn-primary btn-sm">
+                                                                                    </div>
+                                                                                }
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!--if not logged in ends-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="partial-icon-symbols" data-tg-refresh="partial-icon-symbols" data-tg-refresh-always="true" style="display: none;"><svg xmlns="http://www.w3.org/2000/svg"><symbol id="powered-by-google"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 15"><path fill="#a8a8a8" d="M4.025 3.572c1.612 0 2.655 1.283 2.655 3.27 0 1.974-1.05 3.27-2.655 3.27-.902 0-1.63-.393-1.974-1.06H1.96v3.057H.95V3.682h.96v1.054h.094c.404-.726 1.16-1.166 2.02-1.166zm-.24 5.63c1.16 0 1.852-.884 1.852-2.36 0-1.477-.692-2.362-1.846-2.362-1.14 0-1.86.91-1.86 2.362 0 1.447.72 2.36 1.856 2.36zm7.072.91c-1.798 0-2.912-1.243-2.912-3.27 0-2.033 1.114-3.27 2.912-3.27 1.8 0 2.913 1.237 2.913 3.27 0 2.027-1.114 3.27-2.913 3.27zm0-.91c1.196 0 1.87-.866 1.87-2.36 0-1.5-.674-2.362-1.87-2.362-1.195 0-1.87.862-1.87 2.362 0 1.494.675 2.36 1.87 2.36zm12.206-5.518H22.05l-1.244 5.05h-.094L19.3 3.684h-.966l-1.412 5.05h-.094l-1.242-5.05h-1.02L16.336 10h1.02l1.406-4.887h.093L20.268 10h1.025l1.77-6.316zm3.632.78c-1.008 0-1.71.737-1.787 1.856h3.48c-.023-1.12-.69-1.857-1.693-1.857zm1.664 3.9h1.006c-.305 1.085-1.277 1.747-2.66 1.747-1.752 0-2.848-1.263-2.848-3.26 0-1.988 1.113-3.277 2.847-3.277 1.705 0 2.742 1.213 2.742 3.176v.386h-4.542v.047c.053 1.248.75 2.04 1.822 2.04.815 0 1.366-.3 1.63-.857zM31.03 10h1.01V6.086c0-.89.696-1.535 1.657-1.535.2 0 .563.037.645.06V3.6c-.13-.018-.34-.03-.504-.03-.838 0-1.565.434-1.752 1.05h-.094v-.938h-.96V10zm6.915-5.537c-1.008 0-1.71.738-1.787 1.857h3.48c-.023-1.12-.69-1.857-1.693-1.857zm1.664 3.902h1.006c-.304 1.084-1.277 1.746-2.66 1.746-1.752 0-2.848-1.263-2.848-3.26 0-1.988 1.113-3.277 2.847-3.277 1.705 0 2.742 1.213 2.742 3.176v.386h-4.542v.047c.053 1.248.75 2.04 1.822 2.04.815 0 1.366-.3 1.63-.857zm5.01 1.746c-1.62 0-2.656-1.28-2.656-3.267 0-1.98 1.05-3.27 2.654-3.27.878 0 1.622.416 1.98 1.108h.087V1.177h1.008V10h-.96V8.992h-.094c-.4.703-1.15 1.12-2.02 1.12zm.233-5.63c-1.15 0-1.846.89-1.846 2.363 0 1.476.69 2.36 1.846 2.36 1.148 0 1.857-.9 1.857-2.36 0-1.447-.714-2.362-1.856-2.362zm7.875-3.116h1.024v3.123c.23-.3.506-.53.826-.688.32-.16.668-.238 1.043-.238.78 0 1.416.27 1.9.806.49.537.73 1.33.73 2.376 0 .992-.24 1.817-.72 2.473-.48.656-1.145.984-1.997.984-.476 0-.88-.115-1.207-.345-.195-.137-.404-.356-.627-.657V10h-.97V1.363zm4.02 7.225c.284-.454.426-1.05.426-1.794 0-.66-.142-1.207-.425-1.64-.283-.434-.7-.65-1.25-.65-.48 0-.9.177-1.264.532-.36.356-.542.942-.542 1.758 0 .59.075 1.068.223 1.435.277.693.795 1.04 1.553 1.04.57 0 .998-.228 1.28-.68zm6.654-4.864h1.166c-.148.402-.478 1.32-.99 2.754-.383 1.077-.703 1.956-.96 2.635-.61 1.602-1.04 2.578-1.29 2.93-.25.35-.68.527-1.29.527-.147 0-.262-.006-.342-.017-.08-.012-.178-.034-.296-.065v-.96c.184.05.317.08.4.093.08.012.153.018.216.018.195 0 .338-.03.43-.095.092-.065.17-.144.232-.237.02-.032.09-.192.21-.48.122-.29.21-.505.264-.645l-2.32-6.457h1.195l1.68 5.11 1.694-5.11z" /><path d="M73.994 5.282V6.87h3.814c-.117.89-.416 1.54-.87 1.998-.557.555-1.427 1.16-2.944 1.16-2.35 0-4.184-1.882-4.184-4.217 0-2.333 1.835-4.216 4.184-4.216 1.264 0 2.192.497 2.873 1.135l1.122-1.117C77.04.697 75.77 0 73.992 0c-3.218 0-5.923 2.606-5.923 5.805 0 3.2 2.706 5.804 5.924 5.804 1.738 0 3.048-.57 4.073-1.627 1.05-1.045 1.382-2.522 1.382-3.71 0-.366-.028-.708-.087-.992h-5.37zm10.222-1.29c-2.082 0-3.78 1.574-3.78 3.748 0 2.154 1.698 3.747 3.78 3.747S87.998 9.9 87.998 7.74c0-2.174-1.7-3.748-3.782-3.748zm0 6.018c-1.14 0-2.127-.935-2.127-2.27 0-1.348.984-2.27 2.125-2.27 1.142 0 2.128.922 2.128 2.27 0 1.335-.986 2.27-2.128 2.27zm18.54-5.18h-.06c-.37-.438-1.083-.838-1.985-.838-1.88 0-3.52 1.632-3.52 3.748 0 2.102 1.64 3.747 3.52 3.747.904 0 1.617-.4 1.987-.852h.06v.523c0 1.432-.773 2.2-2.012 2.2-1.012 0-1.64-.723-1.9-1.336l-1.44.593c.414.994 1.51 2.213 3.34 2.213 1.94 0 3.58-1.135 3.58-3.902v-6.74h-1.57v.645zm-1.9 5.18c-1.144 0-2.013-.968-2.013-2.27 0-1.323.87-2.27 2.01-2.27 1.13 0 2.012.967 2.012 2.282.006 1.31-.882 2.258-2.01 2.258zM92.65 3.992c-2.084 0-3.783 1.574-3.783 3.748 0 2.154 1.7 3.747 3.782 3.747 2.08 0 3.78-1.587 3.78-3.747 0-2.174-1.7-3.748-3.78-3.748zm0 6.018c-1.143 0-2.13-.935-2.13-2.27 0-1.348.987-2.27 2.13-2.27 1.14 0 2.126.922 2.126 2.27 0 1.335-.986 2.27-2.127 2.27zM105.622.155h1.628v11.332h-1.628m6.655-1.477c-.843 0-1.44-.38-1.83-1.135l5.04-2.07-.168-.426c-.313-.84-1.273-2.39-3.226-2.39-1.94 0-3.554 1.517-3.554 3.75 0 2.1 1.596 3.746 3.737 3.746 1.725 0 2.724-1.05 3.14-1.658l-1.285-.852c-.428.62-1.012 1.032-1.855 1.032zm-.117-4.612c.668 0 1.24.342 1.427.826l-3.405 1.4c0-1.574 1.122-2.226 1.978-2.226z" fill="#999" /></svg></symbol><symbol id="close-circle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" /><path d="M10.864 5.136l-5.786 5.786m0-5.786l5.786 5.786" stroke="#FFF" stroke-width="2" stroke-linecap="round" /></svg></symbol><symbol id="caret-down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 3h10L5 8" fill-rule="nonzero" /></svg></symbol></svg></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+            <div id="divcontent" class="col-md-5" style="padding-right:0;">
+                @Html.Partial("~/Views/Shared/_Checkout.cshtml", Model)
+            </div>
+            @*removed for checkout*@
+            <input type="hidden" id="refreshed" value="no">
+            <script src="/assets/js/jquery.tmpl.min.js" type="text/javascript"></script>
+
+        </div>
+    </div>
+    @if (userData != null && Model.Count() != 0)
+    {
+        <div id="pay_u_money" hidden>
+            @{ var pay_data = ViewBag.pay_u_data; }
+            @*     <form method="post" action="https://sandboxsecure.payu.in/_payment" id="form1" name="formname"> *@
+
+            @*this is test site*@
+            <form method="post" action="https://secure.payu.in/_payment" id="form1" name="formname">
+                @*this is live site*@
+
+
+
+                <input name="key" type="hidden" id="key" value="@pay_data.key" />
+                <input name="hash" type="hidden" id="hash" value="" />
+                <input name="txnid" type="hidden" id="txnid" value="@pay_data.txnid" />
+                <table>
+                    <tr>
+                        <td><b>Mandatory Parameters</b></td>
+                    </tr>
+                    <tr>
+                        <td>Amount: </td>
+                        <td>
+                            <input name="amount" type="text" id="amount" value="@pay_data.Amount.00" />
+                        </td>
+                        <td>First Name: </td>
+                        <td>
+                            <input name="firstname" type="text" id="firstname" value="@pay_data.firstname" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Email: </td>
+                        <td>
+                            <input name="email" type="text" id="email" value="@pay_data.emailid" />
+                        </td>
+                        <td>Phone: </td>
+                        <td>
+                            <input name="phone" type="text" id="phone" value="@pay_data.phone" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Product Info: </td>
+                        <td colspan="3">
+                            <input name="productinfo" type="text" id="productinfo" value="product from HUW" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Success URI: </td>
+                        <td colspan="3">
+                            <input name="surl" type="text" id="surl" value="@pay_data.Success_URL" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Failure URI: </td>
+                        <td colspan="3">
+                            <input name="furl" type="text" id="furl" value="@pay_data.Failure_URL" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><b>Optional Parameters</b></td>
+                    </tr>
+                    <tr>
+                        <td>Last Name: </td>
+                        <td>
+                            <input name="lastname" type="text" id="lastname" />
+                        </td>
+                        <td>Cancel URI: </td>
+                        <td>
+                            <input name="curl" type="text" id="curl" />
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>Address1: </td>
+                        <td>
+                            <input name="address1" type="text" id="address1" />
+                        </td>
+                        <td>Address2: </td>
+                        <td>
+                            <input name="address2" type="text" id="address2" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>City: </td>
+                        <td>
+                            <input name="city" type="text" id="city" />
+                        </td>
+                        <td>State: </td>
+                        <td>
+                            <input name="state" type="text" id="state" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Country: </td>
+                        <td>
+                            <input name="country" type="text" id="country" />
+                        </td>
+                        <td>Zipcode: </td>
+                        <td>
+                            <input name="zipcode" type="text" id="zipcode" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>UDF1: </td>
+                        <td>
+                            <input name="udf1" type="text" id="udf1" />
+                        </td>
+                        <td>UDF2: </td>
+                        <td>
+                            <input name="udf2" type="text" id="udf2" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>UDF3: </td>
+                        <td>
+                            <input name="udf3" type="text" id="udf3" />
+                        </td>
+                        <td>UDF4: </td>
+                        <td>
+                            <input name="udf4" type="text" id="udf4" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>UDF5: </td>
+                        <td>
+                            <input name="udf5" type="text" id="udf5" />
+                        </td>
+                        <td>PG: </td>
+                        <td>
+                            <input name="pg" type="text" id="pg" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Service Provider: </td>
+                        <td>
+                            <input name="service_provider" type="text" value="payu_paisa" id="service_provider" />
+                        </td>
+                    </tr>
+                    <tr>
+
+                        <td colspan="4"></td>
+
+                    </tr>
+                </table>
+                <br />
+                <input type="submit" name="submit" value="submit" id="submit_Pay_U" style="width:100px;" onclick='SubmitForm()' />
+            </form>
+        </div>
+    }
+
+    @if (userData != null)
+    {
+        <div id="AddModal" class="modal fade" role="dialog">
+            <div class="">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Modal Header</h4>
+                    </div>
+                    <form action="Useruserinfo" method="post">
+                        <div class="section__content">
+                            <div class="fieldset">
+                                <input type="hidden" id="userId" value="@userData.UserId" name="userId" />
+                                <div class="field--half field field--optional col-md-6 col-xs-12" data-address-field="first_name">
+                                    <label class="field__label">First name</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="First name" class="field__input" size="30" type="text" value="@userData.FirstName" name="FirstName" id="checkout_shipping_address_first_name" />
+                                    </div>
+                                </div>
+                                <div class="field--half field field--required col-md-6 col-xs-12">
+                                    <label class="field__label">Last name</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="Last name" class="field__input" size="30" type="text" value="@userData.LastName" name="LastName" id="checkout_shipping_address_last_name" />
+                                    </div>
+                                </div>
+                                <div class="field--half field field--required col-md-6 col-xs-12">
+                                    <label class="field__label">Email</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="Email" class="field__input" size="30" type="email" value="@userData.EmailId" name="EmailId" id="checkout_shipping_address_last_name" />
+                                    </div>
+                                </div>
+                                <div class="field--half field field--required col-md-6 col-xs-12">
+                                    <label class="field__label">Mobile Number</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="Mobile Number" class="field__input" max="10" maxlength="10" size="30" type="text" value="@userData.MobileNo" name="MobileNo" id="checkout_shipping_address_last_name" />
+                                    </div>
+                                </div>
+                                <div class="field--two-thirds field field--required col-md-12">
+                                    <div class="section__header pt15">
+                                        <h2 class="section__title">
+                                            Shipping Address
+                                        </h2>
+                                    </div>
+                                </div>
+                                <div class="field--two-thirds field field--required col-md-6 col-xs-12">
+                                    <label class="field__label"><span class="text-danger">*</span> Plot/Flat No.</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="Plot/Flat No." class="field__input" size="30" type="text" name="StreetAddress1" id="StreetAddress1" />
+                                        <div class="toolti" id="tstreet1">
+                                            <div class="arrow"></div>
+                                            <div class="toolti-inner">
+                                                Please fill this field
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field--third field field--optional col-md-6 col-xs-12">
+                                    <label class="field__label"><span class="text-danger">*</span> Street Address</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="Street Address" class="field__input" size="30" type="text" name="StreetAddress2" id="StreetAddress2" />
+                                        <div class="toolti" id="tstreet2">
+                                            <div class="arrow"></div>
+                                            <div class="toolti-inner">
+                                                Please fill this field
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 clearfix"></div>
+                                <div class="field--third field field--optional col-md-6 col-xs-12">
+                                    <label class="field__label">LandMark</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="LandMark" class="field__input" size="30" type="text" name="LandMark" id="LandMark" />
+                                    </div>
+                                </div>
+                                <div class="field field--required col-md-6 col-xs-12">
+                                    <label class="field__label"><span class="text-danger">*</span> City</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="City" class="field__input" size="30" type="text" name="City" id="City" />
+                                        <div class="toolti" id="tcity">
+                                            <div class="arrow"></div>
+                                            <div class="toolti-inner">
+                                                Please fill this field
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 clearfix"></div>
+                                <div class="field--three-eights field field--required col-md-6 col-xs-12">
+                                    <label class="field__label"><span class="text-danger">*</span> State</label>
+                                    <div class="field__input-wrapper field__input-wrapper--select">
+                                        <select size="1" class="field__input field__input--select" name="StateId" id="StateId">
+                                            @foreach (Utility.State sta in ViewBag.States)
+                                            {
+                                                <option data-code="KH" value="@sta.StateId">@sta.StateName</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field--three-eights field field--required col-md-6 col-xs-12" hidden="hidden">
+                                    <label class="field__label">Country</label>
+                                    <div class="field__input-wrapper field__input-wrapper--select">
+                                        <input placeholder="Ex:India" value="India" readonly class="field__input" type="text" name="Country" id="Country" />
+                                        <div class="toolti">
+                                            <div class="arrow"></div>
+                                            <div class="toolti-inner">
+                                                Please fill this field
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field--quarter field field--required col-md-6 col-xs-12">
+                                    <label class="field__label"><span class="text-danger">*</span> Pincode</label>
+                                    <div class="field__input-wrapper">
+                                        <input placeholder="Ex:110011" class="field__input field__input--zip" size="30" type="number" name="PinCode" id="PinCode" />
+                                        <div class="toolti" id="tpincode">
+                                            <div class="arrow"></div>
+                                            <div class="toolti-inner">
+                                                Please fill this field
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <script src="~/Scripts/SHA512.js"></script>
+    <script>
+        @if (ViewBag.LoginMessage != null)
+        {
+            <div class="alert alert-danger fade in alert-dismissible">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true" style="font-size:20px">×</span>
+                </button>
+                <strong>@ViewBag.LoginMessage</strong>
+            </div>
+        }
+
+        function Getotp() {
+            //$.ajax({
+            //    url: '../../Home/Getotp?emailid=' + $("#txtUserName").val(),
+            //    type: '',
+            //    success: function (data) {
+            //        alert("otp sent successfully");
+            //    }
+            //});
+            if ($('#txtUserName').val() != '' && $("#txtUserName").val().length === 10) {
+                $('.otp-wrapper').show();
+                $('.number-wrapper').hide();
+                $('#number').html($('#txtUserName').val());
+                $.ajax({
+                    url: '../Home/Getotp?emailid=' + $("#txtUserName").val(),
+                    type: 'post',
+                    success: function (data) {
+                        alert("otp sent successfully");
+                    }
+                });
+            }
+            else {
+                alert('Please enter 10 digit mobile number.');
+                $('.otp-wrapper').hide();
+            }
+        }
+        $(function () {
+            var str = $("#key").val() + "|" + $("#txnid").val() + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+            var x = SHA512(str);
+            $("#hash").val(x);
+
+        }
+        );
+        function newhash() {
+            var str = $("#key").val() + "|" + $("#txnid").val() + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+            var x = SHA512(str);
+            $("#hash").val(x);
+        }
+        //function pay_U_fillformold(transid) {
+        //    var str = $("#key").val() + "|" + transid + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+        //    var x = SHA512(str);
+        //    $("#hash").val(x);
+        //    $("#txnid").val(transid);
+        //    //alert(transid);
+        //    document.getElementById('submit_Pay_U').click();
+        //}
+        function pay_U_fillform(transid) {
+            var str = $("#key").val() + "|" + transid + "|" + $("#amount").val() + "|" + $("#productinfo").val() + "|" + $("#firstname").val() + "|" + $("#email").val() + "|||||||||||";
+            var x = SHA512(str);
+            var amount = $("#amount").val();
+            $("#hash").val(x);
+            $("#txnid").val(transid);
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/Pay_U_money_ajax?amount=' + amount,
+                type: 'post',
+                async: false,
+                dataType: 'json',
+                success: function (data) {
+                    if (data == "Success") {
+                        document.getElementById('submit_Pay_U').click();
+                    }
+                }
+            });
+
+        }
+
+    </script>
+
+    <script type="text/javascript">
+
+        $('#checkbox').click(function () {
+            var checked_status = this.checked;
+            if (checked_status == true) {
+                apply();
+            }
+            else {
+                remove();
+            }
+        });</script>
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script type="text/javascript">
+        function getcheckboxdata(type) {
+            $(".loading").hide();
+
+            //var getUrlParameter = function getUrlParameter(sParam) {
+            //    var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+            //        sURLVariables = sPageURL.split('&'),
+            //        sParameterName,
+            //        i;
+
+            //    for (i = 0; i < sURLVariables.length; i++) {
+            //        sParameterName = sURLVariables[i].split('=');
+
+            //        if (sParameterName[0] === sParam) {
+            //            return sParameterName[1] === undefined ? true : sParameterName[1];
+            //        }
+            //    }
+            //};
+            //var type = getUrlParameter('Type');
+            //alert(type);
+            var checkboxstatusinsession = "";
+            //alert("first thing after page load");
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/checkcheckboxsession',
+                type: 'post',
+                async: false,
+                dataType: 'json',
+                success: function (data) {
+                    //alert(data);
+                    checkboxstatusinsession = data;
+                }
+            });
+            //alert(checkboxstatusinsession);
+            if (checkboxstatusinsession == "true") {
+                $('#checkbox').prop('checked', true);
+                apply();
+            }
+            //$('#btn_Pay_U_Money').click(function () {
+            //    var regExpr = /[^a-zA-Z0-9-. ]/g;
+            //    var userText = document.getElementById('btn_Pay_U_Money').value;
+            //    alert(userText.replace(regExpr, ""));
+            //})
+
+            var $radios = $('input:radio[name=optradio]');
+            if (type == "Cod") {
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=cash]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').hide();
+                $('#rzp-button1').hide();
+                $('#btnPayment').hide();
+                $('#btnCash').show();
+                $("#Nopayment").hide();
+
+            }
+            else if (type == "Payment") {
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=pay]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').hide();
+                $('#rzp-button1').hide();
+                $('#btnCash').hide();
+                $('#btnPayment').show();
+                $("#Nopayment").hide();
+
+            }
+            else if (type == "Razor") {
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=pays]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').hide();
+                $('#rzp-button1').show();
+                $('#btnCash').hide();
+                $('#btnPayment').hide();
+                $("#Nopayment").hide();
+
+            }
+            else if (type == "payu") {
+
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=Pay_U_radio]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').show();
+                $('#rzp-button1').hide();
+                $('#btnCash').hide();
+                $('#btnPayment').hide();
+                $("#Nopayment").hide();
+
+
+            }
+        }
+        $(document).ready(function () {
+            $('#btn_Pay_U_Money').hide();
+            $('#rzp-button1').hide();
+            $('#btnPayment').hide();
+            $('#btnCash').hide();
+            $(".loading").hide();
+            $("#Nopayment").show();
+            var getUrlParameter = function getUrlParameter(sParam) {
+                var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+                    sURLVariables = sPageURL.split('&'),
+                    sParameterName,
+                    i;
+
+                for (i = 0; i < sURLVariables.length; i++) {
+                    sParameterName = sURLVariables[i].split('=');
+
+                    if (sParameterName[0] === sParam) {
+                        return sParameterName[1] === undefined ? true : sParameterName[1];
+                    }
+                }
+            };
+            var type = getUrlParameter('Type');
+            //alert(type);
+            var checkboxstatusinsession = "";
+            //alert("first thing after page load");
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/checkcheckboxsession',
+                type: 'post',
+                async: false,
+                dataType: 'json',
+                success: function (data) {
+                    //alert(data);
+                    checkboxstatusinsession = data;
+                }
+            });
+            //alert(checkboxstatusinsession);
+            if (checkboxstatusinsession == "true") {
+                $('#checkbox').prop('checked', true);
+                apply();
+            }
+            var $radios = $('input:radio[name=optradio]');
+            if (type == "Cod") {
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=cash]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').hide();
+                $('#rzp-button1').hide();
+                $('#btnPayment').hide();
+                $('#btnCash').show();
+                $("#Nopayment").hide();
+            }
+            else if (type == "Payment") {
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=pay]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').hide();
+                $('#rzp-button1').hide();
+                $('#btnCash').hide();
+                $('#btnPayment').show();
+                $("#Nopayment").hide();
+            }
+            else if (type == "Razor") {
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=pays]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').hide();
+                $('#rzp-button1').show();
+                $('#btnCash').hide();
+                $('#btnPayment').hide();
+                $("#Nopayment").hide();
+            }
+            else if (type == "payu") {
+
+                if ($radios.is(':checked') === false) {
+                    $radios.filter('[id=Pay_U_radio]').prop('checked', true);
+                }
+                $('#btn_Pay_U_Money').show();
+                $('#rzp-button1').hide();
+                $('#btnCash').hide();
+                $('#btnPayment').hide();
+
+                $("#Nopayment").hide();
+            }
+        });
+
+        function checkAddress() {
+            $('#popup-categories').hide();
+            if ($('#checkout_shipping_address_first_name').val().trim() == '') {
+                $("#show").show();
+                $('#checkout_shipping_address_first_name').css({ 'border': '1px solid #d41723' });
+
+
+
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError').html('* First Name. is mandatory');
+
+                $("#tfirstname").show();
+                $("#tfirstname").css({ 'opacity': '1' });
+
+                //$("[name='StreetAddress1']").prop("required", true);
+            } if ($('#checkout_shipping_address_last_name').val().trim() == '') {
+                $("#show").show();
+                $('#checkout_shipping_address_last_name').css({ 'border': '1px solid #d41723' });
+
+
+
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError').html('*Last Name is mandatory');
+
+                $("#tlastname").show();
+                $("#tlastname").css({ 'opacity': '1' });
+
+                //$("[name='StreetAddress1']").prop("required", true);
+            } if ($('#checkout_shipping_address_EmailId').val().trim() == '') {
+                $("#show").show();
+                $('#checkout_shipping_address_EmailId').css({ 'border': '1px solid #d41723' });
+
+
+
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError').html('* EmailId is mandatory');
+
+                $("#temail").show();
+                $("#temail").css({ 'opacity': '1' });
+
+                //$("[name='StreetAddress1']").prop("required", true);
+            } if ($('#checkout_shipping_address_MobileNo').val().trim() == '0') {
+                $("#show").show();
+                $('#checkout_shipping_address_MobileNo').css({ 'border': '1px solid #d41723' });
+
+
+
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError').html('* Mobile Number is mandatory');
+
+                $("#tmobile").show();
+                $("#tmobile").css({ 'opacity': '1' });
+
+                //$("[name='StreetAddress1']").prop("required", true);
+            }
+            if ($('#StreetAddress1').val().trim() == '') {
+                $("#show").show();
+                $('#StreetAddress1').css({ 'border': '1px solid #d41723' });
+
+
+
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError').html('* Plot/Flat No. is mandatory');
+
+                $("#tstreet1").show();
+                $("#tstreet1").css({ 'opacity': '1' });
+
+                //$("[name='StreetAddress1']").prop("required", true);
+            }
+            if ($('#StreetAddress2').val().trim() == '') {
+                $("#show").show();
+                $('#StreetAddress2').css({ 'border': '1px solid #d41723' });
+                $("#tstreet2").show();
+                $("#tstreet2").css({ 'opacity': '1' });
+                //$('#StreetAddress1').css({ 'border': '1px solid #ccc' });
+
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError1').html('* Street Address is mandatory');
+            }
+
+            if ($('#City').val().trim() == '') {
+                $("#show").show();
+                $('#City').css({ 'border': '1px solid #d41723' });
+                //$('#StreetAddress1').css({ 'border': '1px solid #ccc' });
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                $("#tcity").show();
+                $("#tcity").css({ 'opacity': '1' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError2').html('* City is mandatory');
+            }
+            if ($('#StateId').val() == 0) {
+                $("#show").show();
+                $('#StateId').css({ 'border': '1px solid #d41723' });
+                //$('#StreetAddress1').css({ 'border': '1px solid #ccc' });
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError3').html('* State is mandatory');
+            }
+            if ($('#Country').val().trim() == '') {
+                $("#show").show();
+                $('#Country').css({ 'border': '1px solid #d41723' });
+                //$('#StreetAddress1').css({ 'border': '1px solid #ccc' });
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+
+                //$('#PinCode').css({ 'border': '1px solid #ccc' });
+                $('#lblError4').html('* Country is mandatory');
+            }
+            if ($('#PinCode').val() == '' || $('#PinCode').val() == 0) {
+                $("#show").show();
+                $('#PinCode').css({ 'border': '1px solid #d41723' });
+                $("#tpincode").show();
+                $("#tpincode").css({ 'opacity': '1' });
+                //$('#StreetAddress1').css({ 'border': '1px solid #ccc' });
+                //$('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                //$('#City').css({ 'border': '1px solid #ccc' });
+                //$('#StateId').css({ 'border': '1px solid #ccc' });
+                //$('#Country').css({ 'border': '1px solid #ccc' });
+
+                $('#lblError5').html('* PinCode is mandatory');
+            }
+            if ($('#StreetAddress1').val().trim() != '') {
+                $('#StreetAddress1').css({ 'border': '1px solid #ccc' });
+                $("#tstreet1").css({ 'opacity': '0' });
+            }
+            if ($('#StreetAddress2').val().trim() != '') {
+
+                $('#StreetAddress2').css({ 'border': '1px solid #ccc' });
+                $("#tstreet2").css({ 'opacity': '0' });
+            }
+            if ($('#City').val().trim() != '') {
+
+                $('#City').css({ 'border': '1px solid #ccc' });
+                $("#tcity").css({ 'opacity': '0' });
+            }
+            if (($('#PinCode').val() != '' || $('#PinCode').val() != 0)) {
+
+                $('#PinCode').css({ 'border': '1px solid #ccc' });
+                tpincode
+                $("#tpincode").css({ 'opacity': '0' });
+            }
+        }
+
+
+        $("#pay").click(function () {
+            if ($('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+                checkAddress();
+            }
+            var streetaddress1 = $('#StreetAddress1').val();
+            var streetaddress2 = $('#StreetAddress2').val();
+            var landMark = $('#LandMark').val();
+            var city = $('#City').val();
+            var state = $('#StateId').val();
+            var country = $('#Country').val();
+            var pincode = $('#PinCode').val();
+            var userId = $('#userId').val();
+            //  "{ 'StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }"
+            $(".loading").show().fadeOut(10000);
+            window.location.href = "../../Home/checkout?Type=Payment&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId;
+            //var Type = "Payment";
+            //alert(Type);
+            //$.ajax({
+            //    //contentType: "application/json; charset=utf-8",
+            //    url: '../../Home/UpdateShippingCharges?Type=Payment',
+            //    type: 'Get',
+            //    //data: "{ 'Type':'" + Type + "'}",
+            //    data:"",
+            //    //dataType: 'json',
+            //    success: function (data) {
+            //        alert(data);
+            //        location.reload();
+            //    }
+            //});
+            //$("#pay-show").hide();
+        });
+        
+            //window.location.href = "../../Home/checkoutajax?Type=Razor&StreetAddress1=" + streetaddress1 + "&StreetAddress2=" + streetaddress2 + "&LandMark=" + landMark + "&City=" + city + "&StateId=" + state + "&PinCode=" + pincode + "&CountryId=" + country + "&UserId=" + userId;
+            //var Type = "Payment";
+            //alert(Type);
+            //$.ajax({
+            //    //contentType: "application/json; charset=utf-8",
+            //    url: '../../Home/UpdateShippingCharges?Type=Payment',
+            //    type: 'Get',
+            //    //data: "{ 'Type':'" + Type + "'}",
+            //    data:"",
+            //    //dataType: 'json',
+            //    success: function (data) {
+            //        alert(data);
+            //        location.reload();
+            //    }
+            //});
+            //$("#pay-show").hide();
+
+        /**** new user popup ***/
+        $('#popup-new').hide();
+        $('#new').click(function () {
+            $('#popup-new').show();
+            $('#so-groups #popup-new').show().css({ 'opacity': '1', 'top': '0' });
+            //$('.popup-close').close();
+
+        })
+        /**** new user popup ends***/
+        $('#popup-categories').hide();
+        $('#popup-cod').hide().css({ 'opacity': '0', 'top': '-100%' });
+
+        $('#categories').click(function () {
+            if ($('#checkout_shipping_address_first_name').val().trim() == '' || $('#checkout_shipping_address_last_name').val().trim() == '' || $('#checkout_shipping_address_EmailId').val().trim() == '' || $('#checkout_shipping_address_MobileNo').val().trim() == '0' || $('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#LandMark').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+                checkAddress();
+            }
+            else {
+                $('#popup-categories').show();
+                $('#popup-cod').hide().css({ 'opacity': '0', 'top': '-100%' });
+                $('#so-groups #popup-categories').show().css({ 'opacity': '1', 'top': '0' });
+                $('.popup-close').close();
+            }
+        })
+
+        $('.popup-close').click(function () {
+            $('#so-groups .popup-hidden').hide().css({ 'opacity': '0', 'top': '-100%' });
+        })
+
+        function closeCODPopup() {
+            $('#so-groups .popup-hidden').hide().css({ 'opacity': '0', 'top': '-100%' });
+        }
+
+
+        function PopupCheck() {
+            if ($('#checkout_shipping_address_first_name').val().trim() == '' || $('#checkout_shipping_address_last_name').val().trim() == '' || $('#checkout_shipping_address_EmailId').val().trim() == '' || $('#checkout_shipping_address_MobileNo').val().trim() == '0' || $('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+                checkAddress();
+            }
+            else {
+                var firstname = $('#checkout_shipping_address_first_name').val();
+                var lastname = $('#checkout_shipping_address_last_name').val();
+                var EmailId = $('#checkout_shipping_address_EmailId').val();
+                var MobileNo = $('#checkout_shipping_address_MobileNo').val();
+
+
+                var streetaddress1 = $('#StreetAddress1').val();
+                var streetaddress2 = $('#StreetAddress2').val();
+                var landMark = $('#LandMark').val();
+                var city = $('#City').val();
+                var state = $('#StateId').val();
+                var country = $('#Country').val();
+                var pincode = $('#PinCode').val();
+                var userId = $('#userId').val();
+
+                $("#btnCOD").attr("disabled", true);
+                $("#btnPayment").attr("disabled", true);
+                $("#rzp-button1").attr("disabled", true);
+
+
+                $.ajax({
+                    contentType: "application/json; charset=utf-8",
+                    url: '../../Home/CashOnDelivery',
+                    type: 'post',
+                    data: "{ 'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
+                    dataType: 'json',
+                    success: function (data) {
+
+                        if (data == "failure") {
+                            alert("Your cart is empty please add to continue");
+
+                            window.location.href = "../../../Home/index"
+                        }
+
+                        if (data == "Success") {
+                            VerifyOTP();
+                            //$('#popup-cod').show().css({ 'opacity': '1', 'top': '0' });
+                            //$('#popup-categories').hide();
+                        }
+
+                        else if (data == "login") {
+                            window.location.href = "../../Home/login";
+                        }
+                        else {
+                            $('#popup-categories').show();
+                        }
+                    }
+                });
+            }
+        }
+
+        function razorpayajaxcall(amount, id) {
+            //alert(amount);
+            var firstname = $('#checkout_shipping_address_first_name').val();
+            var lastname = $('#checkout_shipping_address_last_name').val();
+            var EmailId = $('#checkout_shipping_address_EmailId').val();
+            var MobileNo = $('#checkout_shipping_address_MobileNo').val();
+
+            //var Otp = $('#txtOtp').val();
+            var streetaddress1 = $('#StreetAddress1').val();
+            var streetaddress2 = $('#StreetAddress2').val();
+            var landMark = $('#LandMark').val();
+            var city = $('#City').val();
+            var state = $('#StateId').val();
+            var country = $('#Country').val();
+            var pincode = $('#PinCode').val();
+            var userId = $('#userId').val();
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/razorajaxcall?amount=' + amount + '&response=' + id + '',
+                type: 'post',
+                data: "{ 'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
+                dataType: 'json',
+                success: function (data) {
+                    /*if (data == "Success") {*/
+                        //alert('1');
+                    window.location.href = "../../Home/PaymentStatus?Ptransid=" + data;
+                    //}
+                    //else {
+                    //    //alert('failed');
+                    //    //$('#popup-cod').show().css({ 'opacity': '1', 'top': '0' });
+                    //    //$('#popup-categories').hide();
+                    //}
+                }
+            });
+        }
+
+        function VerifyOTP() {
+            //var Otp = $('#txtOtp').val();
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/VerifyOTP?Otp=123456',
+                type: 'post',
+                dataType: 'json',
+                success: function (data) {
+                    window.location.href = data;
+                    //if (data == "Success") {
+                    //    window.location.href = "../../Home/PaymentStatus";
+                    //}
+                    //else {
+                    //    alert('Invalid Otp');
+                    //    $('#popup-cod').show().css({ 'opacity': '1', 'top': '0' });
+                    //    $('#popup-categories').hide();
+                    //}
+                }
+            });
+        }
+        function Pay_U_adrress_check() {
+            //alert();
+            if ($('#checkout_shipping_address_first_name').val().trim() == '' || $('#checkout_shipping_address_last_name').val().trim() == '' || $('#checkout_shipping_address_EmailId').val().trim() == '' || $('#checkout_shipping_address_MobileNo').val().trim() == '0' || $('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+                //alert('h');
+                checkAddress();
+            }
+            else {
+                var firstname = $('#checkout_shipping_address_first_name').val();
+                var lastname = $('#checkout_shipping_address_last_name').val();
+                var EmailId = $('#checkout_shipping_address_EmailId').val();
+                var MobileNo = $('#checkout_shipping_address_MobileNo').val();
+
+                //document.getElementById('submit_Pay_U').click();
+                var streetaddress1 = $('#StreetAddress1').val();
+                var streetaddress2 = $('#StreetAddress2').val();
+                var landMark = $('#LandMark').val();
+                var city = $('#City').val();
+                var state = $('#StateId').val();
+                var country = $('#Country').val();
+                var pincode = $('#PinCode').val();
+                var userId = $('#userId').val();
+                $("#btnPayment").attr("disabled", true);
+                $("#btnCOD").attr("disabled", true);
+                $.ajax({
+                    contentType: "application/json; charset=utf-8",
+                    url: "../../Home/payumoney",
+                    type: 'post',
+                    //data: JSON.stringify(data),
+                    data: "{'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
+                    dataType: 'json',
+                    success: function (json) {
+
+                        if (json['checksum'] == "1") {
+                            alert("Your cart is empty please add to continue");
+
+                            window.location.href = "../../../Home/index"
+                        }
+                        else {
+                            var id = getUrlParam('Ptransid');
+                            if (id == undefined) {
+                                var furl = $('#furl').val();
+                                var addedtransid = furl + "?Ptransid=" + json.encrypted;
+                                //$('#furl').val(addedtransid);
+                                var surl = $('#surl').val();
+                                var addedtransids = surl + "?Ptransid=" + json.encrypted;
+                                $('#surl').val(addedtransids);
+                            }
+                            pay_U_fillform(json.transid)
+                        }
+                    }
+                });
+            }
+        }
+        function getUrlParam(name) {
+            var results = new RegExp('[\\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            return (results && results[1]) || undefined;
+        }
+        function apply() {
+
+            var status = "true";
+            updatecheckboxajaxcall(status);
+
+            //var shipcharges = $("#getshippingcharges").text();
+            //var shipchargesint = parseInt(shipcharges);
+            var shipchargesint = 50;
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/Wallet',
+                type: 'post',
+                dataType: 'json',
+                success: function (data) {
+                    if (data == "failureee") {
+
+                        //alert('succes')
+                    }
+                    else {
+                        //alert('Cashback applied');
+
+                        walletbaldeb = data.walletdebamountt
+                        if (data.totalsumm >= 1000) {
+
+                            shipchargesint = 0;
+                        }
+                        if (document.getElementById("pay").checked) {
+                            $("#pay").prop("checked", true)
+                            //alert("1");
+                            $("#btnPayment").show();
+                            $("#rzp-button1").hide();
+                            $("#Nopayment").show();
+
+                            //since razor pay and paytm are removed we made pay u default
+
+                        }
+                        if (document.getElementById("pays").checked) {
+                            //alert("here 2 needs to be selected");
+                            $("#pays").prop("checked", true)
+                            //alert("2");
+                            $("#btnPayment").hide();
+                            $("#rzp-button1").show();
+                            $("#Nopayment").hide();
+
+                        }
+                        if (document.getElementById("cash").checked) {
+                            //since razor pay and paytm are removed we made pay u default
+                            $("#Pay_U_radio").prop("checked", true)
+                            //$("#pays").prop("checked", true)
+                            //alert("3");
+                            $("#btn_Pay_U_Money").show();
+                            $("#rzp-button1").hide();
+                        }
+                        if (document.getElementById("Pay_U_radio").checked) {
+                            $("#Pay_U_radio").prop("checked", true)
+                            //alert("4");
+                            $("#btn_Pay_U_Money").show();
+                            $("#rzp-button1").hide();
+                        }
+
+                        var x = data.grandtotall + shipchargesint;
+                        var subtotalalter = parseInt(x) - shipchargesint + data.walletdebamountt;
+                        if (subtotalalter < 0) {
+                            subtotalalter = 0;
+                        }
+                        //alert(x - shipchargesint);
+                        //$("#CODoptiontag").prop("checked", false);
+                        //$("#pay").prop("checked", true)
+                        //$("#Paytmoptiontag").prop("checked", true);
+                        //
+                        //alert(data.grandtotall);
+                        //alert(shipchargesint)
+                        //alert(x);
+                        //$("#pay").prop("checked", true)
+                        $('#btnCash').hide();
+                        $('#amount').val(x + '.00');
+                        newhash();
+                        //$('#btnPayment').show();
+                        $("#CODtagtohide").hide();
+                        $('#walletpayalter1').html('Rs.' + x);
+                        $('#walletpayalter2').html('Rs.' + subtotalalter);
+                        $('#walletpayalter3').html('Rs.' + x);
+                        $('#walletpayalter4').html('Rs.' + x);
+                        $('#walletpayalter5').html('Rs.' + x);
+                        $('#walletpayalter6').html('Rs.' + x);
+                        $('#walletpayalter7').html('Pay ');
+                        $('#walletpayalter8').html('Pay ');
+                        $('#walletpayalter9').html('Pay ');
+                        $('#walletpayalter10').html('Pay ');
+                        $('#fetchforrazor').html(x);
+                        $('#walletdebamounttxt').val(data.walletdebamountt);
+                        $('#debitedamountfromwallet').html(data.walletdebamountt);
+                        $('#shippingchargestag').html('Rs.' + shipchargesint);
+                        $('#divhide').show();
+                        $('#walletdebamountlab').html('Rs.' + data.walletdebamountt);
+
+                    }
+                }
+            })
+        }
+
+        function remove() {
+            var status = "false";
+            updatecheckboxajaxcall(status);
+            //document.getElementById("myCheck").checked = false;
+            //$('#RefreshPage').click(function () {
+            location.reload();
+            //});
+
+        }
+
+        function updatecheckboxajaxcall(status) {
+            var statuss = status;
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/updatecheckboxsession?checkboxsession=' + statuss,
+                type: 'post',
+                dataType: 'json',
+                success: function (data) {
+                    //alert(data);
+                }
+            })
+        }
+        $(document).ready(function () {
+            $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: '../../Home/Appliedoffersajaxcall',
+                type: 'get',
+                dataType: 'json',
+                success: function (data) {
+                    //alert(data.coupon_name);
+                    //hide or show applied offer div
+                    if (data.coupon_name == "") {
+                        $("#applied_offers_div").hide();
+                    }
+                    else {
+                        $("#applied_offers_div").show();
+                    }
+                    //-----------
+
+
+                    $("#coupon_name_here").html(data.coupon_name);
+                    $("#coupon_desc_here").html(data.coupon_description);
+                    $("#amount_saved_here").html(data.Amount_saved);
+                }
+            })
+        });
+    </script>
+    <script type="text/javascript" class="analytics">
+        function MakePaytm() {
+            if ($('#StreetAddress1').val().trim() == '' || $('#StreetAddress2').val().trim() == '' || $('#City').val().trim() == '' || $('#StateId').val() == 0 || $('#Country').val().trim() == '' || ($('#PinCode').val() == '' || $('#PinCode').val() == 0)) {
+                checkAddress();
+            }
+            else {
+                //var data = {};
+                //data.streetaddress1 = $('#StreetAddress1').val();
+                //data.streetaddress2 = $('#StreetAddress2').val();
+                //data.landMark = $('#LandMark').val();
+                //data.city = $('#City').val();
+                //data.state = $('#StateId').val();
+                //data.country = $('#Country').val();
+                //data.pincode = $('#PinCode').val();
+                //data.userId = $('#userId').val();
+                var streetaddress1 = $('#StreetAddress1').val();
+                var streetaddress2 = $('#StreetAddress2').val();
+                var landMark = $('#LandMark').val();
+                var city = $('#City').val();
+                var state = $('#StateId').val();
+                var country = $('#Country').val();
+                var pincode = $('#PinCode').val();
+                var userId = $('#userId').val();
+
+                $("#btnPayment").attr("disabled", true);
+                $("#btnCOD").attr("disabled", true);
+                $("#rzp-button1").attr("disabled", true);
+
+
+                $.ajax({
+                    contentType: "application/json; charset=utf-8",
+                    url: "../../Home/Paytm",
+                    type: 'post',
+                    //data: JSON.stringify(data),
+                    data: "{ 'StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
+                    dataType: 'json',
+                    success: function (json) {
+
+                        if (json['checksum'] == "1") {
+                            alert("Your cart is empty please add to continue");
+
+                            window.location.href = "../../../Home/index"
+                        }
+                        else {
+                            var MID = json['MID'];
+                            var RequestType = json['REQUEST_TYPE'];
+                            var userId = json['CUST_ID'];
+                            var orderAmount = json['TXN_AMOUNT'];
+                            var merchantTxnId = json['ORDER_ID'];
+                            var currency = "INR";
+                            var checksum = json['checksum'];
+                            var channelId = json['CHANNEL_ID'];
+                            var industryTypeId = json['INDUSTRY_TYPE_ID'];
+                            var webSite = json['WEBSITE'];
+                            var mobileNo = json['MOBILE_NO'];
+                            var email = json['EMAIL'];
+                            var param = "REQUEST_TYPE=" + RequestType + "&MID=" + MID + "&ORDER_ID=" + merchantTxnId + "&CUST_ID=" + userId + "&TXN_AMOUNT=" + orderAmount + "&CHANNEL_ID=" + channelId + "&INDUSTRY_TYPE_ID=" + industryTypeId + "&WEBSITE=" + webSite + "&MOBILE_NO=" + mobileNo + "&EMAIL=" + email + "&CHECKSUMHASH=" + checksum;
+                            //var marchantPaytmUrlpart = "https://pguat.paytm.com/oltp-web/processTransaction?" + param;
+                            var marchantPaytmUrlpart = "https://secure.paytm.in/oltp-web/processTransaction?" + param;
+
+                            submitPaytmForm(marchantPaytmUrlpart);
+                        }
+                    }
+                });
+            }
+        }
+
+        function submitPaytmForm(marchantPaytmUrlpart) {
+            //alert(marchantPaytmUrlpart);
+            $("#form1").attr('action', marchantPaytmUrlpart);
+            $("#form1").attr('method', 'POST');
+            $('#form1').submit();
+        }
+
+        (function () {
+            var customDocumentWrite = function (content) {
+                var jquery = null;
+
+                if (window.jQuery) {
+                    jquery = window.jQuery;
+                } else if (window.Checkout && window.Checkout.$) {
+                    jquery = window.Checkout.$;
+                }
+
+                if (jquery) {
+                    jquery('body').append(content);
+                }
+            };
+
+            var trekkie = window.ShopifyAnalytics.lib = window.trekkie = window.trekkie || [];
+            if (trekkie.integrations) {
+                return;
+            }
+            trekkie.methods = [
+                'identify',
+                'page',
+                'ready',
+                'track',
+                'trackForm',
+                'trackLink'
+            ];
+            trekkie.factory = function (method) {
+                return function () {
+                    var args = Array.prototype.slice.call(arguments);
+                    args.unshift(method);
+                    trekkie.push(args);
+                    return trekkie;
+                };
+            };
+            for (var i = 0; i < trekkie.methods.length; i++) {
+                var key = trekkie.methods[i];
+                trekkie[key] = trekkie.factory(key);
+            }
+            trekkie.load = function (config) {
+                trekkie.config = config;
+                var script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.onerror = function (e) {
+                    (new Image()).src = '//v.shopify.com/internal_errors/track?error=trekkie_load';
+                };
+                script.async = true;
+                script.src = 'https://cdn.shopify.com/s/javascripts/tricorder/trekkie.storefront.min.js?v=2017.09.05.1';
+                var first = document.getElementsByTagName('script')[0];
+                first.parentNode.insertBefore(script, first);
+            };
+            trekkie.load(
+                { "Trekkie": { "appName": "checkout", "development": false, "defaultAttributes": { "shopId": 24357365, "isMerchantRequest": null, "themeId": 4626251804, "themeCityHash": 8704877844234310412, "checkoutToken": "fd42e7b6ebcc1c8d8e6a2f4ad30f0649" } }, "Performance": { "navigationTimingApiMeasurementsEnabled": true, "navigationTimingApiMeasurementsSampleRate": 0.1 }, "Clickstream": {}, "Session Attribution": {} }
+            );
+
+            var loaded = false;
+            trekkie.ready(function () {
+                if (loaded) return;
+                loaded = true;
+
+                window.ShopifyAnalytics.lib = window.trekkie;
+
+
+                var originalDocumentWrite = document.write;
+                document.write = customDocumentWrite;
+                try { window.ShopifyAnalytics.merchantGoogleAnalytics.call(this); } catch (error) { };
+                document.write = originalDocumentWrite;
+
+
+                window.ShopifyAnalytics.lib.page(
+                    "Checkout - Contact information",
+                    { "path": "\/checkout\/contact_information", "search": "", "url": "https:\/\/ss-etrostores.myshopify.com\/24357365\/checkouts\/fd42e7b6ebcc1c8d8e6a2f4ad30f0649" }
+                );
+
+
+                window.ShopifyAnalytics.lib.track(
+                    "Started Order",
+                    { "step": 1, "products": [{ "variantId": 2872543805468, "productId": 207123906588, "category": "Dilac", "sku": "", "name": "Incididunt picanha", "price": "66.00", "quantity": 1, "brand": "Furnicom", "variant": "" }], "currency": "USD", "revenue": "66.00" }
+                );
+
+            });
+
+
+            var eventsListenerScript = document.createElement('script');
+            eventsListenerScript.async = true;
+            eventsListenerScript.src = "assets/js/shop_events_listener.js";
+            document.getElementsByTagName('head')[0].appendChild(eventsListenerScript);
+
+        })();
+    </script>
+
+    <script>
+        $(window).resize(function () {
+            if ($(window).width() < 480) {
+                $('.sidebar-megamenu').css({ "width": "100% !important" });
+            }
+        });
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            var isthereparam = location.search;
+            //alert(isthereparam);
+            if (isthereparam == "" && $("#loginbuttonincheckoutpage").length == 0) {
+                //window.location.href = "../../../Home/checkout?Type=payu";
+            }
+        });
+    </script>
+    <script src="~/Scripts/SHA512.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#City').keyup(function () {
+                this.value = this.value.replace(/[^A-Za-z0-9\./,#\- ]/g, '');
+            });
+            $('#LandMark').keyup(function () {
+                this.value = this.value.replace(/[^A-Za-z0-9\./,#\- ]/g, '');
+            });
+            $('#StreetAddress2').keyup(function () {
+                this.value = this.value.replace(/[^A-Za-z0-9\./,#\- ]/g, '');
+            });
+            $('#StreetAddress1').keyup(function () {
+                this.value = this.value.replace(/[^A-Za-z0-9\./,#\- ]/g, '');
+            });
+
+        });
+        function updatealternatenymber() {
+            //alert($('#AlternateContactNumber').val().length);
+            if ($('#AlternateContactNumber').val().length == 10) {
+                $.ajax({
+                    //contentType: "application/json; charset=utf-8",
+                    url: "../../Home/updatealternatenumber?mobnum=" + $('#AlternateContactNumber').val(),
+                    type: 'Post',
+                    //data: "{ 'Type':'" + Type + "'}",
+                    //dataType: 'json',
+                    success: function (data) {
+
+                        //alert(data);
+                        //$('#divcontent').empty();
+                        //$('#divcontent').append(data);
+                        //getcheckboxdata('Cod');
+
+                    }
+                });
+            }
+            else {
+                alert('Min lenth should be 10');
+            }
+        }
+        //document.getElementById('StreetAddress1').onkeypress = function () {
+        //    if (event.keyCode === 39)
+        //        return false;
+        //}
+        //document.getElementById('StreetAddress2').onkeypress = function () {
+        //    if (event.keyCode === 39)
+        //        return false;
+        //}
+        //document.getElementById('LandMark').onkeypress = function () {
+        //    if (event.keyCode === 39)
+        //        return false;
+        //}
+        //document.getElementById('City').onkeypress = function () {
+        //    if (event.keyCode === 39)
+        //        return false;
+        //}
+    </script>
+    @*
+        <script>
+            $('#LandMark').keyup(function () {
+                this.value = this.value.replace(/[^0-9\.]/g, '');
+            });
+        </script>*@
+    <script>
+
+        $('.otp-wrapper').hide();
+        $('.number-wrapper').show();
+        $("#btnLogin").click(function () {
+            if ($('#txtPwd').val() == '') {
+                alert('Please enter OTP.');
+            }
+        });
+
+        $("#backto-number").click(function () {
+            $('.number-wrapper').show();
+            $('.otp-wrapper').hide();
+        });
+
+
+
+
+
+        var otp_inputs = document.querySelectorAll(".otp__digit")
+        var mykey = "0123456789".split("")
+        otp_inputs.forEach((_) => {
+            _.addEventListener("keyup", handle_next_input)
+        })
+        function handle_next_input(event) {
+            let current = event.target
+            let index = parseInt(current.classList[1].split("__")[2])
+            current.value = event.key
+
+            if (event.keyCode == 8 && index > 1) {
+                current.previousElementSibling.focus()
+            }
+            if (index < 6 && mykey.indexOf("" + event.key + "") != -1) {
+                var next = current.nextElementSibling;
+                next.focus()
+            }
+            var _finalKey = ""
+            for (let { value } of otp_inputs) {
+                _finalKey += value
+            }
+            $('#txtPwd').val(_finalKey);
+            //if (_finalKey.length == 6) {
+            //    //document.querySelector("#_otp").classList.replace("_notok", "_ok")
+            //   /* document.querySelector("#_otp").innerText = _finalKey*/
+            //} else {
+            //    document.querySelector("#_otp").classList.replace("_ok", "_notok")
+            //    document.querySelector("#_otp").innerText = _finalKey
+            //}
+        }
+
+    </script>
+    <style>
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            -webkit-box-align: stretch;
+            -ms-flex-align: stretch;
+            align-items: stretch;
+        }
+
+        .input-group-prepend {
+            display: flex;
+            margin-right: -1px;
+        }
+
+        .input-group-text {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+            padding: 0.375rem 0.75rem 0;
+            margin-bottom: 0;
+            height: 45px;
+            min-width: 32px;
+            font-weight: 400;
+            line-height: 0;
+            color: #495057;
+            text-align: center;
+            white-space: nowrap;
+            /*background-color: #f7f8f8;*/
+            border-bottom: 1px solid #ced4da;
+            border-radius: 0.25rem;
+        }
+
+        .input-group #txtUserName {
+            position: relative;
+            -webkit-box-flex: 1;
+            -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+            width: 1%;
+            margin-bottom: 0;
+        }
+
+        .buttons .btn {
+            margin-right: 20px;
+            margin-top: 30%;
+        }
+
+
+        #so-groups .popup-small {
+            max-width: 400px;
+        }
+
+        #so-groups .popup-header {
+            padding-top: 15px;
+            padding-bottom: 10px;
+        }
+
+        #so-groups .popup-content {
+            width: 400px;
+        }
+
+        #so-groups div.nav-secondary .btn {
+            padding: 0.87em 1.7em;
+            margin-top: 25px;
+        }
+
+            #so-groups div.nav-secondary .btn.btn-danger {
+                background: #ef244d;
+                margin-top: 25px;
+                float: left
+            }
+
+            #so-groups div.nav-secondary .btn.btn-primary {
+                float: right
+            }
+
+        .payment-wrap {
+            /*border: 1px solid #ccc;*/
+            border-radius: 5px;
+            /*background: #f1f1f1;*/
+            padding: 5px 20px 0 20px;
+            margin-top: 15px;
+        }
+
+            .payment-wrap .radio {
+                border-bottom: 1px solid #ddd;
+                padding-bottom: 5px;
+                margin-bottom: 20px;
+            }
+
+                .payment-wrap .radio:last-child {
+                    border-bottom: transparent;
+                    margin-bottom: 5px;
+                }
+
+            .payment-wrap input[type='radio'] {
+                -webkit-appearance: radio;
+            }
+
+        #pay-show {
+            padding: 5px;
+        }
+
+        #so-groups {
+            margin-top: 45px;
+        }
+
+        .loading {
+            background: url(../../assets/images/loader.gif) top center #fff;
+            position: fixed;
+            left: 0;
+            text-align: center;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: 15%;
+            height: 100%;
+            z-index: 100;
+            opacity: 0.5;
+        }
+
+        .toolti-inner {
+            max-width: 200px;
+            padding: .25rem .5rem;
+            color: #fff;
+            text-align: center;
+            background-color: #000;
+            border-radius: .25rem;
+        }
+
+        .toolti .arrow {
+            position: absolute;
+            display: block;
+            width: .8rem;
+            height: .4rem;
+            left: 46px;
+            bottom: 0;
+        }
+
+            .toolti .arrow::before {
+                position: absolute;
+                content: "";
+                border-color: transparent;
+                border-style: solid;
+                top: 4px;
+                border-width: .4rem .4rem 0;
+                border-top-color: #000;
+            }
+
+        .toolti {
+            position: absolute;
+            z-index: 1070;
+            display: block;
+            margin: 0;
+            top: -25px;
+            left: 95px;
+            font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+            text-align: start;
+            text-decoration: none;
+            text-shadow: none;
+            text-transform: none;
+            letter-spacing: normal;
+            word-break: normal;
+            word-spacing: normal;
+            white-space: normal;
+            line-break: auto;
+            font-size: 11px;
+            word-wrap: break-word;
+            opacity: 0;
+        }
+
+        .main, .sidebar {
+            box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.3);
+            margin-top: 10px;
+            margin-bottom: 5px;
+            padding: 30px 20px;
+        }
+
+        .sidebar {
+            box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.3);
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .section__title {
+            border-bottom: 1px solid #ebebeb;
+            padding-bottom: 10px !important;
+        }
+
+        .order-summary__sections {
+            background: #fbfbfb;
+            padding: 0 20px;
+            width: auto;
+            margin: 0px 10px 0 10px;
+            box-shadow: -2px 0px 13px -10px rgba(0,0,0.2);
+        }
+
+        .sidebar .section__header {
+            margin-bottom: 0;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            display: none;
+        }
+
+        .otp-input-fields {
+            margin: 25px auto 20px;
+            background-color: white;
+            max-width: 400px;
+            width: auto;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .otp-input-fields input {
+                height: 45px;
+                width: 50px;
+                background-color: transparent;
+                border-radius: 4px;
+                text-align: center;
+                outline: none;
+                box-shadow: 0 0 7px -4px rgba(0,0,0,0.5) !important;
+                font-size: 20px;
+                color: #000;
+            }
+
+                .otp-input-fields input::-webkit-outer-spin-button, .otp-input-fields input::-webkit-inner-spin-button {
+                    -webkit-appearance: none;
+                    margin: 0;
+                }
+
+                .otp-input-fields input[type=number] {
+                    -moz-appearance: textfield;
+                }
+
+                .otp-input-fields input:focus {
+                    border-width: 2px;
+                    border-color: #21bec6;
+                    font-size: 20px;
+                }
+    </style>

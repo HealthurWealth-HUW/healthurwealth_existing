@@ -1,0 +1,502 @@
+﻿@model IEnumerable<Utility.ProductListDTO>
+
+@{
+    ViewBag.Title = Request.Url.AbsolutePath.Split('/')[3].Replace("-", " ");
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"];
+    string ImgUrl = System.Configuration.ConfigurationManager.AppSettings["ImgUrl"];
+    string SuperCategory = Request.Url.AbsolutePath.Split('/')[1].Replace("-", " ");
+    string Category = Request.Url.AbsolutePath.Split('/')[2].Replace("-", " ");
+    string SubCategory = Request.Url.AbsolutePath.Split('/')[3].Replace("-", " ");
+    string SuperCategoryId = Request.Url.AbsolutePath.Split('/')[4];
+    string CategoryId = Request.Url.AbsolutePath.Split('/')[5];
+    string SubCategoryId = Request.Url.AbsolutePath.Split('/')[6];
+}
+<section id="breadcrumbs" class=" breadcrumbbg">
+    <div class="breadcrumbwrapper">
+        <div class="container">
+            <div class="breadcrumbtitle">
+                <h1>@SubCategory</h1>
+                <nav>
+                    <ol class="breadcrumb" itemscope>
+                        <li itemprop="itemlistelement" itemscope>
+                            <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
+                                <span itemprop="name">Home</span>
+                            </a>
+                            <meta itemprop="position" content="1" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope>
+                            <span itemprop="item"><a href="@ApiUrl/@SuperCategory.Replace(" ","-")/@SuperCategoryId"><span itemprop="name">@SuperCategory</span></a></span>
+                            <meta itemprop="position" content="2" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope>
+                            <span itemprop="item"><a href="@ApiUrl/@SuperCategory.Replace(" ","-")/@Category.Replace(" ","-")/@SuperCategoryId/@CategoryId"><span itemprop="name">@Category</span></a></span>
+                            <meta itemprop="position" content="3" />
+                        </li>
+                        <li class="active" itemprop="itemlistelement" itemscope>
+                            <span itemprop="item"><span itemprop="name">@SubCategory</span></span>
+                            <meta itemprop="position" content="4" />
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mb-5 pb-5">
+    <div class="row">
+        <div class="col-sidebar sidebar-fixed col-lg-3 col-md-3">
+            <span id="close-sidebar" class="btn-fixed hidden-md hidden-lg"><i class="fa fa-times"></i></span>
+            <div id="shopify-section-sidebar" class="shopify-section">
+                <div class="block widget-filter yt-left-wrap clearfix">
+                    <div id="layered-navigation">
+                        <div class="block block-layered-nav">
+                            <div class="block-title">
+                                <strong><span>Shop By</span></strong>
+                            </div>
+                            <div class="block-content">
+                                <dl id="narrow-by-list">
+                                    <div class="widget widget-category">
+                                        <dt class="category-filter">@Model.Select(x => x.CategoryName).FirstOrDefault()</dt>
+                                        <div class="widget-content">
+                                            <ul class="toggle-menu list-menu">
+                                                @foreach (var data in ViewBag.CategoriesList)
+                                                {
+                                                    foreach (var item in data.GetType().GetProperty("SubCategories").GetValue(data, null))
+                                                    {
+                                                        <li>
+                                                            <a href="../../../@item.GetType().GetProperty("SubCategoryName").GetValue(item, null)/@Model.Select(x=>x.SuperCategoryId).FirstOrDefault()/@data.GetType().GetProperty("CategoryId").GetValue(data, null)/@item.GetType().GetProperty("SubCategoryId").GetValue(item, null)"><label>@*<input type="checkbox" />*@@item.GetType().GetProperty("SubCategoryName").GetValue(item, null)</label>@*<span class="count"></span>*@</a>
+                                                        </li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="filter-tags">
+                                        <dt>
+                                            <span class="category-filter">Price</span>
+                                            <a href="javascript:void(0)" class="clear" style="display:none">
+                                                Clear
+                                            </a>
+                                        </dt>
+                                        <dd>
+                                            <ol>
+                                                <li>
+                                                    <input type="checkbox" value="0-2500" />
+                                                    <label>Below 2,500</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    <input type="checkbox" value="2501-5000" />
+                                                    <label>2,501 - 5,000</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    <input type="checkbox" value="5001-7500" />
+                                                    <label>5,001 - 7,500</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    <input type="checkbox" value="7501-10000" />
+                                                    <label>7,501 - 10,000</label>
+                                                </li>
+                                                <br />
+                                                <li>
+                                                    <input type="checkbox" value="10000-1000000" />
+                                                    <label>Above 10,000</label>
+                                                </li>
+                                            </ol>
+                                        </dd>
+                                    </div>
+                                    <div class="widget widget-category">
+                                        <dt class="category-filter">BRANDS</dt>
+                                        <div class="widget-content" style="height: 300px; overflow-y: scroll;">
+                                            <ul class="toggle-menu list-menu">
+                                                @foreach (var item in ViewBag.Brand)
+                                                {
+                                                    <li>
+                                                        <a href="#"><label><input type="checkbox" name="Brand" @*onclick="getSelectedProducts(1,1,1, this)"*@> &nbsp;@item.GetType().GetProperty("Brand").GetValue(item, null)</label>@*<span class="count"></span>*@</a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix clr clear"></div>
+                <div class="block sidebar-html">
+                    <h3 class="block-title">Custom Services</h3>
+                    <div class="widget-content">
+                        <div class="rte-setting">
+                            <div class="services-sidebar">
+                                <ul>
+                                    <li>
+                                        <div class="service-content">
+                                            <div class="service-icon" style="font-size: 30px;">
+                                                <em class="fa fa-truck"><span class="hidden">Icon</span></em>
+                                            </div>
+
+                                            <div class="service-info">
+                                                <h4><a href="#" title="Cash on delivery">COD</a></h4>
+                                                <p>COD Available</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="service-content">
+                                            <div class="service-icon" style="font-size: 30px;">
+                                                <em class="fa fa-support"><span class="hidden">Icon</span></em>
+                                            </div>
+
+                                            <div class="service-info">
+                                                <h4><a href="#" title="Support 24/7">Support 24/7</a></h4>
+                                                <p>Email Support</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    @*<li>
+                                            <div class="service-content">
+                                                <div class="service-icon" style="font-size: 30px;">
+                                                    <em class="fa fa-refresh"><span class="hidden">Icon</span></em>
+                                                </div>
+
+                                                <div class="service-info">
+                                                    <h4><a href="#" title="Free return">Free return</a></h4>
+                                                    <p>365 a day</p>
+                                                </div>
+                                            </div>
+                                        </li>*@
+                                    <li>
+                                        <div class="service-content">
+                                            <div class="service-icon" style="font-size: 25px; position: relative; top: 4px;">
+                                                <em class="fa fa-credit-card"><span class="hidden">Icon</span></em>
+                                            </div>
+
+                                            <div class="service-info">
+                                                <h4><a href="#" title="Payment method">Payment method</a></h4>
+                                                <p>Secure payment </p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<style>
+                        @media (min-width: 768px) {
+                            .template-collection .col-sidebar {
+                                display: block !important;
+                            }
+                        }
+                    </style>*@
+            </div>
+        </div>
+        <div class="sidebar-overlay"></div>
+        <div class="col-main col-lg-9 col-md-9">
+            <div id="shopify-section-collection-info" class="shopify-section">
+                <a href="javascript:void(0)" class="open-sidebar btn btn-secondary hidden-lg hidden-md hidden-sm hidden-xs"><i class="fa fa-filter"></i> Shop by Filters </a>               
+            </div>
+            <div id="shopify-section-collection-template" class="shopify-section">
+                <style>
+                    .grid__item--collection-template .grid-view-item__image {
+                        max-height: 345px;
+                    }
+                </style>
+                <div data-section-id="collection-template" data-section-type="collection-template" class="products-collection">
+                    <div class="product-wrapper" id="Collection">
+                        <div class="products-listing products-grid grid row  grid--view-itemss">
+                            @if (Model.Count()!=0){ 
+                            foreach (var item in Model)
+                            {
+                                <div class="product-layout grid__item grid__item--collection-template col-md-4 col-sm-4 col-xxs-6 col-xs-6  mb-5 pb-4">
+                                    <div class="product-item" data-id="product-211334266908">
+                                        <div class="product-item-container grid-view-item   ">
+                                            <div class="left-block">
+                                                <div class="product-image-container product-image">
+                                                    <a class="grid-view-item__link image-ajax" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">
+                                                        <img class="img-responsive" src="@item.ProductImgUrl.Replace("~", ImgUrl)" alt="" />
+                                                        
+                                                    </a>
+                                                    @if (item.Quantity == 0)
+                                                    {
+                                                        <div class="label-info">
+                                                            <span class="label-stock label label2  font-ct">Out of Stock</span>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                @if (item.ProductDiscountPercentage != 0)
+                                                {
+                                                    <div class="box-label">
+                                                        <span class="label-product label-sale">
+                                                            <span class="hidden">Sale</span>
+                                                            @item.ProductDiscountPercentage % Off
+                                                        </span>
+                                                    </div>
+                                                }
+
+                                            </div>
+                                            <div class="right-block">
+                                                <div class="caption">
+                                                    @if (item.ProductName.Length > 30)
+                                                    {
+                                                        <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName.Substring(0, 30)...</a></h4>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h4 class="title-product"><a class="product-name" title="@item.ProductName" href="@ApiUrl/product/@item.ProductName.Replace(" ","-")/@item.ProductId">@item.ProductName</a></h4>
+                                                    }
+                                                        <div class="price">
+                                                            <!-- snippet/product-price.liquid -->
+                                                            <span class="visually-hidden">Regular price</span>
+                                                            @if (item.ProductDiscountPercentage != 0)
+                                                            {
+                                                                <span class="price-old"> <span class='money'>Rs. @item.ProductOriginalCost</span> </span>
+                                                            }
+                                                            <span class="price-new"><span class='money'>&nbsp;Rs. @item.ProductCost</span></span>
+
+                                                        </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="text-center">
+                                    <img src="~/assets/images/no-products.png" alt="No Products found image" class="img-responsive center-block" />
+                                    <h4><strong>Sorry! no products found...</strong></h4>
+                                </div>
+                            }
+                        </div>
+                        @*<div class="padding">
+                                <div class="toolbar-bottom">
+                                    <ul class="pagination a-center">
+                                        <li class="disabled"><span><i class="fa fa-angle-left"></i> </span></li>
+                                        <li class="active"><span>1</span></li>
+                                        <li>
+                                            <a href="/collections/electronic?page=2" title="">2</a>
+                                        </li>
+                                        <li class="next"><a href="/collections/electronic?page=2" title="Next &raquo;"><i class="fa fa-angle-right"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="model-popup">
+    <!--   Popup Cart -->
+    <div class="popup_cart bg_1 modal-pu pu-cart">
+        <div class="popup_content">
+            <div class="container a-center">
+                <div class="popup_inner">
+                    <a class="popup_close close-pu" href="#" title=""><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 37 40"><path d="M21.3 23l11-11c.8-.8.8-2 0-2.8-.8-.8-2-.8-2.8 0l-11 11-11-11c-.8-.8-2-.8-2.8 0-.8.8-.8 2 0 2.8l11 11-11 11c-.8.8-.8 2 0 2.8.4.4.9.6 1.4.6s1-.2 1.4-.6l11-11 11 11c.4.4.9.6 1.4.6s1-.2 1.4-.6c.8-.8.8-2 0-2.8l-11-11z" /></svg></a>
+                    <div class="product-image">
+                        <img alt="" src="/assets/images/ajax-loader.gif?12703473992625957019" style="max-width:100px; height:auto" />
+                    </div>
+                    <div class="product-info">
+                        <p class="product-name"></p>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="window.location='@ApiUrl/Home//cart'">View Cart</button>
+                            <button class="btn btn-primary" onclick="window.location='@ApiUrl/Home//checkout'">Check out</button>
+                        </div>
+                    </div>
+                    <div class="mesenger-noty"> <p class="success-message btn-cart">Added To Your Shopping Cart!</p></div>
+                </div>
+            </div>
+            <div class="popup_bg">&nbsp;</div>
+        </div>
+    </div>
+    <!--   Newleter -->
+    <!--   Loading Icon -->
+    <div class="ss-loading" style="display: none;"></div>
+</div>
+<div class="clearfix" id="quickview-template" style="display:none">
+    <div class="overlay"></div>
+    <div class="content clearfix">
+        <a href="javascript:void(0)" class="close-quickview"><i class="fa fa-remove"></i></a>
+        <div class="row">
+            <div class="qv-left product-img-box col-md-5">
+                <div class="quickview-image"></div>
+                <div class="more-view-wrapper">
+                    <ul class="product-photo-thumbs owl-carousel"></ul>
+                </div>
+            </div>
+            <div class="qv-right product-shop col-md-7">
+                <div class="product-item">
+                    <h2 class="product-title"><a>&nbsp;</a></h2>
+                    <div class="box-price">
+                        <span class="price price-new"></span>
+                        <span class="compare-price price-old"></span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-inventory">
+                            <label>Availability</label>
+                            <span></span>
+                        </p>
+                        <p class="product-type">
+                            <label>Product type</label>
+                            <span></span>
+                        </p>
+                        <p class="product-vendor">
+                            <label>Vendor</label>
+                            <span></span>
+                        </p>
+                    </div>
+                    <p class="product-description"></p>
+                    <div class="details clearfix">
+                        <form action="/cart/add" method="post" class="variants">
+                            <select name='id' style="display:none"></select>
+                            <div class="product-variants clearfix">
+                            </div>
+                            <div class="add-to-box clearfix">
+                                <div class="total-price">
+                                    <label>Subtotal</label><span class="money"></span>
+                                </div>
+                                <div class="wrap-qty">
+                                    <label>Qty:</label>
+                                    <div class="qty-set">
+                                        <input type="text" name="quantity" value="1" class="quantity">
+                                        <div class="inc button">+</div>
+                                        <div class="dec button">-</div>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" class="btn add-to-cart-btn" data-variants_id="">Add to cart</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    Shopify.doNotTriggerClickOnThumb = false;
+    var selectCallbackQuickview = function (variant, selector) {
+        var productItem = jQuery('.quick-view .product-item');
+        addToCart = productItem.find('.add-to-cart-btn'),
+            productPrice = productItem.find('.price'),
+            comparePrice = productItem.find('.compare-price'),
+            totalPrice = productItem.find('.total-price span');
+
+        if (variant) {
+            if (variant.available) {
+                // We have a valid product variant, so enable the submit button
+                addToCart.removeClass('disabled').removeAttr('disabled').text('Add to cart');
+            } else {
+                // Variant is sold out, disable the submit button
+                addToCart.val(window.inventory_text.sold_out).addClass('disabled').attr('disabled', 'disabled');
+            }
+            productPrice.html(Shopify.formatMoney(variant.price, window.money_format));
+            var form = jQuery('#' + selector.domIdPrefix).closest('form');
+            for (var i = 0, length = variant.options.length; i < length; i++) {
+                var radioButton = form.find('.swatch[data-option-index="' + i + '"] :radio[value="' + variant.options[i] + '"]');
+                if (radioButton.size()) {
+                    radioButton.get(0).checked = true;
+                }
+            }
+            /*recaculate total price*/
+            //try pattern one before pattern 2
+            var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+            var unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+            if (!unitPriceTextMatch) {
+                regex = /([0-9]+[.|,][0-9]+)/g;
+                unitPriceTextMatch = jQuery('.quick-view .price').text().match(regex);
+            }
+            if (unitPriceTextMatch) {
+                var unitPriceText = unitPriceTextMatch[0];
+                var unitPrice = unitPriceText.replace(/[.|,]/g, '');
+                var quantity = parseInt(jQuery('.quick-view input[name=quantity]').val());
+                var totalPrice = unitPrice * quantity;
+                var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+                regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+                if (!totalPriceText.match(regex)) {
+                    regex = /([0-9]+[.|,][0-9]+)/g;
+                }
+                totalPriceText = totalPriceText.match(regex)[0];
+
+                var regInput = new RegExp(unitPriceText, "g");
+                var totalPriceHtml = jQuery('.quick-view .price').html().replace(regInput, totalPriceText);
+                jQuery('.quick-view .total-price span.money').html(totalPriceHtml);
+            }
+            /*end of price calculation*/
+            Currency.convertAll(window.shop_currency, jQuery('select[name=currencies] option:selected').val(), 'span.money', 'money_format');
+            /*begin variant image*/
+            if (variant && variant.featured_image) {
+                var originalImage = jQuery(".quick-view .quickview-image img");
+                var newImage = variant.featured_image;
+                var element = originalImage[0];
+                Shopify.Image.switchImage(newImage, element, function (newImageSizedSrc, newImage, element) {
+                    newImageSizedSrc = newImageSizedSrc.replace(/\?(.*)/, "");
+                    jQuery('.quick-view .more-view-wrapper img').each(function () {
+                        var grandSize = jQuery(this).attr('src');
+                        grandSize = grandSize.replace('compact', 'grande');
+
+                        if (grandSize == newImageSizedSrc) {
+                            jQuery(this).parent().trigger('click');
+                            return false;
+                        }
+                    });
+                });
+            }
+            /*end of variant image*/
+
+        } else {
+            // The variant doesn't exist. Just a safegaurd for errors, but disable the submit button anyway
+            addToCart.text(window.inventory_text.unavailable).addClass('disabled').attr('disabled', 'disabled');
+        }
+    };
+</script>
+
+<script type="text/javascript">
+    jQuery(document).ready(function ($) {
+        var currentAjaxRequest = null;
+        var searchForms = $('form[action="/search"]').css('position', 'relative').each(function () {
+            var input = $(this).find('input[name="q"]');
+            var offSet = input.position().top + input.innerHeight();
+            $('<ul class="box-results"></ul>').css({ 'position': 'absolute', 'left': '0px', 'top': offSet }).appendTo($(this)).hide();
+            input.attr('autocomplete', 'off').bind('keyup change', function () {
+                var term = $(this).val();
+                var form = $(this).closest('form');
+                var searchURL = '/search?type=product&q=' + term;
+                var resultsList = form.find('.box-results');
+                if (term.length >= 3 && term != $(this).attr('data-old-term')) {
+                    $(this).attr('data-old-term', term);
+                    if (currentAjaxRequest != null) currentAjaxRequest.abort();
+                    currentAjaxRequest = $.getJSON(searchURL + '&view=json', function (data) {
+                        resultsList.empty();
+                        if (data.results_count == 0) {
+                            resultsList.hide();
+                        } else {
+                            $.each(data.results, function (index, item) {
+                                var link = $('<a></a>').attr('href', item.url);
+                                link.append('<span class="thumbnail"><img src="' + item.thumbnail + '" /></span>');
+                                link.append('<span class="title_name">' + item.title + '</span>');
+                                link.wrap('<li></li>');
+                                resultsList.append(link.parent());
+                            });
+                            if (data.results_count > 5) {
+                                resultsList.append('<li class="a-center"><span class="btn btn-results"><a href="' + searchURL + '"> All Results (' + data.results_count + ')</a></span></li>');
+                            }
+                            resultsList.fadeIn(200);
+                        }
+                    });
+                }
+            });
+        });
+        $('body').bind('click', function () {
+            $('.box-results').hide();
+        });
+    })
+</script>

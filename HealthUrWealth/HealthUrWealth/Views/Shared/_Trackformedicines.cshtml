@@ -1,0 +1,50 @@
+﻿@model List<Utility.Tbl_Prescriptionorders>
+@if (Model.Count != 0)
+{
+    <script>
+        $(document).ready(function () {
+            $('#trackorderbutton').show();
+        })
+    </script>
+}
+    <div class="row">
+        <h4 class="text-success">Your Orders:@Model.Count</h4>
+        @foreach (var item in Model)
+        {
+            <div class="form-group">
+                <div class="box-shadow box-padd text-left b-all bg-info">
+                    <div class="bg-gray-50 px-3 pt-3 clearfix">
+                        <h4 class="pull-left text-white font-14 mb-0">Order ID: &nbsp;<span class="font-weight-bold">@item.OrderId</span> </h4>
+                        <h4 class="pull-right text-white font-14 mb-3">@Enum.GetName(typeof(Utility.Shared.orderstatus), item.Status)</h4>
+                    </div>
+                    <div class="px-3 pt-4 pb-4" style="min-height:170px;">
+                        <p class="font-14">Patient: <strong class="text-black">@item.PatientName</strong></p>
+                        @if (item.Prescriptionurl != "")
+                        {
+                            <p class="font-14">Order: <strong class="text-black">Prescription Uploaded</strong></p>
+
+                        }
+                        else
+                        {
+                            <p class="font-14">Order: <strong class="text-black">@item.Orderitems</strong></p>
+                        }
+                        <p class="font-14" style="word-break:break-all;">Address: <strong class="text-black">@item.Address*</strong></p>
+                        @if (item.Amount != null)
+                        {
+                            <p>Order Amount: <span class="text-success" style="font-weight:bold;">@item.Amount</span></p>
+
+                        }
+                        else
+                        {
+                            <p>Order Amount: <span class="text-success" style="font-weight:bold;">N/A</span></p>
+
+                        }
+                    </div>
+                    <div class="bg-light-gray px-3 pt-3 clearfix">
+                        <h4 class="text-center text-success font-14"><strong>Order Placed on <span class="font-weight-bold">@item.CreatedOn.Value.ToString("dd/MMM/yyyy")</span></strong></h4>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
