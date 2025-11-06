@@ -67,7 +67,7 @@
       <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="paytm">
-      <HintPath>C:\Users\ZIIS6016\Downloads\paytm.dll</HintPath>
+      <HintPath>..\dlls\paytm.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=106.11.7.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.106.11.7\lib\net452\RestSharp.dll</HintPath>
@@ -192,9 +192,6 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -373,7 +370,6 @@
     <Content Include="Mail_Pages\ProductPending_000.html" />
     <Content Include="Mail_Pages\ShipmentCreated.html" />
     <Content Include="Mail_Pages\UserRequestforOrderCancelling.html" />
-    <Content Include="obj\Debug\HealthUrWealth.csproj.FileListAbsolute.txt" />
     <Content Include="PrescriptionImgs\q2.png" />
     <Content Include="PrescriptionImgs\Untitled.png" />
     <Content Include="PrescriptionImgs\Untitled1.png" />
@@ -403,8 +399,6 @@
     <Content Include="assets\css\fonts\WB2LNay3rHMH1zU8UJnUHBJtnKITppOI_IvcXXDNrsc.woff2" />
     <Content Include="assets\css\fonts\z9rX03Xuz9ZNHTMg1_ghGegdm0LZdjqr5-oayXSOefg.woff2" />
     <Content Include="assets\css\fonts\z9rX03Xuz9ZNHTMg1_ghGT0LW-43aMEzIO6XUTLjad8.woff2" />
-    <Content Include="obj\Debug\DesignTimeResolveAssemblyReferences.cache" />
-    <Content Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
@@ -478,7 +472,6 @@
     <Folder Include="APIController\PrescriptionImgs\" />
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="obj\Debug\TempPE\" />
     <Folder Include="Views\HomeApi\" />
   </ItemGroup>
   <ItemGroup>
