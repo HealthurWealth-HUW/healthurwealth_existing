@@ -295,6 +295,7 @@
     <Content Include="assets\images\slides\slide1.png" />
     <Content Include="assets\images\slides\slide2.png" />
     <Content Include="assets\images\slides\slide3.png" />
+    <Content Include="assets\images\slides\slide4.png" />
     <Content Include="assets\js\api.jquery.js" />
     <Content Include="assets\js\bootstrap-notify.min.js" />
     <Content Include="assets\js\bootstrap-notify.min9c9b.js" />

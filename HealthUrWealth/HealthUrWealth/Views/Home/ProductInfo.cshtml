@@ -46,26 +46,26 @@ else
                 <div class="breadcrumbtitle">
                     @*<h1>@Model.ProductName</h1>*@
                     <nav>
-                        <ol class="breadcrumb" itemscope itemtype="#">
-                            <li itemprop="itemlistelement" itemscope itemtype="#">
+                        <ol class="breadcrumb">
+                            <li itemprop="itemlistelement">
                                 <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
                                     <span itemprop="name">Home</span>
                                 </a>
                                 <meta itemprop="position" content="1" />
                             </li>
-                            <li class="active" itemprop="itemListElement" itemscope itemtype="#">
+                            <li class="active" itemprop="itemListElement">
                                 <span itemprop="item"><a href="@ApiUrl/@Model.SubCategory.Category.SuperCategory.SuperCategoryName.Replace(" ","-")/@Model.SubCategory.Category.SuperCategory.SuperCategoryId"><span itemprop="name">@Model.SubCategory.Category.SuperCategory.SuperCategoryName</span></a></span>
                                 <meta itemprop="position" content="2" />
                             </li>
-                            <li class="active" itemprop="itemListElement" itemscope itemtype="#">
+                            <li class="active" itemprop="itemListElement">
                                 <span itemprop="item"><a href="@ApiUrl/@Model.SubCategory.Category.SuperCategory.SuperCategoryName.Replace(" ","-")/@Model.SubCategory.Category.CategoryName.Replace(" "," -")/@Model.SubCategory.Category.SuperCategory.SuperCategoryId/@Model.SubCategory.Category.CategoryId"><span itemprop="name">@Model.SubCategory.Category.CategoryName</span></a></span>
                                 <meta itemprop="position" content="3" />
                             </li>
-                            <li class="active" itemprop="itemListElement" itemscope itemtype="#">
+                            <li class="active" itemprop="itemListElement">
                                 <span itemprop="item"><a href="@ApiUrl/@Model.SubCategory.Category.SuperCategory.SuperCategoryName.Replace(" ","-")/@Model.SubCategory.Category.CategoryName.Replace(" ","-")/@Model.SubCategory.SubCategoryName.Replace(" ","-")/@Model.SubCategory.Category.SuperCategory.SuperCategoryId/@Model.SubCategory.Category.CategoryId/@Model.SubCategory.SubCategoryId"><span itemprop="name">@Model.SubCategory.SubCategoryName</span></a></span>
                                 <meta itemprop="position" content="4" />
                             </li>
-                            <li class="active" itemprop="itemListElement" itemscope itemtype="#">
+                            <li class="active" itemprop="itemListElement">
                                 <span itemprop="item"><span itemprop="name">@Model.ProductName</span></span>
                                 <meta itemprop="position" content="5" />
                             </li>
@@ -164,7 +164,7 @@ else
                 </style>
             </div>
             <div id="shopify-section-product-template" class="shopify-section col-xs-12 main-product">
-                <div class="product-template__container product" itemscope itemtype="#" id="ProductSection-product-template" data-section-id="product-template" data-section-type="product" data-enable-history-state="true">
+                <div class="product-template__container product" id="ProductSection-product-template" data-section-id="product-template" data-section-type="product" data-enable-history-state="true">
                     <meta itemprop="name" content="@Model.ProductName">
                     <meta itemprop="url" content="@ApiUrl/product/@Model.ProductName">
                     <meta itemprop="image" content="@Model.ProductImgUrl.Replace("~",ImgUrl)">
@@ -213,11 +213,11 @@ else
                                                 </div>
                                             }
 
-                                            <div class="clearfix" itemprop="offers" itemscope="" itemtype="#">
+                                            <div class="clearfix" itemprop="offers">
                                                 <meta itemprop="priceCurrency" content="USD">
                                                 <link itemprop="availability" href="#">
                                             </div>
-                                            <div class="clearfix product-price" itemprop="offers" itemscope="" itemtype="#">
+                                            <div class="clearfix product-price" itemprop="offers">
                                                 <meta itemprop="priceCurrency" content="INR">
                                                 <link itemprop="availability" href="#">
                                                 <p class="price-box product-single__price-product-template mb-0">
@@ -230,7 +230,7 @@ else
                                                 </p>
                                                 <small style="font-size:80%;font-style:italic;">Inclusive of all taxes</small>
                                             </div>
-                                            <div itemprop="offers" itemscope="" itemtype="#">
+                                            <div itemprop="offers">
                                                 <meta itemprop="priceCurrency" content="INR">
                                                 <link itemprop="availability" href="#">
 
@@ -491,11 +491,11 @@ else
                                                 <p class="product-single__type"><label>Brand</label>:<a href="@ApiUrl/Brandwiseproducts?Brand=@Model.Brand"><span class="text-blue"> @Model.Brand</span></a></p>
                                             </div>
 
-                                            <div class="clearfix" itemprop="offers" itemscope itemtype="#">
+                                            <div class="clearfix" itemprop="offers">
                                                 <meta itemprop="priceCurrency" content="USD">
                                                 <link itemprop="availability" href="#">
                                             </div>
-                                            <div class="clearfix product-price" itemprop="offers" itemscope itemtype="#">
+                                            <div class="clearfix product-price" itemprop="offers">
                                                 <meta itemprop="priceCurrency" content="INR">
                                                 <link itemprop="availability" href="#">
                                                 <p class="price-box product-single__price-product-template mb-0">
@@ -520,7 +520,7 @@ else
                                                 <label class="hidden">Quick Overview</label>
                                                 @Html.Raw(HttpUtility.HtmlDecode(Model.ShortDescription))
                                             </div>
-                                            <div itemprop="offers" itemscope itemtype="">
+                                            <div itemprop="offers">
                                                 <meta itemprop="priceCurrency" content="INR">
                                                 <link itemprop="availability" href="">
                                                 <form>

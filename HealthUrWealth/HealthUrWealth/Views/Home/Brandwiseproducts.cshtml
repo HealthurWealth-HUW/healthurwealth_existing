@@ -15,14 +15,14 @@
             <div class="breadcrumbtitle">
                 <h1>@Request.Url.AbsoluteUri.Split('=')[1]</h1>
                 <nav>
-                    <ol class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
-                        <li itemprop="itemlistelement" itemscope itemtype="http://schema.org/ListItem">
+                    <ol class="breadcrumb">
+                        <li itemprop="itemlistelement">
                             <a href="@ApiUrl" title="Back to the frontpage" itemprop="item">
                                 <span itemprop="name">Home</span>
                             </a>
                             <meta itemprop="position" content="1" />
                         </li>
-                        <li class="active" itemprop="itemlistelement" itemscope itemtype="http://schema.org/ListItem">
+                        <li class="active" itemprop="itemlistelement">
                             <span itemprop="item"><span itemprop="name">@Request.Url.AbsoluteUri.Split('=')[1]</span></span>
                             <meta itemprop="position" content="2" />
                         </li>
