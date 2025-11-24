@@ -1537,8 +1537,21 @@
                     contentType: "application/json; charset=utf-8",
                     url: '../../Home/CashOnDelivery',
                     type: 'post',
-                    data: "{ 'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
+                   // data: "{ 'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
                     dataType: 'json',
+                    data: JSON.stringify({
+                        FirstName: firstname,
+                        LastName: lastname,
+                        EmailId: EmailId,
+                        MobileNo: MobileNo,
+                        StreetAddress1: streetaddress1,
+                        StreetAddress2: streetaddress2,
+                        LandMark: landMark,
+                        City: city,
+                        StateId: parseInt(state),
+                        PinCode: pincode,
+                        UserId: parseInt(userId)
+                    }),
                     success: function (data) {
 
                         if (data == "failure") {
@@ -1584,8 +1597,21 @@
                 contentType: "application/json; charset=utf-8",
                 url: '../../Home/razorajaxcall?amount=' + amount + '&response=' + id + '',
                 type: 'post',
-                data: "{ 'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
+                //data: "{ 'FirstName': '" + firstname + "','LastName': '" + lastname + "','EmailId': '" + EmailId + "','MobileNo': '" + MobileNo + "','StreetAddress1': '" + streetaddress1 + "', 'StreetAddress2': '" + streetaddress2 + "', 'LandMark': '" + landMark + "', 'City': '" + city + "', 'StateId': '" + state + "', 'PinCode': '" + pincode + "', 'CountryId': '" + country + "', 'UserId': '" + userId + "' }",
                 dataType: 'json',
+                data: JSON.stringify({
+                    FirstName: firstname,
+                    LastName: lastname,
+                    EmailId: EmailId,
+                    MobileNo: MobileNo,
+                    StreetAddress1: streetaddress1,
+                    StreetAddress2: streetaddress2,
+                    LandMark: landMark,
+                    City: city,
+                    StateId: parseInt(state),
+                    PinCode: pincode,
+                    UserId: parseInt(userId)
+                }),
                 success: function (data) {
                     /*if (data == "Success") {*/
                         //alert('1');
